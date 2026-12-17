@@ -39,6 +39,404 @@
     "photoPath": "assets/portraits/cand-dh-merviloza_WGHULEM751.jpg"
   },
   {
+    "id": "cand-avms-anne",
+    "name": "Anne (#AV2273)",
+    "nationality": "Filipino",
+    "age": 38,
+    "contractStatus": "Finished Contract",
+    "contractStatusZh": "在港完约 · 宝琳门店实拍",
+    "availableFrom": "2027-03-01",
+    "yearsInHK": 5,
+    "totalExpYears": 6,
+    "languages": [
+      "English (流利)",
+      "学院学历 (College)"
+    ],
+    "skills": [
+      "香港5年多孩家庭",
+      "全屋家务与日常做饭",
+      "现合约正常完约",
+      "将军澳宝琳门店约面"
+    ],
+    "infantExp": false,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/629617",
+    "refCode": "AV2273",
+    "stage": "重点候选",
+    "starred": true,
+    "scoreBreakdown": {
+      "infantCare": 28,
+      "timelineContract": 24,
+      "language": 15,
+      "cookingHousework": 14,
+      "stability": 9
+    },
+    "matchScore": 90,
+    "summary": "将军澳宝琳新都城三期「好姐妹雇佣中心」38 岁已婚菲佣（学院学历），在香港工作 5 年（2021–2023 完约照顾 7 口之家，2025-03 至 2027-03 现合约照顾 6 口之家正常完约），现薪 HK$5,200，可就近到宝琳门店面试。",
+    "notes": "致电 AVMS 宝琳门店 (+852 2703 1662) 或电邮 tko@avms.com.hk 报编号 #AV2273，面试时重点核实 0–3 岁低龄育儿细节。",
+    "photoPath": "assets/portraits/cand-avms-anne_AV2273.jpg"
+  },
+  {
+    "id": "cand-avms-siti",
+    "name": "Siti (#YIL0008)",
+    "nationality": "Indonesian",
+    "age": 43,
+    "contractStatus": "Finished Contract",
+    "contractStatusZh": "在港完约（印佣·宝琳门店）",
+    "availableFrom": "2027-02-15",
+    "yearsInHK": 4,
+    "totalExpYears": 6,
+    "languages": [
+      "粤语 (流利)",
+      "日常英语"
+    ],
+    "skills": [
+      "2岁幼童及5岁孩童照料",
+      "香港2份合约均完约",
+      "中餐家常菜及买菜",
+      "将军澳宝琳门店约面"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/665692",
+    "refCode": "YIL0008",
+    "stage": "重点候选",
+    "starred": true,
+    "scoreBreakdown": {
+      "infantCare": 32,
+      "timelineContract": 24,
+      "language": 11,
+      "cookingHousework": 15,
+      "stability": 10
+    },
+    "matchScore": 92,
+    "summary": "将军澳宝琳新都城三期「好姐妹雇佣中心」43 岁已婚印佣，在香港完成 2 份合约共 4 年（2017–2019 荔景完约照顾 4 岁儿童；2025–2027 西营盘正常完约，专责照顾 2 岁幼童与 5 岁孩童及全屋家务煮饭），基础薪资起步。",
+    "notes": "备注注明新签证批出后需回印尼放假一次；致电 AVMS 宝琳门店报编号 #YIL0008 确认确实完约日期。",
+    "photoPath": "assets/portraits/cand-avms-siti_YIL0008.jpg"
+  },
+  {
+    "id": "cand-avms-ika",
+    "name": "Ika (#YIL0010)",
+    "nationality": "Indonesian",
+    "age": 46,
+    "contractStatus": "Finished Contract",
+    "contractStatusZh": "在港10年4约完约 · 宝琳门店",
+    "availableFrom": "2027-03-01",
+    "yearsInHK": 10,
+    "totalExpYears": 10,
+    "languages": [
+      "粤语 (流利)",
+      "日常英语"
+    ],
+    "skills": [
+      "香港10年连续4约完约",
+      "曾带3岁幼童及多孩",
+      "单身无家庭牵挂",
+      "中餐粤菜家务全能"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5500,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/666248",
+    "refCode": "YIL0010",
+    "stage": "重点候选",
+    "starred": true,
+    "scoreBreakdown": {
+      "infantCare": 30,
+      "timelineContract": 24,
+      "language": 11,
+      "cookingHousework": 15,
+      "stability": 10
+    },
+    "matchScore": 90,
+    "summary": "稳定性天花板！46 岁单身印佣，在港连续工作整整 10 年、4 份香港合约全部正常完约（马鞍山带 3 岁幼童完约、香港仔续约 4 年完约、黄埔完约、上水 2025-03 至 2027-03 完约），现薪 HK$5,500，就在将军澳宝琳门店。",
+    "notes": "极少见连续 4 份香港合约零断约的单身印佣，建议作为菲佣的黄金对照组优先约面。",
+    "photoPath": "assets/portraits/cand-avms-ika_YIL0010.jpg"
+  },
+  {
+    "id": "cand-dh-wati",
+    "name": "Wati (#CMWAULX226)",
+    "nationality": "Indonesian",
+    "age": 32,
+    "contractStatus": "Finished Contract",
+    "contractStatusZh": "在港正常完约（印佣·实拍）",
+    "availableFrom": "2027-01-25",
+    "yearsInHK": 4,
+    "totalExpYears": 6,
+    "languages": [
+      "粤语 (流利)",
+      "基础英语"
+    ],
+    "skills": [
+      "0–3岁幼童照料",
+      "年轻有活力",
+      "中餐家常菜与买菜",
+      "全屋清洁熨烫"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "Directhire.hk (牌照 83646)",
+    "sourceUrl": "https://directhire.hk/en/single_helper/CMWAULX226/",
+    "refCode": "CMWAULX226",
+    "stage": "待联系",
+    "starred": false,
+    "scoreBreakdown": {
+      "infantCare": 30,
+      "timelineContract": 25,
+      "language": 11,
+      "cookingHousework": 14,
+      "stability": 9
+    },
+    "matchScore": 89,
+    "summary": "Directhire.hk 核实之 32 岁已婚印佣（1子女），现身在香港、在港正常完约（Finished Contract），明确接受照顾低龄幼童及中餐煮饭清洁。年轻体力好，可直接在港快速转签。",
+    "notes": "WhatsApp Directhire (+852 5527 1403) 报编号 #CMWAULX226 核实具体完约日并约 Zoom 面试。",
+    "photoPath": "assets/portraits/cand-dh-wati_CMWAULX226.jpg"
+  },
+  {
+    "id": "cand-dh-diah",
+    "name": "Diah Ayulestari (#IUBZSVG993)",
+    "nationality": "Indonesian",
+    "age": 35,
+    "contractStatus": "Finished Contract",
+    "contractStatusZh": "在港正常完约（印佣·实拍）",
+    "availableFrom": "2027-01-28",
+    "yearsInHK": 4,
+    "totalExpYears": 6,
+    "languages": [
+      "粤语 (流利)",
+      "基础英语"
+    ],
+    "skills": [
+      "幼童日常照料",
+      "家庭中餐烹饪",
+      "家居清洁收纳",
+      "现身香港可直转"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "Directhire.hk (牌照 83646)",
+    "sourceUrl": "https://directhire.hk/en/single_helper/IUBZSVG993/",
+    "refCode": "IUBZSVG993",
+    "stage": "待联系",
+    "starred": false,
+    "scoreBreakdown": {
+      "infantCare": 29,
+      "timelineContract": 25,
+      "language": 11,
+      "cookingHousework": 14,
+      "stability": 9
+    },
+    "matchScore": 88,
+    "summary": "Directhire.hk 核实之 35 岁印佣（1子女），现身在香港、在港正常完约（Finished Contract），明确接受照顾幼童、日常做饭与全屋家务，已下载原站实拍全身照。",
+    "notes": "WhatsApp Directhire 报编号 #IUBZSVG993 核查完约日期与前雇主推荐信。",
+    "photoPath": "assets/portraits/cand-dh-diah_IUBZSVG993.jpg"
+  },
+  {
+    "id": "cand-avms-venturina",
+    "name": "Venturina (#JL26048369)",
+    "nationality": "Filipino",
+    "age": 41,
+    "contractStatus": "Agency Pool",
+    "contractStatusZh": "香港8年+初生婴儿 · 宝琳门店",
+    "availableFrom": "2027-02-28",
+    "yearsInHK": 8,
+    "totalExpYears": 10,
+    "languages": [
+      "English (流利)",
+      "大学本科学历 (University)"
+    ],
+    "skills": [
+      "专职初生婴儿 (Newborn)",
+      "香港8年正常完约经验",
+      "中餐烹饪及家务",
+      "将军澳宝琳门店跟进"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5500,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/664488",
+    "refCode": "JL26048369",
+    "stage": "重点候选",
+    "starred": true,
+    "scoreBreakdown": {
+      "infantCare": 35,
+      "timelineContract": 18,
+      "language": 15,
+      "cookingHousework": 14,
+      "stability": 10
+    },
+    "matchScore": 92,
+    "summary": "罕见高素质育婴专才！41 岁已婚菲佣，大学本科学历，在香港工作整整 8 年并正常完约，简历明确列明专职照顾「初生婴儿（Newborn）」及家庭煮饭家务。现为海外返港档案（办证约 2.5–3 个月），若档期可微调非常值得约面。",
+    "notes": "报编号 #JL26048369 联系将军澳宝琳新都城 AVMS 门店索取完整香港前雇主评价。",
+    "photoPath": "assets/portraits/cand-avms-venturina_JL26048369.jpg"
+  },
+  {
+    "id": "cand-avms-cinco",
+    "name": "Cinco (#VM2603608)",
+    "nationality": "Filipino",
+    "age": 39,
+    "contractStatus": "Agency Pool",
+    "contractStatusZh": "香港4.5年+初生婴儿 · 宝琳门店",
+    "availableFrom": "2027-02-28",
+    "yearsInHK": 4,
+    "totalExpYears": 6,
+    "languages": [
+      "English (流利)"
+    ],
+    "skills": [
+      "专职初生婴儿 (Newborn)",
+      "香港连续两约完约",
+      "家务与中式煮饭",
+      "将军澳宝琳门店跟进"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/662343",
+    "refCode": "VM2603608",
+    "stage": "待联系",
+    "starred": false,
+    "scoreBreakdown": {
+      "infantCare": 34,
+      "timelineContract": 18,
+      "language": 15,
+      "cookingHousework": 13,
+      "stability": 9
+    },
+    "matchScore": 89,
+    "summary": "39 岁已婚菲佣，在香港工作 4 年 5 个月、连续两份合约全部正常完约（Finished Contract × 2），有实打实的「初生婴儿（Newborn）」护理记录与日常煮饭家务经验。海外返港备选（宝琳 AVMS 门店）。",
+    "notes": "联系 AVMS 宝琳门店 (+852 2703 1662) 报编号 #VM2603608 预约视频面试。",
+    "photoPath": "assets/portraits/cand-avms-cinco_VM2603608.jpg"
+  },
+  {
+    "id": "cand-avms-cauing",
+    "name": "Cau-Ing (#CL26044130)",
+    "nationality": "Filipino",
+    "age": 40,
+    "contractStatus": "Agency Pool",
+    "contractStatusZh": "双段初生婴儿+香港4年 · 宝琳门店",
+    "availableFrom": "2027-02-28",
+    "yearsInHK": 4,
+    "totalExpYears": 8,
+    "languages": [
+      "English (流利)"
+    ],
+    "skills": [
+      "连续两任雇主带初生婴儿",
+      "香港4年正常完约",
+      "全屋清洁及家庭煮饭",
+      "将军澳宝琳门店跟进"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/655848",
+    "refCode": "CL26044130",
+    "stage": "待联系",
+    "starred": false,
+    "scoreBreakdown": {
+      "infantCare": 35,
+      "timelineContract": 18,
+      "language": 14,
+      "cookingHousework": 13,
+      "stability": 9
+    },
+    "matchScore": 89,
+    "summary": "40 岁已婚菲佣，在香港工作 4 年并连续正常完约，两段主要履历均专职照顾「初生婴儿（Newborn × 2）」，兼顾家庭烹饪与家务，非常适合以 0–3 岁育婴为首要考核项的家庭（海外返港约 2.5–3 个月）。",
+    "notes": "报编号 #CL26044130 联系 AVMS 宝琳门店了解档期。",
+    "photoPath": "assets/portraits/cand-avms-cauing_CL26044130.jpg"
+  },
+  {
+    "id": "cand-avms-lisdiyani",
+    "name": "Lisdiyani (#EHJ199)",
+    "nationality": "Indonesian",
+    "age": 35,
+    "contractStatus": "Agency Pool",
+    "contractStatusZh": "香港5年+8月双胞胎 · 宝琳门店",
+    "availableFrom": "2027-02-28",
+    "yearsInHK": 5,
+    "totalExpYears": 7,
+    "languages": [
+      "粤语 (流利)",
+      "基础英语"
+    ],
+    "skills": [
+      "照顾8个月双胞胎婴儿",
+      "香港5年经验(雇主北上离职)",
+      "地道中餐家常菜",
+      "将军澳宝琳门店跟进"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/660933",
+    "refCode": "EHJ199",
+    "stage": "待联系",
+    "starred": false,
+    "scoreBreakdown": {
+      "infantCare": 34,
+      "timelineContract": 18,
+      "language": 11,
+      "cookingHousework": 15,
+      "stability": 9
+    },
+    "matchScore": 87,
+    "summary": "35 岁年轻已婚印佣，在香港工作 5 年（正常完约 + 前雇主举家搬回内地），拥有同时照顾「8 个月双胞胎婴儿（8 MOS TWIN）」的高强度育婴实战经历与中餐烹饪功底。",
+    "notes": "报编号 #EHJ199 联系 AVMS 宝琳门店核查最新返港进度。",
+    "photoPath": "assets/portraits/cand-avms-lisdiyani_EHJ199.jpg"
+  },
+  {
+    "id": "cand-avms-rita",
+    "name": "Rita (#EHJ200)",
+    "nationality": "Indonesian",
+    "age": 44,
+    "contractStatus": "Agency Pool",
+    "contractStatusZh": "香港8年+7月婴儿 · 宝琳门店",
+    "availableFrom": "2027-02-28",
+    "yearsInHK": 8,
+    "totalExpYears": 10,
+    "languages": [
+      "粤语 (流利)",
+      "基础英语"
+    ],
+    "skills": [
+      "照顾7个月婴儿实操",
+      "香港8年连续完约",
+      "粤菜煲汤及买菜",
+      "将军澳宝琳门店跟进"
+    ],
+    "infantExp": true,
+    "chineseCooking": true,
+    "expectedSalaryHKD": 5220,
+    "source": "好姐妹雇佣中心 AVMS 将军澳宝琳门店 (牌照 81498)",
+    "sourceUrl": "https://www.avms.com.hk/profile/660948",
+    "refCode": "EHJ200",
+    "stage": "待联系",
+    "starred": false,
+    "scoreBreakdown": {
+      "infantCare": 32,
+      "timelineContract": 18,
+      "language": 11,
+      "cookingHousework": 15,
+      "stability": 10
+    },
+    "matchScore": 86,
+    "summary": "44 岁已婚印佣，在香港连续工作 8 年、多份合约全部正常完约，具备照顾 7 个月婴儿、香港街市买菜与地道粤菜煲汤经验（将军澳宝琳 AVMS 门店）。",
+    "notes": "报编号 #EHJ200 联系 AVMS 宝琳门店查询详情。",
+    "photoPath": "assets/portraits/cand-avms-rita_EHJ200.jpg"
+  },
+  {
     "id": "cand-tc-kmi2938",
     "name": "得成精选 #KMI2938AH",
     "nationality": "Filipino",

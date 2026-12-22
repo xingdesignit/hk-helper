@@ -619,8 +619,8 @@
         <!-- Practical Tip from Doc 2 -->
         <div class="surface-subtle p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div class="space-y-0.5">
-            <strong class="text-[var(--foreground)]">一锅两吃实操建议（入职第一周）</strong>
-            <p class="text-[var(--muted-foreground)]">每天晚饭从 10 道快手菜中选 2 菜 1 汤循环；蒸肉饼、清蒸鱼、番茄炒蛋等可在<strong class="text-[var(--foreground)]">放盐与酱油前先盛出一小份给宝宝</strong>，减少同时开两锅的压力。</p>
+            <strong class="text-[var(--foreground)]">一锅两吃实操建议（双周不重样循环）</strong>
+            <p class="text-[var(--muted-foreground)]">每天晚饭从 16 道快手菜中选 2 菜 1 汤循环；蒸肉饼、清蒸鱼、番茄炒蛋、番茄炖牛腩等可在<strong class="text-[var(--foreground)]">放盐与酱油前先盛出一小份给宝宝</strong>，减少同时开两锅的压力。</p>
           </div>
           <span class="badge-ok px-2.5 py-1 rounded-full shrink-0 self-start sm:self-center">配量勺 汤匙 / 茶匙</span>
         </div>
@@ -639,12 +639,12 @@
       <div class="surface-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5" id="recipe-filter-group">
-            <button type="button" class="recipe-filter btn-primary text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="all">全部菜单 (16)</button>
-            <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="adult">10 道中式快手菜</button>
-            <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="baby">1 岁宝宝辅食 (11–14月龄)</button>
+            <button type="button" class="recipe-filter btn-primary text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="all">全部菜单 (26)</button>
+            <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="adult">中式家常快手菜 (16)</button>
+            <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="baby">1 岁宝宝辅食 (10)</button>
             <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="selected">只看今日已选</button>
           </div>
-          <input id="recipe-search" type="search" class="input-field sm:w-56" placeholder="搜食材或菜名（如 三文鱼 / 鸡 / 虾）" />
+          <input id="recipe-search" type="search" class="input-field sm:w-56" placeholder="搜食材或菜名（如 牛肉 / 豆腐 / 虾）" />
         </div>
 
         <!-- Baby Food Strict Rules Banner (shown when viewing all or baby) -->
@@ -1110,7 +1110,7 @@
       const STORAGE_KEY = 'grace_hk_manager_v2';
       const LEGACY_KEY = 'grace_hk_manager_v1';
 
-      const DEFAULT_DISH_PHOTOS = {"rec-1": "assets/dishes/rec-1.webp?v=2", "rec-2": "assets/dishes/rec-2.webp?v=2", "rec-3": "assets/dishes/rec-3.webp?v=2", "rec-4": "assets/dishes/rec-4.webp?v=2", "rec-5": "assets/dishes/rec-5.webp?v=2", "rec-6": "assets/dishes/rec-6.webp?v=2", "rec-7": "assets/dishes/rec-7.webp?v=2", "rec-8": "assets/dishes/rec-8.webp?v=2", "rec-9": "assets/dishes/rec-9.webp?v=2", "rec-10": "assets/dishes/rec-10.webp?v=2", "rec-b1": "assets/dishes/rec-b1.webp?v=2", "rec-b2": "assets/dishes/rec-b2.webp?v=2", "rec-b3": "assets/dishes/rec-b3.webp?v=2", "rec-b4": "assets/dishes/rec-b4.webp?v=2", "rec-b5": "assets/dishes/rec-b5.webp?v=2", "rec-b6": "assets/dishes/rec-b6.webp?v=2"};
+      const DEFAULT_DISH_PHOTOS = {"rec-1": "assets/dishes/rec-1.webp?v=2", "rec-2": "assets/dishes/rec-2.webp?v=2", "rec-3": "assets/dishes/rec-3.webp?v=2", "rec-4": "assets/dishes/rec-4.webp?v=2", "rec-5": "assets/dishes/rec-5.webp?v=2", "rec-6": "assets/dishes/rec-6.webp?v=2", "rec-7": "assets/dishes/rec-7.webp?v=2", "rec-8": "assets/dishes/rec-8.webp?v=2", "rec-9": "assets/dishes/rec-9.webp?v=2", "rec-10": "assets/dishes/rec-10.webp?v=2", "rec-b1": "assets/dishes/rec-b1.webp?v=2", "rec-b2": "assets/dishes/rec-b2.webp?v=2", "rec-b3": "assets/dishes/rec-b3.webp?v=2", "rec-b4": "assets/dishes/rec-b4.webp?v=2", "rec-b5": "assets/dishes/rec-b5.webp?v=2", "rec-b6": "assets/dishes/rec-b6.webp?v=2", "rec-11": "assets/dishes/rec-11.webp?v=2", "rec-12": "assets/dishes/rec-12.webp?v=2", "rec-13": "assets/dishes/rec-13.webp?v=2", "rec-14": "assets/dishes/rec-14.webp?v=2", "rec-15": "assets/dishes/rec-15.webp?v=2", "rec-16": "assets/dishes/rec-16.webp?v=2", "rec-b7": "assets/dishes/rec-b7.webp?v=2", "rec-b8": "assets/dishes/rec-b8.webp?v=2", "rec-b9": "assets/dishes/rec-b9.webp?v=2", "rec-b10": "assets/dishes/rec-b10.webp?v=2"};
 
       const DEFAULT_PORTRAIT = 'data:image/webp;base64,UklGRuYcAABXRUJQVlA4INocAABwdwCdASq4AOwAPmEqkkakIqGhKBF8mIAMCWlbJq2YXdJVlokEWLuXJeN+/rXXD+mddfcb+W8C/7R3A+z/+E8Qt5naKe8H3j0QpxP2bQ65n55XwY/vBcRp/WD7INqk+mtEbIXcozT+YKdxnIWBMcAzF0AI5xX+ovUeCklml0UZVg5/GKmxxDu+yMBoks5DOxmsuxeQzSyXcX/5vr/vO3NUDtubm2obkGwILI9hJ1ueKnjXOltsi/DcfunRyr61cqJkmzyOdx4RUXNTRsxlFa7BwaPpZ8dQYFw53lBED0FF8rSF6jvVs45dpn2BMkhkGmPSl3aM4ILP+kxHasa+paIW2WdFppfvL2vKspmQ1UI34O7x6J1Xbg3M4+khlZIzNuwaBPTVABhgJJ06yJIHFZWbzoGsXig0uqu/5hOjiHf9GPQI4bDgt/8RG/UUaDvdgG6LSZ7u9Mccr1eDuoPC03hxWbtUJwoXU3R5BrHtSbeJgjF42v0u/qRjxzEEfsd5c2bXoN//0eJ7TP9hifuagdH9aSGGKqm/vnrkYvFCQClO1VBPg9D+qV9oFGW7kpoH2Wo9t16fG7YV+9mJdszA52tc4e/C5G1DfpJM4C5xed/B0b0JtnU7iVrNAvM4RkXvVEhIAYP0ZnRe7YQoDVtjccr71rxzPlm8baMEOoKhcGYjDKsYlsVtEFAdnOVFBzQlVgIR7/AXCkVSKd3IPXABI1Om8eq2uPak8JWwZKfTJEGhkp/Gr2yMqVt/X8QqrjGO+mV4y65A5JwGSx/Is1ZPl4RrQ/GYWhVg3kXJ/gJ6mied9nTvzkCZOYmbb00iJNhzjAR4QuV6tUPOtjd3I3oWMCTxG+cUBdau7f76C0hX0TVSBgvvzX8u4lZUX7SevUZNRmX2NG+s2ShE8qfb+pkO4uBtwUv8pgXcN0eMd+VUaHY/F2ct/TwCFkZ4H5e1/aBiJ4fiACsZZ4+wpG4TROo+qy5zN39NSBLeLWsYjvGxwrM6BfjG9sLsulhHQCfLmLYRvGESWAqFhatSF/G0vZxT5gtwnjbNFL+F4r2q35nzcCb5mtxHIngW03pZSzZRV80ztF5XNiuXfOKzOg40uI4NGS1o86nc7Q5hxGQQ37nmyroOt9pJCr9jUOFbDnChHEhx/k0o2016nPpszKoYwqXzurDnzw3RpR505qY8+J0JwpOhLzUrCDe20I0QYsfiCrwNILaEok+m8EXqwoF7jVU0I0etQ0roloLXxPvHseycs64cvEqT0IPhD2UMhHbwSOyeHQM+anYAAP74N4Lr3tJRhXSio1nDKOPyI3829z7zYJqOx/gYmMT+WZwsBeeCab5FU/sPkc9k/9Tpu+D2WpBK6c9aL4zgbAjis/HfSZHSboky22t4EUz7GhSbvYKOqMDpVaXoe5vhys+MhBcJ3erzeoyjm9mbUvAR/HClcO37PYw0HP6OHjDFqtTmCCofyGLF4srXh1NWl99s1JsS1boKsoKX14kbXwo8XmuigoXKCoLyl5VyvI9nIFy9c5jI0YoJa/iek0nTY0h1C6jeEsgXrd3kwvUr9tTmaDYyemy/IUy5yJDWkLqjwPun4rk6IyDUCQkyIZd2aRkJgu5T51icGSV2aqt6wf4gil0e+5PZjKtqX5X6ltGmNmhnDF79fztmNhJfuTZ2exdwNwh15/8nLTrst3DEpL182o3hHM7sfKlxIubSKkd3hnTNMO8HPOR5+cYjh8/HRwjig1BqTHhoZX6JD31QcpK8amLGO5v44QeJhXh5za403GFgI5zAVYroEZQ1S4DD04Zah5aSAdBpDnEJz12ITjbw/t6wT330UAPpTuvydj5zFWNw0WXZ79LK/fMlm3ul623LrDcT2Wqt2HJW7Qm89XRemLw19f+IS8Q+GE3OPRSBt3vLLGGtuVW4YODkJ40C3PLcHtBb+B5Skxqi03yEk/N6Yxn+Vi5EWYRr4n+FVPrW5G6VT1v4GytfftGHGqO0r/wkRQgjeb5HrfUKFvEQqXhisGYDfuIZnRA4tbwYgxtSZ2DsCjtZVm1NXI05PQ7Sw1wxvpNZNy03h2ChE/sY+37hcgj1WfSDxwGnUmOIkkcnNSRi5fG+3NBiUkZkT4SIC+VZ4C/W7VVnNqJgZhoDTpShbyrqrRv0NmcTQZr7UqcQnAQuGDZO1rEBynI4hkQ9ZTJzA/xLxD6mqtOQnsKkKV+1UVufQYUD0FbwLU3cx4H2i6A94O+yFgHxeUP0dt3vknE+Xzrza9r2tEfmRk22UlrwZrbPWNkT+CEI5sCm+v3k2OHswazS99zmBk8IVM82kU1bDo8qk+D7rB4rfB+Ccqqq85iAc/4oVwjZQL/AK70LyYF+liUisNsGtMuU0jPMnKjcQ4Anr2Kbnvjta5vN+RVf+FUzfZueTuf2Ap49/wH5sP/iijICNG6lll5GsuctAloRaXbkMDSYtEwbWgcSuXy12JBQR7exocEbzsj0sFf9Q4rLGH8mRRZLDlTlRmgIm/K7w7UjGMNZ6AYhM7xgp9BIaFEvyA7/ISMTadKU3eupbwvKUQoAvJTFA6Ttb5Eq9TCV5Ed7VUfEmvnDhO9iutYo+tMeKQUCvNlwegrz0uyOYZI0HBdLd24gXxk1NNpMr8SUbLmAYP9rH4Xn9Bg6Du+H4iwC0YJG1Ss7N2o2uaeJmw0PmOpn8LgnluzLJrwRLYRMQlXwIRmiV3Z3JRE2zBCvsVHyQ7sKoe268WswuRbXOE//kkAuN7c0B9hHLNwlQVy3GVf8lE7zpEb6WZTl7cZ/SL8dBYPTwrWq3mESc+UmkewnNHmLWqXOOe5NpvTmSKpw+6gDbPdUmW+ehYu8I0voDPVJ1vV4X7pcNtY0tf/gZbJDlHbv4Li3fnWPt35Pc/rCSzEnJEytpkz9HyfVwVXcov55jnnjGQO2Cu35vwFl04Y/HXfp1ePG2CQfbAi1pkhjILA0OziEWLng/HSgUDvmcnCaoUtFPidzz15ekr3P9LacX9+xTcohZlPXSM0WvzSLsNEiYmIZHU9C2pNsTP/sQh/vX+KFIWSJANS76TjElaAvnnIgtu0fdgN8sIY7pniE3lZSEEZ6706BpbamUuw1W+x1yELXZNT/+EECyCUTQ/yyluzORlioAsUnQAvDgWySZIv2tfZONnLhxOdo0FSRixww3hLjRckBF6IpiJTFygdMYwHo2GXEjn+rG8sTbaD0UVTZAKeZayyf0VHtYbT68fBwWCozP496CUTRkp1ws1JB7CY2N20X3BOLMF8gleL+Hl+hGMM5Rz2njJ1DhK07SPp/iCdN8kyLZcOjxp5toWRDEQRgvmhurSnMTsLbboi5ZzlFDFXvIy+56ofPN/HijE6Hj8gmHmVAvRAcW4NEp6+2hc+yJoIyu6o6axQSrUj6UV+uCMCfWCZdI/4vv2u09qGch84fUcsDm5snXfxIGK6mXaIgxflvL0Kfqf4NpUtg9zU50bpM3U5Knn4V0K6JSAZf2ZP7lM+kxyx5nXfIQVYz2JzLyNI3HfAmqDNosgJkGJ73Az7IPE/bbybr5WwwXInHtYPkm/oMXMHmivtu4dFuMAefjv3hqY5yc3VuElZvgxD8IQp+zv80uQArmZtByTzjb2nGLVdUzUJ2nPqr/OcqKYBrN+HHAxwwwJmG4ceF/J6u1wqDHxYDBIqmtRx/Y11qcfgP/bpnDnGyKX9mcWp4Z6twxoQYRFF2zO1qIosUd+HOXmW6cw1V4P1vpxm0L50BfiNeuJ00C6BV3HWrLr56Tm0yAPg1fBUZcNG3RrJWn9fW4ZRxrxPmrhT03IjkQga2eOEMRVie8DLHXgL7yipRmKsl5hEhqZOmTFa6/mvT4BTDgGNoTTrtjJOgNMEwQF7MwPv+WAs9+04m34VusxgPfL1rbGCoyvgBHNNnpImMSFn5XY+zF0D6KD1VUNpsai7LeYxZVw6kFB0OXqovLw8+GZItKaOEza0hXnvlsCkJ37GNwxvYjtPUa6KiguwkCcfVdKEO5EZRgQXja2E3+APTBNz2BH3Ro+RL37/mFVhhxPCU/VV0jL+sSB6uBbWBW45LdWYriWXPEo3YPFxuU7Cn2DuXI0x/kqjPj6ZrRf6ifCoZWasuyN4RhIJz5UyksM85Zg9Fpd2NWVx0UY2piXYaDUss5zBmM7YaJhkkjzDXQQpbS0yJ3gKRcrPJf2/mU9Co3eO1oXYWgONuBEqsebj45oT+uF8nbtdaak8odOKfe7JMe7CxKmxoDYzBcpEvKPZjWVWOZVJB8RLEgpnLqhkd+7rlhX2Ww8UGAPLJtblzGfxKvK/+S5a3ERsoNK+3MNmJnob3X76HDCGrAvimektvX7trWtIirt8ZTQ1uXPLvcP/6+46KNvXWyfX8oDUUpmtE4HZyq3PoMhVGX/G0IDF5xdC03lB1tzGSv+KNS0zk91NEQKGfqDyvDB4CRA8BfKLGc8TDGOBkb98ymwpbLL7lRyLoVok3AvvSH9cAN1LfxD0sW4bxeayh21qiIOiHDjMHreM3LzEPoAeTGb+6ughgTRyblqfythwiBEGpAiu4QdX1nlisl/IkGyp9Hb5DO2Nfb+8+IW1lcDrpAZa/qTZZpqIVOwsHkY0dA9xB+cfyjepiDETTfSD18yzxAeoqpZhmagn95/GhIqArLx75l9M+88dh6QOSfXRrmIU98BUbG7d+AJaInkrjheYN9HRhrxh6Jmq4qz3rpIuRWMiBIKMx0nZR9YMMiJ9wZbp9Dbwc55svJjDEK5INHd1pOC6q7NHYQKPNL3QYmRZ59OXYF3UbqelQt6aNrvLbYK7B3+RrouHtxi0i7a7wiGB9xP7y3vPIftB73ttUTWrcxrJEIcCz10HJ/D9SQchYkgrN6yP0XTG7yB9oSP7PoJxi/u0sEeWZZPa154RdkVXLjfsrDrmIgkcf0r9IE+bAc2KFQDHCojj8Lt+ssc3joR4YsHGw8jnXICZAZgWm1PpLzk0S6vTKzv2t4rVx3dwgoZkO0A6C5EYMEMKJqqILWrjwlEWybZQaXFNffV/jzVdY2vGkM/LJr0i5HstHgnEq9LyljJy/oqTbEvAWmvmHb+RbvldEOG5M5revpsugWNf2TcvWhid5VcTiBVbpmljLDrR305lWt/k8iJt4tTLZe2HllbIMB7Eo3MYnobmISw/hhiRCP2/u/9Gw9CjC/ZKKEgjNNABQ8BVnjtlXPbFdJjvmcu4nhXJprEDsD/34h+IGNAgG5BdUcEkrhfYcxjGs9u2GZEQhMShqHM6aRk2B/fbBS76MstOmnA9UM4BRH5tYzT8gFcVQ0LjjmjUCzeN/vCACu0WfhDkCh1JQ17vg+Enknp+otJQUaREGK+U4ZIvxKcglu2A7sbiHvo1vgwAwswYUpRPtrx46T5tlXLzWgcueMWEnUxrpkam9DelG67VEqMiY/Emiag4Jy8VQP3GmUxxUYRIKW+KeCu8P0BRPyppBQ0Wi8OKSl+BzW4SICpAZZnDjdk4ao2bXLZJFraviWsREih1SI5ykUBWPLyhqjC79Dxsz315mLG57BeFd14WJqn1XxVzN1hI2+D+K354slTCQk8oJV+3mUzmSTFWtz7UdggFncRoHB9G7dvwkfhWARYfwfriySw4czBzOHdgB9KjT7QOKEkG1uAoyeeKt6eYK2qSnniKaOKlVd01PyXhKh/y5sfdDcjtFib6G6lLZHqprZZGQOZipZU3PBsT7lk2N2NpNnR6gmJq8Z3DOHv78Wi6DdbOKUZYiePAMscDwdPL59TiuvqWvDsaIag3b+vS6msuTQGQ/TQThtPqrjhKA7Ye6D6AngxnC2rfSWcrMXtPP8OSDKS9xCBRxpgsXH0Hs1/5dRx6RkQVhGZUE1Vm06r6XDyPegbufBeoJoflWuEObTX3A+jjMfQxogaIJLsPHFtmkrgKAEbiZ9msLZ2lhdiB6Llw9oGE6yPSYcwUP7hcTDpVuuJif6G3GY6gLEs7+6N36syp4QUwvxzF6bsIBXKsNA82dW4JD+uxMwXFRFMOre6ZjSeIMBZ/LEIQO7R2GjvxOHid6flUz6AYtk3lZYlN9l6Q+CUPC+E275IXo2hEnr0qsQ744bsXa3LBUeLtGoeT3uWfFOwPpE6iq8FaqslAUdvm/7EZPvHoVmPL4iXENIF1TxGSqA+m90LMhueAs3611qB5OkDxkHzdXCS9q3qKVZ/1suvZ32tT3kibVJO+guXDqVsEP6eXA/FMayxAFHTSfhKMb59b13Aw3ynzON6TaC2xclOsMLPEWce0tObrZk7sN0q1ChWcQuMIx9PH5j3syE0c2RoXPihIxeuFviq5jiRruoHqrgOsgMJqAPvCMQ3umsVHUcoNNlJeVIhPdaUNTmYZ5lXqzzFXm9/Qkyf1ldXhKiYbd4sVpO2rUTOaAFuW2aW5cndBDSavoYa4NdGg6sBbyj1k98Ipt7u0XaE4B0mlmCiuz/Uu+VZoIEW1SoAr01rk+hoWeZU0N94iT77HhrWYUxaXKbF7C6VvF5cyb6T0DuD7GJqFYZVc+2UrqqWLLlT1oC+SsefGuqMcfIXe5JVrJ5C9Jx2IBqdrQ0iCj2g95WMJsXq5RTVYzNn7vvO8mXdiJXvkM8CI5kp3tfqhKT80TbjcXouaTGSS0oT/73couWWapz47hGYPpWXvkSsylJ+Mp46zJNDx6FNCOaEGHXv6D9l4mdK1Mn3lB67smB61Q2RaYwZ5b0MwegpB36i3S8HeGH+yOhRhqQrck1cfHjg2O4u4q4kGO5kNlLCkZSNaLN8hnIsyBH4ao3jKoohwIieCz9s1qclI2/2SjkEy503WLRFD13SEHKPHdPYSxI91lL4GFw2PLfSzpfnLSVXMXURXGYlFfTsI1jPKR7c/o7etUpRmcdjtP5jDp2HZhEn7fnc+9a4pkL8NKueYE3h3JmiA6HSx/hLBO2sHen7VGPD3x9yWxj2j1IFcwPanu2ysBeDVUK5xheyIUV46jvRwDz1yg4IAMtknr6wi1Xk4Qnuhei0XWOhGaJZLh4hoc5rqpEpXm59IVerXMco5WWRRIwsV61eQVhnwcyO+dKwFJuhx9oGNeUHoSksZsxbsEQpPcr0X1dusaPhi2sbYleC4g3Il7zQPTgfEWn3E5VX4UXlxH7o6qQJSa7ZkKM7PWdazTfZ19hrqRTgAs+z+bTg4jA0Sij95ftjUsE9t9YC6z0NL9zkomQFkiASlDl5SYuRaT75RmwnZE1jwCCY7FdowmtKTBGJ5Lnha8dMAGlfOQHOclksFyoJCNrLJuZONu3fc8ubMR1rInzQDNYVmtHBh/siltpxd1C+GdJorGn2H/8wRr9ITLEibw8OPhQaDojQD2MecP6HHhS2atTmxbBwAKyLekiKbRBroF2WDAfFe5oUSDSZf26gqJwlSY6rGvfEmCPVztI5wDNUdTIxY3C61JXaJ+dkluUEnz3q3Od92EGIuCIDlEBFku94LRi9R1V6h69LNRk3LY02IOPY3dMRDiN5+YZmIsJr34X4cwoPfutp1A7DObbJ6KXDnkGSr/2arWP5pO/6WpS/HbzhkINaGPQ9Oc5nn85WNp3UiZR6K6DmC1QI5/DTsnbk2rtoeb7X1cICv6XF4fAV5ITCZtrpybxjBo2Skx2XIJaivAWGPBY6l8XCoo9zYKjPfMg9usmyZSRm1yQnWr5pxlW2SE4Z7dArg5szqqksrUH15/JtNDfBsqhWJhVqi54OoUMuSCVyA1WmIaOuYP7GJCB1pb4jIr94hJRdPjxdrcKRcT5nFK2FHLue3QeKkWhANVmXf4XP2CdsBjly/Ua2LCgBgUTqZoNCuK/mk3+Uw4SAsAB0/objrKQ1QXe4a7vJmUbDLb47eS8q9kRHeIPOR0VpVoEAhyH/ybDzaY7/+Fi0OWG8Xr89xIA5HstPKUd9b1OpJqk5smstWwScpAri8WYf7l8qPDZ3RY/JFdQVggUGuWdyEnaTeWskIf/7FhBjho9G1a554rbJ90UBNbz+WP2yVLNzVgHQB0A7OnaGtnB7QsDT8lIINBonWA1ixusHittXDdWI3nrtxPB5bJYYkl6BWmYsSC6gbSE9nv8ISafiSeqgbucTVgel8NLupqGJ52KGOFZJDSQ/c+XSn4UDA+RngLOUtIZ2PH6XtI5czFI8MFAUyetyuohHp9aLAN7pVUN9/yOjrkQTnJAfBt43H+jCEExAzOkNYsQ83jm3meT2p3Xszv4hvirDgQEQd8c0xEq8RzTvdvPNv5ki9vrY+Xnl8n9tTOI3cjapr3N6OPOo1Wxx8RT7ewqmWg7JQ467hch6i8G3lG/7Bn/yDYEV56Tlt4FSZQv1OxaowM8N62lFvdWja4h/YqvnT9/T0rApZTZ6kiN0f/FuSABjQ/CpyX7aSp5h9f0pqUF+ZEzW2tVJ82r5eAfLODlJ21ByBazEe/rREqiytAW+Uw4mPXXGeP4DZ3ajOw6eAjmRk49M2XTTcJhbYLXcUDUOgJG8Ky2663ZH2Du8xiHSFRFC6zJYz7Bw9fvDJRd7OOmZrPBlooozcveedkFO8b5lb4i1m2TSQU075vCXbx3E84hPI6/PWK4ORU/n+fdqqMSwTMBs98yrDVL/tCjJygjGvqoonZSo9md/kX/lAzy1hgVLrmhwnzXjHFhHW4ASlMCfMFsXo3UB1EBSWlGefXek4yK53ocL7pf71w7x/PXsGeOO/py41fnP8C4+IkaNn12zCWoQ0YLHNctH+6fux5t0N0Wg9UcucqfI8bHaeUQjFZnM3hBUcIm7tiXKEEEsJ2zXQnQonvHSe2tMs+Y+xVcPMv6BFaH6jdd4CehKcUhqgo30zdsLO6Ms5931SySvMQwmRJ2xao+oVmr7IUb9erkrcZxqYWd2a0aqhApM9QUR3OH3QTrpRNsLuQfIdNYsz4R+37iFeZJ1LD8FIjcNQ3TV/8+IJRpnHdyjfcL9MLT6PIlErJdsf1qMCQj/TcQZ/rn8/+GY/owyNuuoOtj4EeOlohidVGcuABnjZPdVUe13zFkD8EZMyj/oCzQlRy8z13B/MPdVaDL96yX4aj9UyPxGaSBIJt9l8ZZELs462t44ybuKVj/bZbmYxZUxJakx9PjNjw9E0tpcSK/rjvgG2Pvfcw0N3aXXE4N5cHXnRwfE92qAadqB5B8IRoGRlOHGYCstQJpgjj4XZGQs0zCjiAJk7cXphAd1+Qk+M+9JLZQeIs5vpGj570zUXLAR6Idw9t5bs7qbu+FO+ve2a/L/cs8cPiJmH2iL74jMW7nXH/Ihzr0HY5+CWwrEl7akq6jx7y4MjTt0eHtVfDzTIczNAVMY/36kfI72Z/YGahwzliMEYlErmGSSPq9N3E/4s6KgImsxxuut5iMa3sgDaslwktRiqKrcbwwfu4lB6hhicebn7w+TmdwrccowCTo4nJYZyYjnaxnwsRxTThrtM1j9FKiNDqVzsNP+BbVdKNYi0iOi3UHPQ8fNyV3kxm5ScJvcjLJr/wQskPEtvkAorhoSJyOebY4VwguZBqhbiBFQWn3ridWNPfkZKvmWu8AkjJMyzGGelh++VjpNPv1tugqHRrQGVfO5QHR7jSS6v9tBbXe0u3weRPhF1ZVJZ9nmgTTkiv3zvFjhtelZGjxwNwI0puV1TxM5e4bDtdm+WnPKVNR27Az/5GW4AfPWIb/CDbU0h2WtdW0Cdd2AkXa5JTWmVB6zUOnosRZUHbeaSkDC5pp2mTiPokT2J/dyR38syFq7uPOxsC2bkKz4buBA2q6thgVaFJ3oEymTh7TAb9ucg/LJpVaO2kQdqc+Q1E2savTQUMIhHlbmQWVs6r0rDtVuOnnu4mGiZ0P/8gVh14BA6AAAA=';
 
@@ -1337,6 +1337,78 @@
             ]
           },
           {
+            id: 'rec-11', cat: 'adult', tag: '高蛋白快炒',
+            zhTitle: '11. 西兰花炒牛肉', enTitle: 'Stir-Fried Beef with Broccoli',
+            ingredients: '嫩牛肉片 250g、西兰花 1 棵、蒜末 2 瓣、生抽 1 汤匙、蚝油 1 茶匙、生粉 1 茶匙、食用油 1.5 汤匙',
+            zhSummary: '牛肉逆纹切片用万能腌肉公式腌 15 分钟；西兰花焯水 1 分钟捞出；先大火快炒牛肉变色盛出，再炒蒜末与西兰花，倒回牛肉和 1 茶匙蚝油翻炒 30 秒出锅。',
+            stepsEn: [
+              'Slice 250g beef against the grain. Marinate 15 mins with 1 tbsp light soy sauce, 1 tsp cornstarch, 1 tbsp water, and 1 tsp oil.',
+              'Blanch broccoli florets in boiling water for 1 minute, then drain well.',
+              'Heat 1 tbsp oil on high heat; stir-fry beef for 1 minute until just browned, then set aside.',
+              'Add ½ tbsp oil and minced garlic; toss in broccoli, return beef, add 1 tsp oyster sauce and 2 tbsp water. Stir-fry 30 seconds and serve.'
+            ]
+          },
+          {
+            id: 'rec-12', cat: 'adult', tag: '清爽下饭',
+            zhTitle: '12. 西芹炒鸡柳', enTitle: 'Stir-Fried Chicken Strips with Celery',
+            ingredients: '去皮鸡胸或鸡腿肉 250g、西芹 3 根（撕老筋斜切）、蒜末 2 瓣、姜丝少许、生抽 1 汤匙、盐 ¼ 茶匙',
+            zhSummary: '鸡肉切条用万能公式腌 15 分钟，西芹撕去老筋斜切薄片；少油滑炒鸡柳至微金黄盛出，炒香姜蒜与西芹（加 2 汤匙水焖 1 分钟保持脆嫩），回锅合炒调味即可。',
+            stepsEn: [
+              'Slice 250g chicken into thin strips and marinate 15 mins using the Basic Meat Marinade.',
+              'Peel tough strings off celery stalks and slice diagonally.',
+              'Heat 1 tbsp oil over medium-high heat; stir-fry chicken strips for 2–3 mins until cooked through, then remove.',
+              'Sauté garlic & ginger with ½ tbsp oil, add celery + 2 tbsp water + ¼ tsp salt; stir-fry 2 mins until bright green. Return chicken, toss 30 seconds, and serve.'
+            ]
+          },
+          {
+            id: 'rec-13', cat: 'adult', tag: '嫩滑素菜',
+            zhTitle: '13. 家常红烧嫩豆腐', enTitle: 'Home-Style Braised Tofu',
+            ingredients: '老豆腐或板豆腐 1 盒（切三角块）、葱花、蒜末 2 瓣、生抽 1 汤匙、蚝油 ½ 汤匙、糖 ½ 茶匙、清水 100ml、生粉水少许',
+            zhSummary: '豆腐擦干水分，平底锅少油中火双面煎至微黄定型；淋入调好的碗汁小火咕嘟 4 分钟入味，勾极薄芡撒葱花即可，滑嫩不碎又下饭。',
+            stepsEn: [
+              'Pat firm tofu dry and cut into 1.5cm triangles or thick squares.',
+              'Mix sauce in a bowl: 1 tbsp light soy sauce, ½ tbsp oyster sauce, ½ tsp sugar, and 100ml water.',
+              'Pan-fry tofu in 1 tbsp oil over medium heat (2–3 mins per side) until lightly golden.',
+              'Add minced garlic, pour in the sauce, and simmer on low heat for 4 mins. Thicken slightly with 1 tsp cornstarch + 1 tbsp water, top with scallions.'
+            ]
+          },
+          {
+            id: 'rec-14', cat: 'adult', tag: '一锅炖·可分宝宝份',
+            zhTitle: '14. 番茄土豆炖牛腩', enTitle: 'Tomato & Potato Braised Beef Stew',
+            ingredients: '牛腩 400g、熟番茄 3 个（去皮切块）、土豆 2 个、胡萝卜 1 根、姜 3 片、生抽 1.5 汤匙、盐 ½ 茶匙',
+            zhSummary: '牛腩冷水飞水洗净；少油炒软番茄出沙，放入牛腩、姜片和没过食材的沸水小火炖 50 分钟，再加土豆胡萝卜炖 20 分钟至软烂（加盐前可盛出宝宝份压软拌饭）。',
+            stepsEn: [
+              'Cut 400g beef brisket into bite-sized cubes. Blanch in cold water with 2 ginger slices for 2 mins, then rinse with warm water.',
+              'Sauté 3 chopped tomatoes with 1 tbsp oil until soft and saucy. Add beef, 3 ginger slices, 1.5 tbsp light soy sauce, and hot water to cover.',
+              'Simmer covered on low heat for 50 mins (or pressure cook 20 mins) until tender.',
+              'Add diced potato and carrot; simmer 20 mins until soft. Scoop out a small unsalted portion for baby if needed, then season the pot with ½ tsp salt.'
+            ]
+          },
+          {
+            id: 'rec-15', cat: 'adult', tag: '粤式零油烟蒸菜',
+            zhTitle: '15. 红枣冬菇蒸滑鸡', enTitle: 'Cantonese Steamed Chicken with Mushrooms & Red Dates',
+            ingredients: '去骨鸡腿肉 350g（切小块）、泡发冬菇 5 朵、黑木耳少许、去核红枣 4 颗、姜丝、生抽 1.5 汤匙、蚝油 ½ 汤匙、生粉 1 茶匙',
+            zhSummary: '几乎零失败的港式家常蒸菜！冬菇黑木耳泡发切丝、红枣去核切半，与切块鸡腿肉和调味料抓匀腌 20 分钟，铺平盘中大火隔水蒸 15 分钟撒葱花即可。',
+            stepsEn: [
+              'Soak 5 dried shiitake mushrooms and a small handful of wood ear fungus in warm water for 20 mins; slice thinly. Pit and halve 4 red dates.',
+              'Cut 350g boneless chicken thighs into bite-sized pieces; mix well with mushrooms, fungus, red dates, ginger strips, 1.5 tbsp light soy sauce, ½ tbsp oyster sauce, 1 tsp cornstarch, and 1 tsp oil. Marinate 20 mins.',
+              'Spread evenly in a shallow heatproof plate (do not pile too high).',
+              'Steam over boiling water on high heat for 15 mins until chicken is fully cooked through. Garnish with chopped scallions.'
+            ]
+          },
+          {
+            id: 'rec-16', cat: 'adult', tag: '港式清热靓汤',
+            zhTitle: '16. 冬瓜干贝排骨汤', enTitle: 'Winter Melon & Pork Rib Soup',
+            ingredients: '排骨 350g、冬瓜 450g（切大块）、干贝（瑶柱）4 粒（泡软）、姜 3 片、清水 1.5L、盐 ½ 茶匙',
+            zhSummary: '将军澳湿热天气最适合的清甜老火/快手汤！排骨飞水后加干贝、姜片小火煲 40 分钟，再下冬瓜块煮 15 分钟至透明软嫩，出锅前仅放 ½ 茶匙盐提鲜。',
+            stepsEn: [
+              'Soak 4 dried scallops in warm water for 15 mins. Blanch 350g pork ribs with ginger for 2 mins and rinse clean.',
+              'Place ribs, soaked scallops (with soaking water), and 3 fresh ginger slices into a pot with 1.5L water.',
+              'Bring to a boil, then simmer covered on low heat for 40 mins.',
+              'Add chunked winter melon and simmer 15–20 mins until translucent and tender. Season with ½ tsp salt before serving.'
+            ]
+          },
+          {
             id: 'rec-b1', cat: 'baby', tag: '11–14月龄主食',
             zhTitle: '宝宝 1. 三文鱼西兰花软饭 / 烂面', enTitle: 'Salmon & Broccoli Soft Rice / Baby Noodles',
             ingredients: '去皮去刺三文鱼、西兰花花蕾、软烂米饭或宝宝面条、核桃油/橄榄油 2–3 滴',
@@ -1398,6 +1470,53 @@
             stepsEn: [
               'Veggie Sticks: Cut carrot, pumpkin, sweet potato, or zucchini into finger-sized sticks. Steam 10–12 mins until easily squished between two fingers.',
               'Safe Fruits: Serve soft fruits (banana, ripe avocado, dragon fruit, mango) in bite-sized cubes. Steam apple/pear for 5 mins until soft. ALWAYS quarter grapes, blueberries, and strawberries lengthwise.'
+            ]
+          },
+          {
+            id: 'rec-b7', cat: 'baby', tag: '可冷冻备餐·手抓高蛋白',
+            zhTitle: '宝宝 7. 嫩鸡肉胡萝卜小丸子', enTitle: 'Tender Chicken & Carrot Mini Meatballs',
+            ingredients: '鸡腿肉泥 200g、细擦胡萝卜碎 2 汤匙、鸡蛋 1 个、低筋面粉或燕麦粉 2 汤匙、零盐',
+            zhSummary: '一次多做可冷冻 1 周！鸡肉泥拌入极细胡萝卜碎、鸡蛋和面粉朝一个方向搅打上劲，搓小丸子上锅蒸 12 分钟（或烤箱 180°C 烤 15 分钟），软嫩不柴，吃时对半切开防噎。',
+            stepsEn: [
+              'Mix 200g finely minced chicken thigh, 2 tbsp finely grated carrot, 1 egg, and 2 tbsp flour (or oat flour). NO salt.',
+              'Roll into bite-sized mini meatballs (about 2cm wide).',
+              'Steam for 12 mins (or bake at 180°C for 15 mins) until cooked through and tender. Cut meatballs in half or quarters before serving to baby.',
+              'Extra cooked meatballs can be frozen in a zip bag for up to 2 weeks and reheated in the steamer.'
+            ]
+          },
+          {
+            id: 'rec-b8', cat: 'baby', tag: '无糖快手早餐/加餐',
+            zhTitle: '宝宝 8. 香甜香蕉燕麦小软饼', enTitle: 'Banana & Oat Soft Mini Pancakes',
+            ingredients: '熟透香蕉 1 根、鸡蛋 1 个、即食燕麦片 2 汤匙（压碎）、无盐牛油或橄榄油极少许',
+            zhSummary: '零糖零盐天然香甜！熟香蕉压泥，打入鸡蛋拌入燕麦碎静置 3 分钟，不粘锅刷极薄一层油，每勺摊成小圆饼，小火每面煎 1.5 分钟至松软熟透。',
+            stepsEn: [
+              'Mash 1 very ripe banana with a fork until completely smooth.',
+              'Whisk in 1 egg and 2 tbsp crushed quick oats; let rest 3 mins to thicken slightly. NO sugar or honey.',
+              'Lightly brush a non-stick pan with a tiny bit of oil over low heat. Spoon 1 tbsp batter per mini pancake.',
+              'Cook about 1.5 mins per side until lightly golden and soft inside. Cool slightly and cut into strips or bite-sized pieces.'
+            ]
+          },
+          {
+            id: 'rec-b9', cat: 'baby', tag: '5分钟优质脂肪早餐',
+            zhTitle: '宝宝 9. 牛油果嫩炒蛋吐司条', enTitle: 'Avocado & Soft Egg Toast Strips',
+            ingredients: '无糖低钠吐司 1 片、熟透牛油果 ¼ 个、鸡蛋 1 个、母乳或配方奶 1 汤匙',
+            zhSummary: '吐司微烤去边切成宝宝手指宽度长条（微烤不易粘上颚），抹一层压碎熟牛油果泥，搭配小火慢推的嫩滑炒蛋小块，营养均衡又练自主抓握。',
+            stepsEn: [
+              'Lightly toast 1 slice of plain low-sodium bread (light toasting prevents bread from getting gummy in baby\'s mouth), trim crusts, and cut into finger-wide strips.',
+              'Mash ¼ ripe avocado with a fork and spread a thin layer on the toast strips.',
+              'Beat 1 egg with 1 tbsp milk/water; scramble gently on low heat until very soft and fully cooked. Serve in small soft pieces alongside the toast.'
+            ]
+          },
+          {
+            id: 'rec-b10', cat: 'baby', tag: '换口味软主食',
+            zhTitle: '宝宝 10. 奶香红薯西兰花软意面', enTitle: 'Creamy Sweet Potato & Broccoli Baby Pasta',
+            ingredients: '红薯/南瓜 80g（蒸熟压泥）、宝宝贝壳面/小通心粉 40g、西兰花碎 2 汤匙、无糖全脂酸奶或牛奶 2 汤匙',
+            zhSummary: '把蒸熟红薯泥加温牛奶或无糖酸奶拌成顺滑金黄酱汁，裹在煮得非常软烂的宝宝小意面上，再撒上煮软切碎的西兰花花蕾，香甜好抓握，宝宝超爱吃。',
+            stepsEn: [
+              'Boil small baby pasta shapes (mini shells or elbows) 2–3 mins longer than package time until very soft and easy to squish between fingers.',
+              'Steam 80g peeled sweet potato (or pumpkin) for 12 mins, then mash smoothly with 2 tbsp warm whole milk or plain unsweetened yogurt.',
+              'Finely chop boiled soft broccoli florets.',
+              'Toss the soft pasta, creamy sweet potato sauce, and broccoli together until evenly coated. Serve warm (NO salt).'
             ]
           }
         ],
@@ -1614,6 +1733,26 @@
                   r.title = '白天独立安抚 + 午饭从简与午后备菜';
                 }
               });
+            }
+            if (Array.isArray(merged.recipes)) {
+              const existingIds = {};
+              merged.recipes.forEach(function (r) { existingIds[r.id] = true; });
+              const missingAdults = [];
+              const missingBabies = [];
+              DEFAULT_STATE.recipes.forEach(function (defR) {
+                if (!existingIds[defR.id]) {
+                  if (defR.cat === 'adult') missingAdults.push(deepClone(defR));
+                  else missingBabies.push(deepClone(defR));
+                }
+              });
+              if (missingAdults.length) {
+                let firstBabyIdx = merged.recipes.findIndex(function (r) { return r.cat === 'baby'; });
+                if (firstBabyIdx === -1) merged.recipes = merged.recipes.concat(missingAdults);
+                else merged.recipes.splice.apply(merged.recipes, [firstBabyIdx, 0].concat(missingAdults));
+              }
+              if (missingBabies.length) {
+                merged.recipes = merged.recipes.concat(missingBabies);
+              }
             }
             return merged;
           }
@@ -2474,10 +2613,18 @@
           });
         }
 
-        // Filter buttons
+        // Filter buttons with live counts
+        const adultCount = state.recipes.filter(function (r) { return r.cat === 'adult'; }).length;
+        const babyCount = state.recipes.filter(function (r) { return r.cat === 'baby'; }).length;
+        const selCount = selectedRecipes.length;
         document.querySelectorAll('.recipe-filter').forEach(function (b) {
-          const active = b.dataset.rcat === state.recipeFilter;
+          const rcat = b.dataset.rcat;
+          const active = rcat === state.recipeFilter;
           b.className = 'recipe-filter ' + (active ? 'btn-primary' : 'btn-ghost') + ' text-xs font-medium px-3 py-1.5 rounded-lg';
+          if (rcat === 'all') b.textContent = enOnly ? ('All (' + state.recipes.length + ')') : ('全部菜单 (' + state.recipes.length + ')');
+          else if (rcat === 'adult') b.textContent = enOnly ? ('Chinese Dishes (' + adultCount + ')') : ('中式家常快手菜 (' + adultCount + ')');
+          else if (rcat === 'baby') b.textContent = enOnly ? ('Baby Meals (' + babyCount + ')') : ('1 岁宝宝辅食 (' + babyCount + ')');
+          else if (rcat === 'selected') b.textContent = enOnly ? ('Today (' + selCount + ')') : ('只看今日已选 (' + selCount + ')');
         });
 
         document.getElementById('baby-food-rules-box').classList.toggle('hidden', state.recipeFilter === 'adult');
@@ -2791,15 +2938,17 @@
             '</div>' +
           '</div>';
         }
-        const adultHtml = state.recipes.filter(function (r) { return r.cat === 'adult'; }).map(renderPrintCard).join('');
-        const babyHtml = state.recipes.filter(function (r) { return r.cat === 'baby'; }).map(renderPrintCard).join('');
+        const adultList = state.recipes.filter(function (r) { return r.cat === 'adult'; });
+        const babyList = state.recipes.filter(function (r) { return r.cat === 'baby'; });
+        const adultHtml = adultList.map(renderPrintCard).join('');
+        const babyHtml = babyList.map(renderPrintCard).join('');
 
         sheet.innerHTML =
           '<h1 style="font-size:19px;font-weight:700;margin:0 0 4px;">中式家常快手菜与宝宝辅食手册 · Chinese Dishes &amp; Baby Meals (Grace)</h1>' +
           '<p style="font-size:12px;color:#52525b;margin:0 0 12px;">少油少盐、无味精、定量调味 · 配量勺使用 (1 tbsp = 15ml, 1 tsp = 5ml)</p>' +
           '<h2 style="font-size:14px;font-weight:700;margin:10px 0 6px;">一、厨房通用标准 / Basic Kitchen Rules</h2><ul style="padding-left:18px;font-size:12px;margin:0 0 14px;">' + rulesHtml + '</ul>' +
-          '<h2 style="font-size:15px;font-weight:700;margin:12px 0 8px;">二、10 道中式家常快手菜 / 10 Quick Chinese Dishes</h2>' + adultHtml +
-          '<h2 style="font-size:15px;font-weight:700;margin:14px 0 6px;">三、1 岁宝宝辅食菜单（11–14 月龄，禁盐糖蜂蜜、圆果竖切四瓣） / Baby Meals</h2>' + babyHtml;
+          '<h2 style="font-size:15px;font-weight:700;margin:12px 0 8px;">二、' + adultList.length + ' 道中式家常快手菜 / ' + adultList.length + ' Quick Chinese Dishes</h2>' + adultHtml +
+          '<h2 style="font-size:15px;font-weight:700;margin:14px 0 6px;">三、' + babyList.length + ' 道 1 岁宝宝辅食菜单（11–14 月龄，禁盐糖蜂蜜、圆果竖切四瓣） / Baby Meals</h2>' + babyHtml;
         window.print();
       }
 

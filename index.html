@@ -141,6 +141,55 @@
     }
     .modal-backdrop.open { display: flex; }
 
+    /* Visual Daily Schedule Styles */
+    .sched-cat-meal {
+      background: color-mix(in srgb, #c2410c 13%, var(--card));
+      border: 1px solid color-mix(in srgb, #c2410c 34%, var(--border));
+      color: #c2410c;
+    }
+    .sched-cat-baby {
+      background: color-mix(in srgb, #b45309 13%, var(--card));
+      border: 1px solid color-mix(in srgb, #b45309 34%, var(--border));
+      color: #b45309;
+    }
+    .sched-cat-nap {
+      background: color-mix(in srgb, #0369a1 13%, var(--card));
+      border: 1px solid color-mix(in srgb, #0369a1 34%, var(--border));
+      color: #0369a1;
+    }
+    .sched-cat-house {
+      background: color-mix(in srgb, #0f766e 13%, var(--card));
+      border: 1px solid color-mix(in srgb, #0f766e 34%, var(--border));
+      color: #0f766e;
+    }
+    .sched-cat-rest {
+      background: color-mix(in srgb, #15803d 13%, var(--card));
+      border: 1px solid color-mix(in srgb, #15803d 34%, var(--border));
+      color: #15803d;
+    }
+    @media (prefers-color-scheme: dark) {
+      .sched-cat-meal { color: #fb923c; }
+      .sched-cat-baby { color: #fbbf24; }
+      .sched-cat-nap { color: #38bdf8; }
+      .sched-cat-house { color: #2dd4bf; }
+      .sched-cat-rest { color: #4ade80; }
+    }
+    .sched-block {
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+    .sched-block:hover {
+      transform: translateY(-1px);
+      z-index: 10;
+    }
+    .sched-block.is-selected {
+      box-shadow: 0 0 0 2px var(--foreground);
+      z-index: 15;
+    }
+    .sched-card-highlight {
+      box-shadow: 0 0 0 2px var(--primary);
+      background: color-mix(in srgb, var(--primary) 7%, var(--card)) !important;
+    }
+
     @media print {
       body { background: #ffffff !important; color: #111111 !important; }
       .no-print { display: none !important; }
@@ -467,18 +516,40 @@
 
       <!-- Daily Work Schedule (07:30 - 21:30+) -->
       <div class="surface-card p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 id="sop-heading-schedule" class="text-sm sm:text-base font-semibold text-[var(--foreground)]">二、每日工作参考时间表（07:30 – 21:30+）</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">贴合男雇主居家办公、女雇主 19:45 到家开饭与 1 岁宝宝双小睡节奏；随时可增删微调</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">三泳道全天节律图：一眼看清 Grace 主线、1 岁宝宝双小睡与爸妈协同节点；点击色块可定位详情</p>
           </div>
-          <button type="button" id="btn-copy-schedule" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制英文时间表</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+              <button type="button" class="sched-view-btn pill-tab text-xs font-medium px-2.5 py-1 rounded-md" data-sview="visual" aria-selected="true">图形时间轴</button>
+              <button type="button" class="sched-view-btn pill-tab text-xs font-medium px-2.5 py-1 rounded-md" data-sview="list" aria-selected="false">紧凑清单</button>
+            </div>
+            <button type="button" id="btn-copy-schedule" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制英文时间表</button>
+          </div>
         </div>
-        <div id="schedule-list" class="space-y-2"></div>
+
+        <!-- Graphical 3-Swimlane Rhythm Chart & Breakdown -->
+        <div id="schedule-visual-board" class="space-y-3"></div>
+
+        <!-- Category Filter & Time Summary Strip -->
+        <div id="schedule-filter-bar" class="flex flex-wrap items-center justify-between gap-2 pt-1"></div>
+
+        <!-- Timeline / List Cards -->
+        <div id="schedule-list" class="space-y-4"></div>
+
         <form id="form-add-schedule" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-[var(--card-border)]">
           <input id="sched-time" type="text" class="input-field sm:col-span-2" placeholder="如 16:00 – 16:30" />
-          <input id="sched-zh" type="text" class="input-field sm:col-span-4" placeholder="中文工作内容" />
-          <input id="sched-en" type="text" class="input-field sm:col-span-4" placeholder="对应英文说明" />
+          <select id="sched-cat" class="input-field sm:col-span-2" aria-label="作息分类">
+            <option value="baby">宝宝照护</option>
+            <option value="nap">小睡窗口</option>
+            <option value="meal">烹饪出餐</option>
+            <option value="house">清洁收尾</option>
+            <option value="rest">休息下班</option>
+          </select>
+          <input id="sched-zh" type="text" class="input-field sm:col-span-3" placeholder="中文工作内容" />
+          <input id="sched-en" type="text" class="input-field sm:col-span-3" placeholder="对应英文说明" />
           <button type="submit" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg sm:col-span-2">新增时段</button>
         </form>
       </div>
@@ -1072,6 +1143,8 @@
         langMode: 'bilingual',
         recipeLangMode: 'bilingual',
         recipeFilter: 'all',
+        scheduleView: 'visual',
+        scheduleCatFilter: 'all',
         todayMenuIds: ['rec-3', 'rec-2', 'rec-10', 'rec-b1'],
         portrait: DEFAULT_PORTRAIT,
         startDate: '2027-02-15',
@@ -1412,6 +1485,109 @@
         boundary: '4. Schedule, Privacy & Finance',
         wfh: '5. WFH & Communication'
       };
+
+      let selectedSchedId = null;
+
+      const SCHED_CAT_META = {
+        baby: {
+          zh: '宝宝照护',
+          en: 'Baby Care',
+          barColor: '#d97706',
+          css: 'sched-cat-baby',
+          icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>'
+        },
+        nap: {
+          zh: '小睡窗口',
+          en: 'Nap Window',
+          barColor: '#0284c7',
+          css: 'sched-cat-nap',
+          icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+        },
+        meal: {
+          zh: '烹饪出餐',
+          en: 'Cooking & Meals',
+          barColor: '#c2410c',
+          css: 'sched-cat-meal',
+          icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M8 7c0-1.2 1-2 1-3"/><path d="M12 7c0-1.2 1-2 1-3"/><path d="M16 7c0-1.2 1-2 1-3"/></svg>'
+        },
+        house: {
+          zh: '清洁收尾',
+          en: 'Cleaning & Wrap',
+          barColor: '#0f766e',
+          css: 'sched-cat-house',
+          icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>'
+        },
+        rest: {
+          zh: '休息下班',
+          en: 'Off Duty',
+          barColor: '#15803d',
+          css: 'sched-cat-rest',
+          icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
+        }
+      };
+
+      const SCHED_DEFAULT_META = {
+        'sc-1':  { cat: 'meal',  shortZh: '早餐消毒',     shortEn: 'Breakfast',    tagsZh: ['准备大人及自己早餐', '消毒奶瓶', '宝宝衣物机洗'], tagsEn: ['Breakfast', 'Sterilize bottles', 'Baby laundry'] },
+        'sc-2':  { cat: 'baby',  shortZh: '宝宝起床',     shortEn: 'Baby Wakes',   tagsZh: ['女雇主出门前对齐晚饭', '换尿布喂奶'],             tagsEn: ['Ma\'am aligns dinner', 'Diaper & milk'] },
+        'sc-3':  { cat: 'baby',  shortZh: '散步买菜',     shortEn: 'Walk & Shop',  tagsZh: ['带娃下楼放电', '顺路超市/街市买菜'],             tagsEn: ['Morning walk', 'Quick groceries'] },
+        'sc-4':  { cat: 'nap',   shortZh: '上午小睡',     shortEn: 'AM Nap',       tagsZh: ['宝宝上午小睡 1h', '晾衣备午餐'],                 tagsEn: ['Baby AM nap 1h', 'Laundry & prep'] },
+        'sc-5':  { cat: 'meal',  shortZh: '午饭陪玩',     shortEn: 'Lunch & Play', tagsZh: ['宝宝午餐', '男雇主极简午餐', '自己午饭'],         tagsEn: ['Baby lunch', 'Sir simple lunch', 'Own lunch'] },
+        'sc-6':  { cat: 'nap',   shortZh: '午睡·清洁+午休', shortEn: 'PM Nap · Rest', tagsZh: ['宝宝下午小睡 2h', '每周深度清洁', '含 45–60 分钟个人午休'], tagsEn: ['Baby PM nap 2h', 'Weekly deep clean', '45–60m personal rest'] },
+        'sc-7':  { cat: 'baby',  shortZh: '加餐收衣',     shortEn: 'Snack & Fold', tagsZh: ['水果/奶加餐', '陪玩收叠干衣'],                   tagsEn: ['Fruit/milk snack', 'Play & fold laundry'] },
+        'sc-8':  { cat: 'baby',  shortZh: '洗澡晚饭',     shortEn: 'Bath & Meal',  tagsZh: ['错峰帮宝宝洗澡', '宝宝晚餐'],                     tagsEn: ['Baby bath', 'Baby dinner'] },
+        'sc-9':  { cat: 'meal',  shortZh: '大人晚饭',     shortEn: 'Family Dinner', tagsZh: ['男雇主协助照看', '19:45 女雇主到家开饭'],         tagsEn: ['Sir assists', '19:45 Ma\'am dinner'] },
+        'sc-10': { cat: 'house', shortZh: '洗碗拖地',     shortEn: 'Clean & Mop',  tagsZh: ['爸妈接手带娃', '自己吃晚饭', '扫地拖地倒垃圾'],   tagsEn: ['Parents take baby', 'Own dinner', 'Dishes & mop'] },
+        'sc-11': { cat: 'house', shortZh: '消毒日志',     shortEn: 'Sanitize/Log', tagsZh: ['玩具爬行垫消毒', '填写宝宝每日记录'],             tagsEn: ['Sanitize toys', 'Baby Daily Log'] },
+        'sc-12': { cat: 'rest',  shortZh: '下班休息',     shortEn: 'Off Duty',     tagsZh: ['结束工作', '回房自由休息'],                       tagsEn: ['Off duty', 'Personal rest'] }
+      };
+
+      function parseTimeSlotRange(timeStr) {
+        const matches = String(timeStr || '').match(/(\d{1,2}):(\d{2})/g);
+        if (!matches || !matches.length) return { startMin: null, endMin: null, durationMin: 0, durationLabel: '' };
+        function toMin(hm) {
+          const parts = hm.split(':');
+          return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        }
+        const startMin = toMin(matches[0]);
+        let endMin = matches.length >= 2 ? toMin(matches[1]) : Math.min(1320, startMin + 30);
+        if (endMin <= startMin) endMin = startMin + 30;
+        const dur = endMin - startMin;
+        const hrs = dur / 60;
+        let label = '';
+        if (matches.length < 2) {
+          label = '下班后';
+        } else if (dur < 60) {
+          label = dur + 'm';
+        } else {
+          label = (Number.isInteger(hrs) ? hrs : Number(hrs.toFixed(2))) + 'h';
+        }
+        return { startMin: startMin, endMin: endMin, durationMin: dur, durationLabel: label, isOpenEnd: matches.length < 2 };
+      }
+
+      function getScheduleMeta(slot) {
+        const preset = SCHED_DEFAULT_META[slot.id] || {};
+        let cat = slot.cat || preset.cat;
+        if (!cat || !SCHED_CAT_META[cat]) {
+          const text = ((slot.zh || '') + ' ' + (slot.en || '')).toLowerCase();
+          if (text.indexOf('小睡') !== -1 || text.indexOf('nap') !== -1) cat = 'nap';
+          else if (text.indexOf('下班') !== -1 || text.indexOf('休息') !== -1 || text.indexOf('off duty') !== -1) cat = 'rest';
+          else if (text.indexOf('晚饭') !== -1 || text.indexOf('午餐') !== -1 || text.indexOf('早餐') !== -1 || text.indexOf('烹饪') !== -1 || text.indexOf('cook') !== -1 || text.indexOf('dinner') !== -1 || text.indexOf('breakfast') !== -1) cat = 'meal';
+          else if (text.indexOf('拖地') !== -1 || text.indexOf('消毒') !== -1 || text.indexOf('清洁') !== -1 || text.indexOf('clean') !== -1 || text.indexOf('mop') !== -1) cat = 'house';
+          else cat = 'baby';
+        }
+        const range = parseTimeSlotRange(slot.time);
+        const fallbackZh = (slot.zh || '').split(/[；;，,（(]/)[0].slice(0, 8) || '安排';
+        const fallbackEn = (slot.en || '').split(/[;,]/)[0].slice(0, 14) || 'Task';
+        return {
+          cat: cat,
+          catInfo: SCHED_CAT_META[cat],
+          shortZh: preset.shortZh || fallbackZh,
+          shortEn: preset.shortEn || fallbackEn,
+          tagsZh: preset.tagsZh || [],
+          tagsEn: preset.tagsEn || [],
+          range: range
+        };
+      }
 
       function deepClone(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -1836,25 +2012,394 @@
           });
         });
 
-        // Daily Schedule
-        const scContainer = document.getElementById('schedule-list');
-        scContainer.innerHTML = state.schedule.map(function (s) {
+        // Daily Schedule (Graphical 3-Swimlane Rhythm Chart + Connected Timeline / Compact List)
+        const activeSchedView = state.scheduleView || 'visual';
+        const activeSchedCat = state.scheduleCatFilter || 'all';
+        document.querySelectorAll('.sched-view-btn').forEach(function (b) {
+          b.setAttribute('aria-selected', b.dataset.sview === activeSchedView ? 'true' : 'false');
+        });
+
+        const enrichedSched = state.schedule.map(function (s) {
+          return { slot: s, meta: getScheduleMeta(s) };
+        });
+
+        // Compute dynamic hours by category
+        const catMins = { baby: 0, nap: 0, meal: 0, house: 0, rest: 0 };
+        let totalWorkMins = 0;
+        enrichedSched.forEach(function (item) {
+          const d = item.meta.range.durationMin || 0;
+          if (catMins[item.meta.cat] !== undefined) {
+            catMins[item.meta.cat] += d;
+          }
+          if (!item.meta.range.isOpenEnd) totalWorkMins += d;
+        });
+
+        function fmtHours(mins) {
+          if (!mins) return '0h';
+          const h = mins / 60;
+          return (Number.isInteger(h) ? h : Number(h.toFixed(2))) + 'h';
+        }
+
+        // 1. Render 3-Swimlane Day Rhythm Chart (07:30 - 22:00)
+        const visualBoard = document.getElementById('schedule-visual-board');
+        const DAY_START = 450; // 07:30
+        const DAY_END = 1320;  // 22:00
+        const DAY_SPAN = DAY_END - DAY_START;
+        function pct(min) {
+          const clamped = Math.max(DAY_START, Math.min(DAY_END, min));
+          return ((clamped - DAY_START) / DAY_SPAN * 100).toFixed(3);
+        }
+
+        const rulerTicks = [
+          { min: 450, label: '07:30' },
+          { min: 540, label: '09:00' },
+          { min: 630, label: '10:30' },
+          { min: 720, label: '12:00' },
+          { min: 810, label: '13:30' },
+          { min: 930, label: '15:30' },
+          { min: 1020, label: '17:00' },
+          { min: 1110, label: '18:30' },
+          { min: 1185, label: '19:45' },
+          { min: 1290, label: '21:30' }
+        ];
+
+        const nowDt = new Date();
+        const nowMin = nowDt.getHours() * 60 + nowDt.getMinutes();
+        const nowHm = String(nowDt.getHours()).padStart(2, '0') + ':' + String(nowDt.getMinutes()).padStart(2, '0');
+        const showNowLine = nowMin >= DAY_START && nowMin <= DAY_END;
+        const nowLeft = showNowLine ? pct(nowMin) : null;
+
+        const graceBlocksHtml = enrichedSched.map(function (item) {
+          const s = item.slot;
+          const m = item.meta;
+          const r = m.range;
+          if (r.startMin === null) return '';
+          const leftP = parseFloat(pct(r.startMin));
+          const rightP = parseFloat(pct(r.isOpenEnd ? DAY_END : r.endMin));
+          const widthP = Math.max(2.6, rightP - leftP);
+          const dimmed = activeSchedCat !== 'all' && m.cat !== activeSchedCat;
+          const isSel = selectedSchedId === s.id;
+          const label = enOnly ? m.shortEn : m.shortZh;
+          const narrow = r.durationMin <= 45;
+          const wide = r.durationMin >= 75;
           return (
-            '<div class="surface-subtle p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-              '<div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4 min-w-0 flex-1">' +
-                '<span class="font-mono text-xs font-semibold text-[var(--primary)] tabular-nums shrink-0 sm:w-28">' + escHtml(s.time) + '</span>' +
-                '<div class="min-w-0 space-y-0.5">' +
-                  (enOnly ? '' : '<div class="text-sm font-medium text-[var(--foreground)]">' + escHtml(s.zh) + '</div>') +
-                  '<div class="' + (enOnly ? 'text-sm font-medium text-[var(--foreground)]' : 'text-xs text-[var(--muted-foreground)]') + '">' + escHtml(s.en) + '</div>' +
+            '<div style="left:' + leftP + '%;width:' + widthP + '%;" class="absolute top-0 bottom-0 px-0.5">' +
+              '<button type="button" data-sid="' + escHtml(s.id) + '" title="' + escHtml(s.time + ' · ' + (enOnly ? s.en : s.zh)) + '" ' +
+                'class="sched-block ' + m.catInfo.css + (isSel ? ' is-selected' : '') + (dimmed ? ' opacity-25' : ' opacity-100') + ' w-full h-full rounded-lg px-1.5 py-1 flex flex-col justify-center items-center text-center overflow-hidden cursor-pointer focus:outline-none">' +
+                '<div class="flex items-center justify-center gap-1 max-w-full">' +
+                  m.catInfo.icon +
+                  (narrow ? '' : '<span class="text-xs font-semibold truncate leading-tight">' + escHtml(label) + '</span>') +
                 '</div>' +
-              '</div>' +
-              '<button type="button" class="sc-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 self-end sm:self-center shrink-0" data-id="' + escHtml(s.id) + '">删除</button>' +
+                (wide ? '<span class="text-xs opacity-80 font-mono tabular-nums leading-tight mt-0.5">' + escHtml(r.durationLabel) + '</span>' : '') +
+              '</button>' +
             '</div>'
           );
         }).join('');
 
+        const babyBands = [
+          { s: 450, e: 510, zh: '晨睡', en: 'Asleep', cls: 'badge-neutral' },
+          { s: 510, e: 630, zh: '起床 · 吃奶 · 散步', en: 'Wake · Feed · Walk', cls: 'sched-cat-baby' },
+          { s: 630, e: 690, zh: '上午小睡 1h', en: 'AM Nap 1h', cls: 'sched-cat-nap' },
+          { s: 690, e: 810, zh: '午餐 · 陪玩互动', en: 'Lunch & Play', cls: 'sched-cat-baby' },
+          { s: 810, e: 930, zh: '下午小睡 2h（黄金窗口）', en: 'PM Nap 2h (Peak Window)', cls: 'sched-cat-nap' },
+          { s: 930, e: 1185, zh: '加餐 · 洗澡 · 宝宝晚餐 · 围栏玩耍', en: 'Snack · Bath · Dinner · Play', cls: 'sched-cat-baby' },
+          { s: 1185, e: 1320, zh: '爸妈接手陪玩入睡', en: 'With Parents', cls: 'sched-cat-rest' }
+        ];
+
+        const parentBands = [
+          { s: 510, e: 570, zh: '女雇主对齐晚饭', en: 'Ma\'am aligns dinner', cls: 'badge-info' },
+          { s: 570, e: 1110, zh: '男雇主居家办公（关门/戴耳机勿扰 · 12:00 简餐）', en: 'Sir WFH (Do Not Disturb · 12:00 Simple Lunch)', cls: 'badge-neutral' },
+          { s: 1110, e: 1185, zh: '男雇主协助看娃', en: 'Sir helps baby', cls: 'badge-warn' },
+          { s: 1185, e: 1290, zh: '19:45 女雇主到家开饭 · 接手带娃', en: '19:45 Ma\'am Dinner · Parents take baby', cls: 'sched-cat-rest' }
+        ];
+
+        function renderAuxLane(bands) {
+          return bands.map(function (b) {
+            const leftP = parseFloat(pct(b.s));
+            const widthP = Math.max(2, parseFloat(pct(b.e)) - leftP);
+            const txt = enOnly ? b.en : b.zh;
+            return (
+              '<div style="left:' + leftP + '%;width:' + widthP + '%;" class="absolute top-0 bottom-0 px-0.5">' +
+                '<div title="' + escHtml(txt) + '" class="' + b.cls + ' w-full h-full rounded-lg px-2 flex items-center justify-center text-xs font-medium truncate">' +
+                  '<span class="truncate">' + escHtml(txt) + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        const gridLinesHtml = rulerTicks.map(function (t) {
+          return '<div style="left:' + pct(t.min) + '%;" class="absolute top-0 bottom-0 border-l border-dashed border-[var(--border)] opacity-60 pointer-events-none"></div>';
+        }).join('');
+
+        const rulerLabelsHtml = rulerTicks.map(function (t, i) {
+          const alignCls = i === 0 ? 'translate-x-0' : (i === rulerTicks.length - 1 ? '-translate-x-full' : '-translate-x-1/2');
+          return '<span style="left:' + pct(t.min) + '%;" class="absolute top-0 ' + alignCls + ' font-mono text-xs text-[var(--muted-foreground)] tabular-nums">' + t.label + '</span>';
+        }).join('');
+
+        // Stacked day allocation bar
+        const allocOrder = ['baby', 'nap', 'meal', 'house'];
+        const allocSegmentsHtml = allocOrder.map(function (cKey) {
+          const mins = catMins[cKey] || 0;
+          if (!mins || !totalWorkMins) return '';
+          const w = (mins / totalWorkMins * 100).toFixed(2);
+          const info = SCHED_CAT_META[cKey];
+          return '<div style="width:' + w + '%;background:' + info.barColor + ';" title="' + escHtml((enOnly ? info.en : info.zh) + ' ' + fmtHours(mins)) + '" class="h-full first:rounded-l-full last:rounded-r-full transition-all duration-300"></div>';
+        }).join('');
+
+        // Selected slot spotlight banner
+        const selectedItem = selectedSchedId ? enrichedSched.find(function (x) { return x.slot.id === selectedSchedId; }) : null;
+        const spotlightHtml = selectedItem
+          ? (
+            '<div class="rounded-xl p-3.5 border border-[var(--primary)] bg-[var(--background)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div class="flex items-start gap-3 min-w-0">' +
+                '<div class="' + selectedItem.meta.catInfo.css + ' w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5">' + selectedItem.meta.catInfo.icon + '</div>' +
+                '<div class="min-w-0 space-y-1">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="font-mono text-xs font-semibold text-[var(--primary)] tabular-nums">' + escHtml(selectedItem.slot.time) + '</span>' +
+                    '<span class="' + selectedItem.meta.catInfo.css + ' text-xs font-medium px-2 py-0.5 rounded-full">' + escHtml(enOnly ? selectedItem.meta.catInfo.en : selectedItem.meta.catInfo.zh) + '</span>' +
+                    (selectedItem.meta.range.durationLabel ? '<span class="badge-neutral text-xs px-2 py-0.5 rounded-full font-mono">' + escHtml(selectedItem.meta.range.durationLabel) + '</span>' : '') +
+                  '</div>' +
+                  (enOnly ? '' : '<div class="text-sm font-medium text-[var(--foreground)]">' + escHtml(selectedItem.slot.zh) + '</div>') +
+                  '<div class="text-xs text-[var(--muted-foreground)]">' + escHtml(selectedItem.slot.en) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0 self-end sm:self-center">' +
+                '<button type="button" id="btn-jump-sched-card" class="btn-primary text-xs font-medium px-3 py-1.5 rounded-lg">定位卡片</button>' +
+                '<button type="button" id="btn-clear-sched-sel" class="btn-ghost text-xs px-2.5 py-1.5 rounded-lg">收起</button>' +
+              '</div>' +
+            '</div>'
+          )
+          : '';
+
+        visualBoard.innerHTML =
+          '<div class="surface-subtle p-3.5 sm:p-4 space-y-3">' +
+            '<div class="overflow-x-auto pb-1">' +
+              '<div class="min-w-[820px] space-y-2.5">' +
+                // Time Ruler
+                '<div class="flex items-center gap-3">' +
+                  '<div class="w-20 shrink-0 text-xs font-medium text-[var(--muted-foreground)]">' + (enOnly ? 'Clock' : '时间刻度') + '</div>' +
+                  '<div class="relative flex-1 h-5">' +
+                    rulerLabelsHtml +
+                    (showNowLine ? '<span style="left:' + nowLeft + '%;" class="absolute -top-0.5 -translate-x-1/2 bg-[var(--error)] text-white text-xs font-mono px-1.5 rounded-full leading-tight z-20 whitespace-nowrap">' + (enOnly ? 'Now ' : '现在 ') + nowHm + '</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                // Swimlanes Container
+                '<div class="relative space-y-2">' +
+                  // Lane 1: Grace
+                  '<div class="flex items-center gap-3">' +
+                    '<div class="w-20 shrink-0">' +
+                      '<div class="text-xs font-semibold text-[var(--foreground)]">' + (enOnly ? 'Grace' : 'Grace 主线') + '</div>' +
+                      '<div class="text-xs text-[var(--muted-foreground)]">' + (enOnly ? 'Click block' : '点击色块') + '</div>' +
+                    '</div>' +
+                    '<div class="relative flex-1 h-16 rounded-xl bg-[var(--background)] border border-[var(--border)]">' +
+                      gridLinesHtml +
+                      graceBlocksHtml +
+                      (showNowLine ? '<div style="left:' + nowLeft + '%;" class="absolute -top-1 -bottom-1 w-0.5 bg-[var(--error)] z-20 pointer-events-none"></div>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  // Lane 2: Baby
+                  '<div class="flex items-center gap-3">' +
+                    '<div class="w-20 shrink-0">' +
+                      '<div class="text-xs font-semibold text-[var(--foreground)]">' + (enOnly ? 'Baby (1yr)' : '1 岁宝宝') + '</div>' +
+                      '<div class="text-xs text-[var(--muted-foreground)]">' + (enOnly ? '2 naps' : '双小睡节律') + '</div>' +
+                    '</div>' +
+                    '<div class="relative flex-1 h-9 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">' +
+                      gridLinesHtml +
+                      renderAuxLane(babyBands) +
+                      (showNowLine ? '<div style="left:' + nowLeft + '%;" class="absolute top-0 bottom-0 w-0.5 bg-[var(--error)] opacity-80 z-20 pointer-events-none"></div>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  // Lane 3: Parents
+                  '<div class="flex items-center gap-3">' +
+                    '<div class="w-20 shrink-0">' +
+                      '<div class="text-xs font-semibold text-[var(--foreground)]">' + (enOnly ? 'Parents' : '爸妈协同') + '</div>' +
+                      '<div class="text-xs text-[var(--muted-foreground)]">' + (enOnly ? 'WFH / 19:45' : 'WFH / 开饭') + '</div>' +
+                    '</div>' +
+                    '<div class="relative flex-1 h-9 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">' +
+                      gridLinesHtml +
+                      renderAuxLane(parentBands) +
+                      (showNowLine ? '<div style="left:' + nowLeft + '%;" class="absolute top-0 bottom-0 w-0.5 bg-[var(--error)] opacity-80 z-20 pointer-events-none"></div>' : '') +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            // Daily time allocation bar
+            '<div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">' +
+                '<span>' + (enOnly ? 'Daily Workload Allocation (07:30 – 21:30 · includes 45–60m PM rest)' : '全天时间配比（07:30 – 21:30 共 ' + fmtHours(totalWorkMins) + '，其中 13:30–15:30 含 45–60 分钟个人午休）') + '</span>' +
+                '<span class="font-mono text-[var(--foreground)] font-medium">' + (enOnly ? 'Off duty 21:30+' : '21:30 准时下班休息') + '</span>' +
+              '</div>' +
+              '<div class="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5 bg-[var(--background)] border border-[var(--card-border)]">' +
+                allocSegmentsHtml +
+              '</div>' +
+            '</div>' +
+            spotlightHtml +
+          '</div>';
+
+        // Wire swimlane clicks
+        visualBoard.querySelectorAll('.sched-block').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const sid = btn.dataset.sid;
+            selectedSchedId = selectedSchedId === sid ? null : sid;
+            renderSOP();
+          });
+        });
+        const btnClearSel = document.getElementById('btn-clear-sched-sel');
+        if (btnClearSel) {
+          btnClearSel.addEventListener('click', function () {
+            selectedSchedId = null;
+            renderSOP();
+          });
+        }
+        const btnJumpCard = document.getElementById('btn-jump-sched-card');
+        if (btnJumpCard) {
+          btnJumpCard.addEventListener('click', function () {
+            const el = document.getElementById('sched-card-' + selectedSchedId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        }
+
+        // 2. Render Category Filter Bar
+        const filterBar = document.getElementById('schedule-filter-bar');
+        const filterCats = [
+          { key: 'all', zh: '全部时段', en: 'All', extra: state.schedule.length + (enOnly ? '' : '段') },
+          { key: 'baby', zh: '宝宝照护', en: 'Baby Care', extra: fmtHours(catMins.baby) },
+          { key: 'nap', zh: '小睡窗口', en: 'Nap Window', extra: fmtHours(catMins.nap) },
+          { key: 'meal', zh: '烹饪出餐', en: 'Cooking', extra: fmtHours(catMins.meal) },
+          { key: 'house', zh: '清洁收尾', en: 'Cleaning', extra: fmtHours(catMins.house) },
+          { key: 'rest', zh: '休息下班', en: 'Off Duty', extra: '21:30+' }
+        ];
+        filterBar.innerHTML =
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            filterCats.map(function (fc) {
+              const isAct = activeSchedCat === fc.key;
+              const dot = fc.key === 'all' ? '' : '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + SCHED_CAT_META[fc.key].barColor + ';"></span>';
+              return (
+                '<button type="button" data-scat="' + fc.key + '" class="sched-cat-btn text-xs font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 transition-colors ' +
+                  (isAct ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'btn-ghost') + '">' +
+                  dot +
+                  '<span>' + escHtml(enOnly ? fc.en : fc.zh) + '</span>' +
+                  '<span class="font-mono opacity-80">' + escHtml(fc.extra) + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>';
+
+        filterBar.querySelectorAll('.sched-cat-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.scheduleCatFilter = btn.dataset.scat;
+            saveState(); renderSOP();
+          });
+        });
+
+        // 3. Render Timeline / Compact List Cards
+        const filteredSched = enrichedSched.filter(function (item) {
+          return activeSchedCat === 'all' || item.meta.cat === activeSchedCat;
+        });
+        const scContainer = document.getElementById('schedule-list');
+
+        if (!filteredSched.length) {
+          scContainer.innerHTML = '<div class="surface-subtle p-4 text-xs text-[var(--muted-foreground)]">当前分类下暂无时段安排，可切换「全部时段」或下方新增。</div>';
+        } else if (activeSchedView === 'list') {
+          scContainer.innerHTML = '<div class="space-y-2">' + filteredSched.map(function (item) {
+            const s = item.slot;
+            const m = item.meta;
+            const isSel = selectedSchedId === s.id;
+            return (
+              '<div id="sched-card-' + escHtml(s.id) + '" class="surface-subtle p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2' + (isSel ? ' sched-card-highlight' : '') + '">' +
+                '<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-2 shrink-0 sm:w-44">' +
+                    '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + m.catInfo.barColor + ';"></span>' +
+                    '<span class="font-mono text-xs font-semibold text-[var(--primary)] tabular-nums">' + escHtml(s.time) + '</span>' +
+                  '</div>' +
+                  '<div class="min-w-0 space-y-0.5">' +
+                    (enOnly ? '' : '<div class="text-sm font-medium text-[var(--foreground)]">' + escHtml(s.zh) + '</div>') +
+                    '<div class="' + (enOnly ? 'text-sm font-medium text-[var(--foreground)]' : 'text-xs text-[var(--muted-foreground)]') + '">' + escHtml(s.en) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" class="sc-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 self-end sm:self-center shrink-0" data-id="' + escHtml(s.id) + '">删除</button>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
+        } else {
+          // Visual grouped connected timeline cards
+          const groups = [
+            { key: 'morning', zh: '早晨与上午 · 起床、散步与上午小睡', en: 'Morning · Breakfast, Walk & AM Nap', range: '07:30 – 11:30', items: [] },
+            { key: 'midday',  zh: '午间与午后 · 午餐、下午小睡高效窗口', en: 'Midday & Afternoon · Lunch, PM Nap & Rest', range: '11:30 – 17:00', items: [] },
+            { key: 'evening', zh: '傍晚与夜间 · 19:45 开饭、收尾与下班', en: 'Evening · 19:45 Dinner, Cleanup & Off Duty', range: '17:00 – 21:30+', items: [] }
+          ];
+          filteredSched.forEach(function (item) {
+            const st = item.meta.range.startMin;
+            if (st === null || st < 690) groups[0].items.push(item);
+            else if (st < 1020) groups[1].items.push(item);
+            else groups[2].items.push(item);
+          });
+
+          scContainer.innerHTML = groups.filter(function (g) { return g.items.length > 0; }).map(function (g) {
+            const cardsHtml = g.items.map(function (item, idx) {
+              const s = item.slot;
+              const m = item.meta;
+              const isLast = idx === g.items.length - 1;
+              const isSel = selectedSchedId === s.id;
+              const tags = enOnly ? m.tagsEn : m.tagsZh;
+              const tagsHtml = tags.length
+                ? '<div class="flex flex-wrap gap-1.5 pt-1">' + tags.map(function (t) {
+                    return '<span class="badge-neutral text-xs px-2 py-0.5 rounded-full">' + escHtml(t) + '</span>';
+                  }).join('') + '</div>'
+                : '';
+              return (
+                '<div class="flex gap-3">' +
+                  // Connected vertical icon rail
+                  '<div class="flex flex-col items-center shrink-0">' +
+                    '<button type="button" data-sid="' + escHtml(s.id) + '" class="sched-rail-btn ' + m.catInfo.css + ' w-10 h-10 rounded-xl flex items-center justify-center shrink-0 cursor-pointer" title="' + escHtml(s.time) + '">' +
+                      m.catInfo.icon +
+                    '</button>' +
+                    (isLast ? '' : '<div class="w-0.5 flex-1 my-1 rounded-full bg-[var(--border)]"></div>') +
+                  '</div>' +
+                  // Timeline Card
+                  '<div id="sched-card-' + escHtml(s.id) + '" class="surface-subtle p-3.5 flex-1 min-w-0 ' + (isLast ? '' : 'mb-2.5') + (isSel ? ' sched-card-highlight' : '') + '">' +
+                    '<div class="flex items-start justify-between gap-2">' +
+                      '<div class="flex flex-wrap items-center gap-1.5">' +
+                        '<span class="font-mono text-xs font-semibold text-[var(--primary)] tabular-nums">' + escHtml(s.time) + '</span>' +
+                        (m.range.durationLabel ? '<span class="badge-neutral text-xs font-mono px-2 py-0.5 rounded-full">' + escHtml(m.range.durationLabel) + '</span>' : '') +
+                        '<span class="' + m.catInfo.css + ' text-xs font-medium px-2 py-0.5 rounded-full">' + escHtml(enOnly ? m.catInfo.en : m.catInfo.zh) + '</span>' +
+                      '</div>' +
+                      '<button type="button" class="sc-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1.5 py-0.5 shrink-0" data-id="' + escHtml(s.id) + '">删除</button>' +
+                    '</div>' +
+                    '<div class="mt-1.5 space-y-0.5">' +
+                      (enOnly ? '' : '<div class="text-sm font-medium text-[var(--foreground)] leading-relaxed">' + escHtml(s.zh) + '</div>') +
+                      '<div class="' + (enOnly ? 'text-sm font-medium text-[var(--foreground)] leading-relaxed' : 'text-xs text-[var(--muted-foreground)] leading-relaxed') + '">' + escHtml(s.en) + '</div>' +
+                    '</div>' +
+                    tagsHtml +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+            return (
+              '<div class="space-y-2.5">' +
+                '<div class="flex items-center justify-between gap-2 pb-1 border-b border-[var(--card-border)]">' +
+                  '<span class="text-xs font-semibold text-[var(--foreground)]">' + escHtml(enOnly ? g.en : g.zh) + '</span>' +
+                  '<span class="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">' + escHtml(g.range) + '</span>' +
+                '</div>' +
+                '<div>' + cardsHtml + '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        scContainer.querySelectorAll('.sched-rail-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedSchedId = selectedSchedId === btn.dataset.sid ? null : btn.dataset.sid;
+            renderSOP();
+          });
+        });
+
         scContainer.querySelectorAll('.sc-del').forEach(function (btn) {
           btn.addEventListener('click', function () {
+            if (selectedSchedId === btn.dataset.id) selectedSchedId = null;
             state.schedule = state.schedule.filter(function (x) { return x.id !== btn.dataset.id; });
             saveState(); renderSOP();
           });
@@ -2424,13 +2969,21 @@
           showToast('已新增家规');
         });
 
+        document.querySelectorAll('.sched-view-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.scheduleView = btn.dataset.sview;
+            saveState(); renderSOP();
+          });
+        });
+
         document.getElementById('form-add-schedule').addEventListener('submit', function (e) {
           e.preventDefault();
           const time = document.getElementById('sched-time').value.trim();
+          const cat = document.getElementById('sched-cat').value;
           const zh = document.getElementById('sched-zh').value.trim();
           const en = document.getElementById('sched-en').value.trim();
           if (!time || (!zh && !en)) return;
-          state.schedule.push({ id: 'sc-' + Date.now(), time: time, zh: zh || en, en: en || zh });
+          state.schedule.push({ id: 'sc-' + Date.now(), time: time, cat: cat, zh: zh || en, en: en || zh });
           document.getElementById('sched-time').value = '';
           document.getElementById('sched-zh').value = '';
           document.getElementById('sched-en').value = '';

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="香港外佣 Grace (ONON31110PF) 入职 Onboarding、双语作息规范、薪资假期台账与安乐窝合约管理工作台" />
+  <meta name="description" content="香港外佣 Grace (ONON31110PF) 入职 Onboarding、双语家规与每日时间表、每周深度清洁、中式家常快手菜与宝宝辅食菜单、宝宝日志及合约管理工作台" />
   <title>家政管家 · Grace 入职与日常管理工作台</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -201,7 +201,7 @@
 </head>
 <body class="min-h-screen antialiased">
 
-  <!-- PRINT HANDBOOK CONTAINER (Hidden on screen, used when printing handbook or receipt) -->
+  <!-- PRINT SHEET (Handbook / Recipes / Baby Log / Salary Receipt) -->
   <div id="print-sheet" class="hidden print-only p-6 max-w-4xl mx-auto"></div>
 
   <!-- MAIN APP SHELL -->
@@ -211,7 +211,6 @@
     <header class="surface-card p-4 sm:p-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex items-start sm:items-center gap-4 min-w-0">
-          <!-- Real cropped photo avatar (click to enlarge) -->
           <button type="button" id="btn-open-photo" class="relative shrink-0 group rounded-2xl overflow-hidden border border-[var(--border)] focus:outline-none" title="点击放大查看真实照片或更换彩照">
             <img id="hero-avatar" alt="Grace 真实照片" class="w-16 h-20 sm:w-20 sm:h-24 object-cover object-top block" />
             <span class="absolute inset-x-0 bottom-0 bg-black/55 text-white text-xs py-0.5 text-center opacity-0 group-hover:opacity-100 transition-opacity">放大</span>
@@ -223,7 +222,7 @@
               <span class="badge-ok text-xs font-medium px-2.5 py-0.5 rounded-full">已签约 · 完约现成菲佣</span>
             </div>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-              编号 <span class="font-mono text-[var(--foreground)]">ONON31110PF</span> · 37岁 · 香港10年稳定完约 · 纯英语沟通 · 安乐窝 <span class="font-mono">ON20261215</span>
+              编号 <span class="font-mono text-[var(--foreground)]">ONON31110PF</span> · 37岁 · 香港10年稳定完约 · 纯英语沟通 · 1岁宝宝 + WFH 家庭
             </p>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
               <span>签约日：<strong class="text-[var(--foreground)] tabular-nums">2026-12-14</strong></span>
@@ -233,7 +232,7 @@
           </div>
         </div>
 
-        <!-- Countdown & Utility Controls -->
+        <!-- Countdown & Quick Print/Backup -->
         <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 border-[var(--card-border)] pt-3 lg:pt-0">
           <div class="flex items-center gap-3">
             <div class="surface-subtle px-3.5 py-2 text-right">
@@ -246,8 +245,9 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-print-handbook" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">打印英文交接手册</button>
-            <button type="button" id="btn-backup-modal" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">备份/恢复数据</button>
+            <button type="button" id="btn-print-handbook" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">打印家规与时间表</button>
+            <button type="button" id="btn-print-recipes" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">打印中餐辅食手册</button>
+            <button type="button" id="btn-backup-modal" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">备份/恢复</button>
           </div>
         </div>
       </div>
@@ -262,25 +262,25 @@
       </div>
     </header>
 
-    <!-- NAVIGATION TABS -->
+    <!-- NAVIGATION TABS (6 Focused Modules) -->
     <nav aria-label="主导航" class="surface-card p-1.5 overflow-x-auto no-scrollbar">
       <div class="flex items-center gap-1 min-w-max">
         <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="pre-arrival" aria-selected="true">入职前准备</button>
         <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="onboarding" aria-selected="false">30天带教计划</button>
-        <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="sop" aria-selected="false">双语作息与红线</button>
-        <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="ledger" aria-selected="false">薪资、假期与记账</button>
+        <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="sop" aria-selected="false">家规、作息与周清洁</button>
+        <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="recipes" aria-selected="false">中餐与辅食菜单</button>
+        <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="ledger" aria-selected="false">宝宝日志与薪资假期</button>
         <button type="button" class="pill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap" data-tab="profile" aria-selected="false">档案与安乐窝合约</button>
       </div>
     </nav>
 
     <!-- ==================== TAB 1: PRE-ARRIVAL ==================== -->
     <section id="tab-pre-arrival" class="space-y-5">
-      <!-- Visa & Arrival Timeline Stepper -->
       <div class="surface-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-semibold text-[var(--foreground)]">签证与到职里程碑（完约现成工）</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">依据安乐窝官方时程（总计约 1–2 个月）：点击任意阶段更新当前状态与备注</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">依据安乐窝官方时程（约 1–2 个月）：点击状态标签可循环更新，备注实时保存</p>
           </div>
           <span class="badge-warn text-xs px-2.5 py-1 rounded-full">红线：入境处补件限 7 天 · 中介签文件限 10 天</span>
         </div>
@@ -291,34 +291,34 @@
       <div class="surface-card p-4 sm:p-5 space-y-3.5">
         <div>
           <h2 class="text-base font-semibold text-[var(--foreground)]">基于 Grace 真实履历的 Onboarding 重点画像</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">已从安乐窝简历（ONON31110PF）提取优势与 3 个必须提前准备的带教重点</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">结合安乐窝简历（ONON31110PF）与你家 1 岁宝宝 + 男雇主居家办公（WFH）场景提炼</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="surface-subtle p-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-[var(--foreground)]">重点 1 · 婴幼儿护理需手把手带教</span>
+              <span class="text-sm font-semibold text-[var(--foreground)]">重点 1 · 1 岁宝宝护理需手把手带教</span>
               <span class="badge-err text-xs px-2 py-0.5 rounded-full">高优补齐</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              简历「照顾婴儿」勾选<strong class="text-[var(--foreground)]">无经验</strong>，上份浅水湾雇主带的是 5 岁和 8 岁小孩（她本人有 10 岁女儿且意向愿意照顾婴儿）。前两周须重点示范抱姿护颈、奶瓶消毒冲泡、辅食卫生防噎、洗澡测温及爬行学步区安全。
+              简历「照顾婴儿」勾选<strong class="text-[var(--foreground)]">无经验</strong>（上份浅水湾雇主带 5 岁及 8 岁儿童）。前两周须手把手示范 11–14 月龄安全切法（圆果竖切四瓣）、试温、防摔及填报《宝宝每日记录》。
             </p>
           </div>
           <div class="surface-subtle p-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-[var(--foreground)]">重点 2 · 纯英语沟通 + 双语交接卡</span>
-              <span class="badge-warn text-xs px-2 py-0.5 rounded-full">语言适配</span>
+              <span class="text-sm font-semibold text-[var(--foreground)]">重点 2 · 纯英语沟通 + 居家办公边界</span>
+              <span class="badge-warn text-xs px-2 py-0.5 rounded-full">清晰对齐</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              英语「好」，粤语和普通话未勾选。建议提前统一家庭「唯一主负责人（Primary Employer）」下达英文指令，并打印本工作台的<strong class="text-[var(--foreground)]">英文版作息表、红线清单与厨房贴纸</strong>贴在墙面。
+              Grace 英语「好」、无粤/普基础，且上份工白天有成年人在家。Day 1 务必用英文对齐 <strong class="text-[var(--foreground)]">Sir 关门/戴耳机「勿扰模式」</strong>、WhatsApp 群沟通机制，以及 Ma'am 19:45 到家开饭节奏。
             </p>
           </div>
           <div class="surface-subtle p-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-[var(--foreground)]">重点 3 · 做饭频率 & 未来一年返乡计划</span>
-              <span class="badge-warn text-xs px-2 py-0.5 rounded-full">提前对齐</span>
+              <span class="text-sm font-semibold text-[var(--foreground)]">重点 3 · 定量做饭与年内返乡计划</span>
+              <span class="badge-warn text-xs px-2 py-0.5 rounded-full">提前安排</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              上份工作「不需每天煮食」，虽会中餐和街市买菜，前两周需对齐少油少盐口味与宝宝辅食。另简历勾选了<strong class="text-[var(--foreground)]">未来一年计划回乡度假</strong>，建议入职前先聊清预计日期，并提醒条款 20（返乡 OEC 须外佣自理）。
+              上份工作「不需每天煮食」，务必配一套<strong class="text-[var(--foreground)]">量勺（tbsp/tsp）</strong>，第一周直接按本工作台 10 道快手菜轮换（放盐前盛出一小份给宝宝）。另简历勾选「计划一年内回乡」，需提前确认日期与 OEC（条款 20 自理）。
             </p>
           </div>
           <div class="surface-subtle p-3.5 space-y-1.5">
@@ -327,7 +327,7 @@
               <span class="badge-ok text-xs px-2 py-0.5 rounded-full">极佳底子</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              2016–2025 同一屯门雇主连续做满 8 年、2025–2027 浅水湾完约；吃猪肉（无宗教饮食限制）、不烟不酒、接受特殊情况平日调休、且上份工白天有成年人在家，对同住多代家庭适应度高。
+              2016–2025 同一屯门雇主连续做满 8 年、2025–2027 浅水湾完约；吃猪肉（完全兼容中式猪肉/排骨菜谱）、不烟不酒、接受特殊情况平日调休，稳定性极高。
             </p>
           </div>
         </div>
@@ -344,25 +344,23 @@
             <button type="button" class="pre-filter btn-primary text-xs px-3 py-1.5 rounded-lg" data-cat="all">全部</button>
             <button type="button" class="pre-filter btn-ghost text-xs px-3 py-1.5 rounded-lg" data-cat="legal">签证与合规</button>
             <button type="button" class="pre-filter btn-ghost text-xs px-3 py-1.5 rounded-lg" data-cat="health">体检与保险</button>
-            <button type="button" class="pre-filter btn-ghost text-xs px-3 py-1.5 rounded-lg" data-cat="home">居家与沟通</button>
+            <button type="button" class="pre-filter btn-ghost text-xs px-3 py-1.5 rounded-lg" data-cat="home">居家与厨房筹备</button>
           </div>
         </div>
 
-        <!-- Progress bar -->
         <div class="w-full h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--foreground) 10%, transparent);">
           <div id="pre-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--success);"></div>
         </div>
 
         <div id="pre-checklist-items" class="space-y-2.5"></div>
 
-        <!-- Add custom pre-arrival task -->
         <form id="form-add-pre" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[var(--card-border)]">
-          <select id="pre-new-cat" class="input-field sm:w-36">
+          <select id="pre-new-cat" class="input-field sm:w-40">
             <option value="legal">签证与合规</option>
             <option value="health">体检与保险</option>
-            <option value="home">居家与沟通</option>
+            <option value="home">居家与厨房筹备</option>
           </select>
-          <input id="pre-new-title" type="text" class="input-field flex-1" placeholder="补充一项入职前待办（例如：买宝宝安全门栏 / 提前发房间照片）..." />
+          <input id="pre-new-title" type="text" class="input-field flex-1" placeholder="补充一项入职前待办（例如：买量勺 / 准备宝宝专用砧板海绵）..." />
           <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg shrink-0">添加待办</button>
         </form>
       </div>
@@ -374,29 +372,27 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-semibold text-[var(--foreground)]">30 天系统化 Onboarding 带教计划</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">前两周「先立规矩 + 手把手示范」，第 3–4 周「独立执行 + 温和复盘」，每条附英文沟通话术</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">前两周「立规矩 + 手把手示范 + 一锅两吃上手」，第 3–4 周「周清洁闭环 + 温和复盘」</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="onboard-progress-badge" class="badge-info text-xs font-medium px-3 py-1 rounded-full tabular-nums">0 / 0 已完成</span>
-            <button type="button" id="btn-copy-onboard-en" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制当前阶段英文要点</button>
+            <button type="button" id="btn-copy-onboard-en" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制本阶段英文要点</button>
           </div>
         </div>
 
-        <!-- Phase Selector -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="phase-tabs">
           <button type="button" class="phase-btn btn-primary text-xs font-medium px-3.5 py-2 rounded-xl whitespace-nowrap" data-phase="day1">Day 1 · 报到与立规矩</button>
-          <button type="button" class="phase-btn btn-ghost text-xs font-medium px-3.5 py-2 rounded-xl whitespace-nowrap" data-phase="week1">Week 1 · 婴幼儿与家务示范</button>
-          <button type="button" class="phase-btn btn-ghost text-xs font-medium px-3.5 py-2 rounded-xl whitespace-nowrap" data-phase="week2">Week 2 · 口味校准与首轮复盘</button>
-          <button type="button" class="phase-btn btn-ghost text-xs font-medium px-3.5 py-2 rounded-xl whitespace-nowrap" data-phase="week34">Week 3–4 · 深度清洁与满月评估</button>
+          <button type="button" class="phase-btn btn-ghost text-xs font-medium px-3.5 py-2 rounded-xl whitespace-nowrap" data-phase="week1">Week 1 · 宝宝护理与量勺做饭</button>
+          <button type="button" class="phase-btn btn-ghost text-xs font-medium px-3.5 py-2 rounded-xl whitespace-nowrap" data-phase="week2">Week 2 · 节奏校准与首轮复盘</button>
+          <button type="button" class="phase-btn btn-ghost text-xs font-medium px-3.5 py-2 rounded-xl whitespace-nowrap" data-phase="week34">Week 3–4 · 周清洁闭环与满月评估</button>
         </div>
 
         <div id="phase-description" class="surface-subtle p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
 
         <div id="onboarding-list" class="space-y-2.5"></div>
 
-        <!-- Add custom onboarding task -->
         <form id="form-add-onboard" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-[var(--card-border)]">
-          <input id="onboard-new-zh" type="text" class="input-field sm:col-span-5" placeholder="中文任务（例如：演示宝宝推车折叠与电梯安全）" />
+          <input id="onboard-new-zh" type="text" class="input-field sm:col-span-5" placeholder="中文任务（例如：演示空气炸锅烤鸡扒温度）" />
           <input id="onboard-new-en" type="text" class="input-field sm:col-span-5" placeholder="English instruction for Grace (optional)" />
           <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg sm:col-span-2">加入本阶段</button>
         </form>
@@ -404,29 +400,27 @@
 
       <!-- Weekly Check-in Notes -->
       <div class="surface-card p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-semibold text-[var(--foreground)]">磨合期复盘日志（15 分钟双语 Check-in 记录）</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">建议「2 条肯定 + 1–2 条具体改进」原则，避免积压情绪</p>
-          </div>
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">磨合期复盘日志（15 分钟双语 Check-in）</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">建议「2 条具体肯定 + 1–2 条具体改进」原则，保持清晰轻松的合作关系</p>
         </div>
         <form id="form-add-checkin" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <input id="checkin-date" type="date" class="input-field sm:col-span-3" />
           <input id="checkin-good" type="text" class="input-field sm:col-span-4" placeholder="做得好的地方（表扬具体细节）" />
-          <input id="checkin-improve" type="text" class="input-field sm:col-span-3" placeholder="下周微调项（如辅食盐度/收纳）" />
+          <input id="checkin-improve" type="text" class="input-field sm:col-span-3" placeholder="下周微调项（如菜肴盐度/午后备菜）" />
           <button type="submit" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg sm:col-span-2">记录复盘</button>
         </form>
         <div id="checkin-list" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: BILINGUAL SOP & RULES ==================== -->
+    <!-- ==================== TAB 3: HOUSE RULES, SCHEDULE & WEEKLY CLEANING ==================== -->
     <section id="tab-sop" class="hidden space-y-5">
-      <!-- Display Mode Switcher -->
+      <!-- Language Display Switcher & Quick Copy -->
       <div class="surface-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-semibold text-[var(--foreground)]">中英双语作息表、家庭红线与专项 SOP</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">随时切换到「仅英文视图」直接给 Grace 看，或一键复制发 WhatsApp / 打印贴在冰箱上</p>
+          <h2 class="text-base font-semibold text-[var(--foreground)]">入职家规、每日时间表与每周深度清洁</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">已完整融合你上传的《菲佣入职家规与每日工作时间表》，支持切换纯英文视图或一键发 WhatsApp</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl p-1 border border-[var(--border)] bg-[var(--background)]">
@@ -437,78 +431,233 @@
         </div>
       </div>
 
-      <!-- Daily Routine Schedule -->
+      <!-- 5-Category House Rules & Safety Guidelines -->
+      <div class="surface-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">一、核心家规与安全红线 · House Rules &amp; Safety Guidelines</h3>
+            <p id="rules-ack-summary" class="text-xs text-[var(--muted-foreground)] mt-0.5">Day 1 逐条核对确认：已确认 0 / 14 条</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="rule-cat-btn btn-primary text-xs px-2.5 py-1 rounded-lg" data-rcat="all">全部 (5类)</button>
+            <button type="button" class="rule-cat-btn btn-ghost text-xs px-2.5 py-1 rounded-lg" data-rcat="priority">优先级</button>
+            <button type="button" class="rule-cat-btn btn-ghost text-xs px-2.5 py-1 rounded-lg" data-rcat="baby">宝宝红线</button>
+            <button type="button" class="rule-cat-btn btn-ghost text-xs px-2.5 py-1 rounded-lg" data-rcat="hygiene">卫生擦窗</button>
+            <button type="button" class="rule-cat-btn btn-ghost text-xs px-2.5 py-1 rounded-lg" data-rcat="boundary">隐私财务</button>
+            <button type="button" class="rule-cat-btn btn-ghost text-xs px-2.5 py-1 rounded-lg" data-rcat="wfh">WFH沟通</button>
+            <button type="button" id="btn-copy-rules" class="btn-ghost text-xs font-medium px-2.5 py-1 rounded-lg">复制英文</button>
+          </div>
+        </div>
+
+        <div id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <form id="form-add-rule" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-[var(--card-border)]">
+          <select id="rule-cat" class="input-field sm:col-span-2">
+            <option value="baby">宝宝红线</option>
+            <option value="hygiene">卫生擦窗</option>
+            <option value="boundary">隐私财务</option>
+            <option value="wfh">WFH沟通</option>
+            <option value="priority">优先级</option>
+          </select>
+          <input id="rule-zh" type="text" class="input-field sm:col-span-4" placeholder="新增中文家规..." />
+          <input id="rule-en" type="text" class="input-field sm:col-span-4" placeholder="English rule for Grace..." />
+          <button type="submit" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg sm:col-span-2">新增家规</button>
+        </form>
+      </div>
+
+      <!-- Daily Work Schedule (07:30 - 21:30+) -->
       <div class="surface-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">每日作息时间表 · Daily Schedule</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">可根据宝宝月龄作息随时修改或增删时间段（修改自动保存）</p>
+            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">二、每日工作参考时间表 · Daily Schedule（07:30 – 21:30+）</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">贴合男雇主居家办公、女雇主 19:45 到家开饭与 1 岁宝宝双小睡节奏；随时可增删微调</p>
           </div>
-          <button type="button" id="btn-copy-schedule" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制英文作息表</button>
+          <button type="button" id="btn-copy-schedule" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制英文时间表</button>
         </div>
         <div id="schedule-list" class="space-y-2"></div>
         <form id="form-add-schedule" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-[var(--card-border)]">
-          <input id="sched-time" type="text" class="input-field sm:col-span-2" placeholder="如 14:30-15:30" />
-          <input id="sched-zh" type="text" class="input-field sm:col-span-4" placeholder="中文安排（例如：准备宝宝下午加餐水果）" />
-          <input id="sched-en" type="text" class="input-field sm:col-span-4" placeholder="English task (e.g., Prepare baby afternoon fruit snack)" />
+          <input id="sched-time" type="text" class="input-field sm:col-span-2" placeholder="如 16:00 – 16:30" />
+          <input id="sched-zh" type="text" class="input-field sm:col-span-4" placeholder="中文工作内容" />
+          <input id="sched-en" type="text" class="input-field sm:col-span-4" placeholder="English Instructions" />
           <button type="submit" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg sm:col-span-2">新增时段</button>
         </form>
       </div>
 
-      <!-- House Rules / Red Lines -->
+      <!-- Weekly Deep Cleaning Schedule (Mon-Sun) -->
       <div class="surface-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">核心家庭红线 · House Rules &amp; Boundaries</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">语气尊重但边界清晰，建议 Day 1 逐条核对并勾选确认</p>
+            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">三、每周深度清洁计划 · Weekly Cleaning Schedule</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">每天利用 13:30–15:30 宝宝午睡时段完成 1 项深度清洁；支持每周打卡与一键重置</p>
           </div>
-          <button type="button" id="btn-copy-rules" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制英文红线清单</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-copy-cleaning" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制英文周计划</button>
+            <button type="button" id="btn-reset-cleaning" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">重置本周打卡</button>
+          </div>
         </div>
-        <div id="rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        <form id="form-add-rule" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-[var(--card-border)]">
-          <input id="rule-zh" type="text" class="input-field sm:col-span-5" placeholder="新增中文家规（例如：外出推车过马路先停看）" />
-          <input id="rule-en" type="text" class="input-field sm:col-span-5" placeholder="English rule for Grace" />
-          <button type="submit" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg sm:col-span-2">新增红线</button>
-        </form>
+        <div id="weekly-cleaning-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
       </div>
 
-      <!-- Specialized Baby & Kitchen SOP Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="surface-card p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">婴幼儿安全与辅食红线卡 · Baby Safety Card</h3>
-            <button type="button" id="btn-copy-baby-card" class="btn-ghost text-xs px-2.5 py-1 rounded-lg">复制英文</button>
-          </div>
-          <div id="baby-sop-list" class="space-y-2.5 text-xs"></div>
+      <!-- Household Preferences Memo -->
+      <div class="surface-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">四、我家电器与紧急备忘（随时补充并复制发 Grace）</h3>
+          <button type="button" id="btn-copy-prefs" class="btn-ghost text-xs px-3 py-1.5 rounded-lg">复制发送</button>
         </div>
-
-        <div class="surface-card p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">我家偏好备忘（饮食 / 家电 / 宝宝习惯）</h3>
-            <button type="button" id="btn-copy-prefs" class="btn-ghost text-xs px-2.5 py-1 rounded-lg">复制发送</button>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label for="pref-cooking" class="block text-xs font-medium text-[var(--foreground)] mb-1">买菜与补货提醒 / Grocery &amp; Supplies</label>
+            <textarea id="pref-cooking" rows="3" class="input-field"></textarea>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)]">填写你家具体偏好（自动保存），方便随时发给 Grace 参考</p>
-          <div class="space-y-2.5">
-            <div>
-              <label for="pref-cooking" class="block text-xs font-medium text-[var(--foreground)] mb-1">饮食口味与常做菜 / Cooking &amp; Diet Preferences</label>
-              <textarea id="pref-cooking" rows="3" class="input-field" placeholder="例如：少油少盐不放味精；晚餐两菜一汤；宝宝忌口清单..."></textarea>
-            </div>
-            <div>
-              <label for="pref-appliances" class="block text-xs font-medium text-[var(--foreground)] mb-1">洗衣与家电使用规范 / Laundry &amp; Appliances</label>
-              <textarea id="pref-appliances" rows="3" class="input-field" placeholder="例如：宝宝衣物单独用婴儿洗衣液洗；丝绸/羊毛勿进烘干机..."></textarea>
-            </div>
-            <div>
-              <label for="pref-emergency" class="block text-xs font-medium text-[var(--foreground)] mb-1">紧急联系人与医院信息 / Emergency Contacts (仅存本机)</label>
-              <textarea id="pref-emergency" rows="2" class="input-field" placeholder="例如：将军澳医院急诊 / 宝琳儿科诊所 / 雇主联络方式（仅存本机浏览器）"></textarea>
-            </div>
+          <div>
+            <label for="pref-appliances" class="block text-xs font-medium text-[var(--foreground)] mb-1">洗衣与家电规范 / Laundry &amp; Appliances</label>
+            <textarea id="pref-appliances" rows="3" class="input-field"></textarea>
+          </div>
+          <div>
+            <label for="pref-emergency" class="block text-xs font-medium text-[var(--foreground)] mb-1">紧急联系人与医院 / Emergency (仅存本机)</label>
+            <textarea id="pref-emergency" rows="3" class="input-field"></textarea>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: LEDGER & LEAVE ==================== -->
+    <!-- ==================== TAB 4: CHINESE DISHES & BABY MEALS ==================== -->
+    <section id="tab-recipes" class="hidden space-y-5">
+      <!-- Today's Meal Picker Bar (WhatsApp Generator!) -->
+      <div class="surface-card p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">中式家常快手菜（10 道）与 1 岁宝宝辅食菜单（6 组）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">点击菜谱上的「加入今日菜单」，一键生成含完整英文步骤的 WhatsApp 做饭指令发给 Grace</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl p-1 border border-[var(--border)] bg-[var(--background)]">
+              <button type="button" class="recipe-lang-btn btn-primary text-xs font-medium px-3 py-1 rounded-lg" data-rmode="bilingual">中英对照</button>
+              <button type="button" class="recipe-lang-btn text-xs font-medium px-3 py-1 rounded-lg text-[var(--muted-foreground)]" data-rmode="en">给 Grace 看 (EN)</button>
+            </div>
+            <button type="button" id="btn-copy-today-menu" class="btn-primary text-xs font-medium px-3.5 py-1.5 rounded-lg">复制今日英文菜单发 WhatsApp</button>
+            <button type="button" id="btn-clear-today-menu" class="btn-ghost text-xs px-2.5 py-1.5 rounded-lg">清空已选</button>
+          </div>
+        </div>
+
+        <!-- Selected Today's Menu Pills -->
+        <div id="today-menu-bar" class="surface-subtle p-3 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">今日已选菜单：暂未选择（推荐每晚 2 菜 1 汤 + 1 组宝宝辅食）</span>
+        </div>
+
+        <!-- Practical Tip from Doc 2 -->
+        <div class="surface-subtle p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div class="space-y-0.5">
+            <strong class="text-[var(--foreground)]">一锅两吃实操建议（入职第一周）</strong>
+            <p class="text-[var(--muted-foreground)]">每天晚饭从 10 道快手菜中选 2 菜 1 汤循环；蒸肉饼、清蒸鱼、番茄炒蛋等可在<strong class="text-[var(--foreground)]">放盐与酱油前先盛出一小份给宝宝</strong>，减少同时开两锅的压力。</p>
+          </div>
+          <span class="badge-ok px-2.5 py-1 rounded-full shrink-0 self-start sm:self-center">配量勺 tbsp / tsp</span>
+        </div>
+      </div>
+
+      <!-- Basic Kitchen Rules (3 Golden Formulas) -->
+      <div class="surface-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">一、厨房通用标准 · Basic Kitchen Rules</h3>
+          <button type="button" id="btn-copy-kitchen-rules" class="btn-ghost text-xs px-3 py-1 rounded-lg">复制英文厨房标准</button>
+        </div>
+        <div id="kitchen-rules-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <!-- Filter Strip + Recipe Cards -->
+      <div class="surface-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="recipe-filter-group">
+            <button type="button" class="recipe-filter btn-primary text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="all">全部菜单 (16)</button>
+            <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="adult">10 道中式快手菜</button>
+            <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="baby">1 岁宝宝辅食 (11–14月龄)</button>
+            <button type="button" class="recipe-filter btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg" data-rcat="selected">只看今日已选</button>
+          </div>
+          <input id="recipe-search" type="search" class="input-field sm:w-56" placeholder="搜食材或菜名（如 三文鱼 / 鸡 / 虾）" />
+        </div>
+
+        <!-- Baby Food Strict Rules Banner (shown when viewing all or baby) -->
+        <div id="baby-food-rules-box" class="surface-subtle p-3.5 space-y-1.5 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="badge-err font-semibold px-2 py-0.5 rounded-md">宝宝饮食铁律</span>
+            <strong class="text-[var(--foreground)]">Baby Food Rules (11–14 Months)</strong>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">1. 调味铁律：</strong>一岁前严禁加盐、糖、酱油、蜂蜜；满一岁后仅极少量天然提味或 1–2 滴低钠宝宝酱油。(NO salt, sugar, soy sauce, or honey before 1 year old. Keep seasoning extremely mild after 1 year old.)
+          </p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">2. 防噎安全切法：</strong>食材须煮至两指轻松捏烂；葡萄、蓝莓、圣女果、草莓等圆颗粒水果必须竖切四瓣（Quartered），严禁整颗喂食。(Everything must be soft enough to squish between two fingers. Always cut round fruits into quarters lengthwise.)
+          </p>
+        </div>
+
+        <div id="recipe-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+
+        <!-- Add Custom Family Dish -->
+        <form id="form-add-recipe" class="space-y-2 pt-4 border-t border-[var(--card-border)]">
+          <div class="text-xs font-semibold text-[var(--foreground)]">添加自家拿手菜或新宝宝辅食</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <select id="rec-cat" class="input-field sm:col-span-2">
+              <option value="adult">中式家常菜</option>
+              <option value="baby">宝宝辅食</option>
+            </select>
+            <input id="rec-title-zh" type="text" class="input-field sm:col-span-3" placeholder="中文菜名（如 蒸排骨）" />
+            <input id="rec-title-en" type="text" class="input-field sm:col-span-3" placeholder="English Name (e.g., Steamed Pork Ribs)" />
+            <input id="rec-ingredients" type="text" class="input-field sm:col-span-4" placeholder="食材（如 排骨300g、蒜末、豆豉）" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="rec-steps-en" type="text" class="input-field sm:col-span-10" placeholder="English Steps（用分号 ; 分隔步骤，方便直接发 Grace）" />
+            <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg sm:col-span-2">保存新菜谱</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BABY DAILY LOG, LEDGER & HOLIDAYS ==================== -->
     <section id="tab-ledger" class="hidden space-y-5">
-      <!-- Salary Configuration Strip -->
+      <!-- Baby Daily Log (From Doc 1 Section 4!) -->
+      <div class="surface-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">宝宝每日记录表 · Baby Daily Log</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">每日 21:00–21:30 填写；支持在线记录、一键复制英文填写模板发 WhatsApp 给 Grace，或打印纸质表格</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-copy-babylog-tpl" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">复制英文打卡模板给 Grace</button>
+            <button type="button" id="btn-print-babylog" class="btn-ghost text-xs font-medium px-3 py-1.5 rounded-lg">打印空白记录表</button>
+          </div>
+        </div>
+
+        <form id="form-add-babylog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2">
+          <input id="bl-date" type="date" class="input-field" />
+          <input id="bl-milk" type="text" class="input-field" placeholder="喝奶/喝水 (如 08:00 180ml)" />
+          <input id="bl-solid" type="text" class="input-field" placeholder="辅食 (如 12:00 三文鱼软饭)" />
+          <input id="bl-nap" type="text" class="input-field" placeholder="睡眠 (如 10:30-11:30)" />
+          <input id="bl-diaper" type="text" class="input-field" placeholder="大小便 (如 尿5次 便1次软条)" />
+          <div class="flex gap-2">
+            <input id="bl-note" type="text" class="input-field flex-1" placeholder="备注(情绪/体温)" />
+            <button type="submit" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg shrink-0">记录</button>
+          </div>
+        </form>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2.5 font-medium">日期 Date</th>
+                <th class="py-2 px-2.5 font-medium">喝奶/喝水 Milk &amp; Water</th>
+                <th class="py-2 px-2.5 font-medium">辅食 Solid Food</th>
+                <th class="py-2 px-2.5 font-medium">睡眠 Naps</th>
+                <th class="py-2 px-2.5 font-medium">大小便 Diapers</th>
+                <th class="py-2 px-2.5 font-medium">备注 Remarks</th>
+                <th class="py-2 px-2 font-medium text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="babylog-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Salary Config & Payroll Receipts -->
       <div class="surface-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -537,14 +686,13 @@
           <div>
             <label for="cfg-restday" class="block text-xs text-[var(--muted-foreground)] mb-1">固定每周休息日</label>
             <select id="cfg-restday" class="input-field">
-              <option value="Sunday">星期日 Sunday</option>
+              <option value="Sunday">星期日 Sunday（9:30 PM 门禁）</option>
               <option value="Saturday">星期六 Saturday</option>
               <option value="Weekday">平日调休 Weekday</option>
             </select>
           </div>
         </div>
 
-        <!-- Add Payroll Entry -->
         <form id="form-add-payroll" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-[var(--card-border)]">
           <input id="pay-month" type="month" class="input-field sm:col-span-3" />
           <input id="pay-amount" type="number" class="input-field sm:col-span-2 tabular-nums" placeholder="实发 HK$" />
@@ -560,14 +708,13 @@
         <div id="payroll-list" class="space-y-2"></div>
       </div>
 
-      <!-- Petty Cash (Grocery Allowance) + Home Leave Tracker -->
+      <!-- Petty Cash + Home Leave -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Grocery Petty Cash -->
         <div class="surface-card p-4 sm:p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">买菜零用金台账（Petty Cash）</h3>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">透明记账，收据核对，避免日后财务误会</p>
+              <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">买菜零用金台账（专袋专用 · 周六核对）</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">超市保留收据，街市随手记账，每周末核对补齐</p>
             </div>
             <div class="text-right">
               <div class="text-xs text-[var(--muted-foreground)]">当前结余</div>
@@ -581,14 +728,13 @@
               <option value="out">买菜实花 (-)</option>
             </select>
             <input id="petty-amount" type="number" step="0.5" class="input-field sm:col-span-3 tabular-nums" placeholder="金额 HK$" />
-            <input id="petty-desc" type="text" class="input-field sm:col-span-4" placeholder="说明（如街市买菜/超市）" />
+            <input id="petty-desc" type="text" class="input-field sm:col-span-4" placeholder="说明（如街市鲜鱼/超市青菜）" />
             <button type="submit" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg sm:col-span-2">记账</button>
           </form>
 
           <div id="petty-list" class="space-y-1.5 max-h-64 overflow-y-auto"></div>
         </div>
 
-        <!-- Home Leave & OEC Tracker -->
         <div class="surface-card p-4 sm:p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -631,8 +777,8 @@
       <div class="surface-card p-4 sm:p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">2027 年香港法定假日追踪（共 15 天）</h3>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">法例严禁「以钱代假」；入职满 3 个月后享有薪法定假日（2027-05-15 起）。可点击切换休假/调休状态</p>
+            <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">2027 年香港劳工处官方 15 天法定假日追踪</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">法例严禁「以钱代假」；入职满 3 个月后享有薪法定假日（2027-05-15 起）。点击右侧标签切换状态</p>
           </div>
           <span id="holiday-summary" class="badge-neutral text-xs px-2.5 py-1 rounded-full tabular-nums">已安排 0 / 15</span>
         </div>
@@ -640,10 +786,9 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: PROFILE & CONTRACT ==================== -->
+    <!-- ==================== TAB 6: PROFILE & CONTRACT ==================== -->
     <section id="tab-profile" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Helper Profile & Work History -->
         <div class="surface-card p-4 sm:p-5 lg:col-span-7 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-semibold text-[var(--foreground)]">Grace 个人档案与 10 年香港履历</h2>
@@ -677,7 +822,6 @@
             </div>
           </div>
 
-          <!-- Work History Timeline -->
           <div class="space-y-2.5">
             <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">香港工作履历（全部完约）</h3>
             <div class="surface-subtle p-3 space-y-1">
@@ -703,14 +847,14 @@
             </div>
           </div>
 
-          <!-- Privacy Local-Only Vault -->
+          <!-- Local-only Vault -->
           <div class="surface-subtle p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-semibold text-[var(--foreground)]">本机私密证件备忘（公网已自动脱敏）</span>
               <span class="badge-ok text-xs px-2 py-0.5 rounded-full">仅存当前浏览器 localStorage</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)]">
-              由于本站点部署在 GitHub Pages 公网，代码层面已主动隐藏雇主身份证、私人手机号及外佣护照号。若需自己在本机备查，可填在下方（永不上传至服务器或 GitHub）。
+              公开页面已主动隐藏雇主身份证、私人手机号及外佣护照号。若需在本机备查，可填在下方（永不上传至服务器或 GitHub）。
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input id="vault-passport" type="text" class="input-field" placeholder="Grace 护照号及到期日（默认已脱敏）" />
@@ -721,9 +865,7 @@
           </div>
         </div>
 
-        <!-- Agency, Fees, Insurance & Contract Clauses -->
         <div class="space-y-4 lg:col-span-5">
-          <!-- Agency Contact Card -->
           <div class="surface-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-base font-semibold text-[var(--foreground)]">安乐窝雇佣中心 My Sweet Home</h2>
@@ -738,7 +880,6 @@
             </div>
           </div>
 
-          <!-- Fee Breakdown -->
           <div class="surface-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-semibold text-[var(--foreground)]">中介费用明细（已签约）</h3>
@@ -764,7 +905,6 @@
             </div>
           </div>
 
-          <!-- Insurance & Medical Check Tracker -->
           <div class="surface-card p-4 sm:p-5 space-y-3" id="card-insurance-medical">
             <h3 class="text-sm font-semibold text-[var(--foreground)]">外佣保险 &amp; 在港验身记录（开工前提）</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -790,7 +930,6 @@
         </div>
       </div>
 
-      <!-- Contract Clauses Quick Reference -->
       <div class="surface-card p-4 sm:p-5 space-y-3">
         <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">安乐窝合约关键条款速查（保护雇主权益必看）</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -823,7 +962,7 @@
     </section>
 
     <footer class="text-center text-xs text-[var(--muted-foreground)] py-3">
-      所有勾选、作息修改、记账与私密备忘均保存在当前浏览器本地（<span class="font-mono">localStorage</span>），不会上传第三方服务器；换设备前请点击右上角「备份/恢复数据」。
+      所有勾选、作息修改、菜谱、宝宝日志、记账与私密备忘均保存在当前浏览器本地（<span class="font-mono">localStorage</span>），换设备前请点击右上角「备份/恢复」。
     </footer>
   </div>
 
@@ -856,7 +995,7 @@
         <button type="button" id="btn-close-backup" class="btn-ghost text-xs px-2.5 py-1 rounded-lg">关闭</button>
       </div>
       <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-        因为本工作台为纯静态网页（零后端，保护家庭隐私），你的所有勾选进度、工资台账、自定义作息和私密备忘都保存在当前浏览器中。换手机或清缓存前，可一键导出 JSON 备份文件。
+        本工作台为纯静态网页（零后端，保护家庭隐私），你的所有勾选进度、自定义菜单、宝宝日志、工资台账和私密备忘都保存在当前浏览器中。换手机或清缓存前，可一键导出 JSON 备份文件。
       </p>
       <div class="flex flex-wrap gap-2">
         <button type="button" id="btn-export-json" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg">导出备份文件 (.json)</button>
@@ -876,16 +1015,41 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'grace_hk_manager_v1';
+      const STORAGE_KEY = 'grace_hk_manager_v2';
+      const LEGACY_KEY = 'grace_hk_manager_v1';
 
-      // Grace's real cropped portrait from uploaded My Sweet Home resume (photo-1.jpg)
       const DEFAULT_PORTRAIT = 'data:image/webp;base64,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';
+
+      const KITCHEN_RULES = [
+        {
+          zhTitle: '定量调味（配量勺）',
+          enTitle: 'Use Measuring Spoons',
+          zh: '1 汤匙 = 1 tbsp (15ml)；1 茶匙 = 1 tsp (5ml)。除非注明，炒菜用油不超过 1 汤匙，少放盐和蚝油，不放味精。',
+          en: '1 tbsp = 15ml; 1 tsp = 5ml. Always use measuring spoons. Keep cooking light (≤1 tbsp oil, less salt, no MSG).'
+        },
+        {
+          zhTitle: '肉类去腥（冷水飞水）',
+          enTitle: 'Blanching Meat',
+          zh: '煲汤或焖煮猪肉/鸡肉前，先冷水下锅加两片姜煮沸 2 分钟（飞水），捞出用温水洗净血沫。',
+          en: 'For soups or stews, place meat in cold water with 2 slices of ginger, bring to a boil for 2 minutes, then rinse with warm water.'
+        },
+        {
+          zhTitle: '肉类腌制万能公式（每 250g）',
+          enTitle: 'Basic Meat Marinade (250g)',
+          zh: '生抽 1 tbsp + 生粉 1 tsp + 清水 1 tbsp + 食用油 1 tsp，抓匀静置 15 分钟。',
+          en: 'For 250g sliced/minced meat: mix 1 tbsp light soy sauce, 1 tsp cornstarch, 1 tbsp water, and 1 tsp oil. Marinate 15 mins.'
+        }
+      ];
 
       const DEFAULT_STATE = {
         activeTab: 'pre-arrival',
         activePhase: 'day1',
         preFilter: 'all',
+        ruleCatFilter: 'all',
         langMode: 'bilingual',
+        recipeLangMode: 'bilingual',
+        recipeFilter: 'all',
+        todayMenuIds: ['rec-3', 'rec-2', 'rec-10', 'rec-b1'],
         portrait: DEFAULT_PORTRAIT,
         startDate: '2027-02-15',
         milestones: [
@@ -902,65 +1066,260 @@
           { id: 'pre-3', cat: 'legal', title: '跟进菲律宾领事馆合约核实及入境处签证进度', desc: '收到入境处补件信须 7 天内处理，中介通知签文件须 10 天内完成（条款 2.4 & 3）。', priority: 'high', done: false },
           { id: 'pre-4', cat: 'legal', title: '核对 ID 407 / ID 988B 薪酬、居住及工作职责与实际安排一致', desc: '条款 4 & 6：切勿在工作签证正式获批前提前安排工作。', priority: 'normal', done: false },
           { id: 'pre-5', cat: 'home', title: '提前发送家中住宿与工作环境照片给 Grace（条款 7 建议）', desc: '让阿姨提前熟悉房间、厨房及将军澳环境，建立清晰预期与互信。', priority: 'normal', done: false },
-          { id: 'pre-6', cat: 'home', title: '布置阿姨房间与基础日用品', desc: '准备床品、衣柜、风扇/空调、基本洗漱用品，保障独立隐私空间。', priority: 'normal', done: false },
-          { id: 'pre-7', cat: 'home', title: '与家人统一「唯一主负责人（Primary Employer）」及沟通流程', desc: 'Grace 仅通英语；家中老人/其他成员需求统一汇总给主负责人，避免指令冲突。', priority: 'normal', done: false },
-          { id: 'pre-8', cat: 'home', title: '提前与 Grace 对齐「未来一年返乡计划」及周日放假安排', desc: '简历勾选年内计划回乡；提前确认月份与天数，并说明条款 20（返乡 OEC 须自理）。', priority: 'normal', done: false },
-          { id: 'pre-9', cat: 'home', title: '打印英文版《作息表》《家庭红线》《婴幼儿安全卡》贴于厨房/育儿区', desc: '可直接使用本工作台右上角「打印英文交接手册」一键打印。', priority: 'normal', done: false }
+          { id: 'pre-6', cat: 'home', title: '备齐厨房量勺（tbsp/tsp）、买菜现金专用袋与宝宝专区洗具', desc: '宝宝专用海绵、砧板、刀具与大人完全区分；备好量勺确保中式菜少油少盐定量执行。', priority: 'normal', done: false },
+          { id: 'pre-7', cat: 'home', title: '建立 WhatsApp 家庭群并打印两份双语交接手册', desc: '点击顶部「打印家规与时间表」「打印中餐辅食手册」，并准备纸质或线上《宝宝每日记录表》。', priority: 'normal', done: false },
+          { id: 'pre-8', cat: 'home', title: '提前与 Grace 对齐「未来一年返乡计划」及周日 9:30 PM 门禁安排', desc: '简历勾选年内计划回乡；提前确认月份与天数，并说明条款 20（返乡 OEC 须自理）。', priority: 'normal', done: false },
+          { id: 'pre-9', cat: 'home', title: '布置阿姨房间与基础日用品', desc: '准备床品、衣柜、风扇/空调与基本洗漱用品，保障个人休息隐私。', priority: 'normal', done: false }
         ],
         onboardingTasks: [
           { id: 'ob-1', phase: 'day1', zh: '核对护照、香港身份证及新签证页，留底存本机加密相册', en: 'Verify passport, HKID, and approved work visa; keep private copies safely.', done: false, note: '' },
-          { id: 'ob-2', phase: 'day1', zh: '居家动线与安全导览：总电闸、煤气阀、窗花安全锁、急救箱、消防出口', en: 'Home safety tour: main power switch, gas valve, window safety locks, first-aid kit, fire exit.', done: false, note: '' },
-          { id: 'ob-3', phase: 'day1', zh: '逐条沟通英文版《核心家庭红线》与《每日作息表》', en: 'Walk through the House Rules and Daily Schedule together and answer any questions.', done: false, note: '' },
-          { id: 'ob-4', phase: 'day1', zh: '确认每月发薪日、银行/FPS 方式、买菜零用金核对流程及紧急联系人', en: 'Confirm monthly payday, bank transfer/FPS details, grocery petty cash receipts, and emergency contacts.', done: false, note: '' },
-          { id: 'ob-5', phase: 'day1', zh: '约定周日休假离开/归家时间及门禁钥匙保管规则', en: 'Agree on Sunday rest day schedule, curfew expectations, and house key safety.', done: false, note: '' },
-          { id: 'ob-6', phase: 'week1', zh: '【核心补短板】手把手示范婴幼儿护理：抱姿护颈、换尿片、洗澡测温', en: 'Hands-on baby care training: proper holding/neck support, diaper change hygiene, bath temperature check.', done: false, note: '' },
-          { id: 'ob-7', phase: 'week1', zh: '【核心补短板】示范奶瓶/餐具清洗消毒、冲奶温度与辅食防噎食切法', en: 'Demonstrate bottle/utensil sterilization, formula temperature check, and safe choking-free baby food prep.', done: false, note: '' },
-          { id: 'ob-8', phase: 'week1', zh: '演示宝宝活动区安全排查：严禁视线离开、小物件收纳、学爬/学步防撞', en: 'Baby play area safety: never leave baby unattended, keep small objects out of reach, prevent falls.', done: false, note: '' },
-          { id: 'ob-9', phase: 'week1', zh: '手把手演示家电：洗衣机分类洗涤（宝宝衣物分开）、洗碗机、蒸箱/净水器', en: 'Appliance walkthrough: separate baby laundry cycle, dishwasher, steamer, water filter.', done: false, note: '' },
-          { id: 'ob-10', phase: 'week1', zh: '共同去一次将军澳附近街市与超市，熟悉常买食材与宝宝用品位置', en: 'First grocery trip together around Tseung Kwan O wet market & supermarket to align fresh ingredients.', done: false, note: '' },
-          { id: 'ob-11', phase: 'week2', zh: '由 Grace 主导每日完整流程，雇主旁观微调细节（不频繁打断）', en: 'Grace leads the full daily routine while employer observes and provides gentle adjustments.', done: false, note: '' },
-          { id: 'ob-12', phase: 'week2', zh: '校准中餐与宝宝辅食口味：建立 5–7 道家庭固定拿手菜菜单', en: 'Calibrate Chinese home-cooking taste (less oil/salt) and build a 5–7 dish weekly menu + baby meals.', done: false, note: '' },
-          { id: 'ob-13', phase: 'week2', zh: '核对首周买菜零用金收据，养成每周固定对账习惯', en: 'Review first week grocery receipts and establish a clear weekly petty cash check-in.', done: false, note: '' },
-          { id: 'ob-14', phase: 'week2', zh: '进行第 2 周 15 分钟双语复盘：肯定 2 个优点 + 温和对齐 1–2 个习惯', en: 'Week 2 15-min check-in: recognize 2 strengths + align 1–2 practical workflow adjustments.', done: false, note: '' },
-          { id: 'ob-15', phase: 'week34', zh: '建立周期深度清洁节奏：每周换床单/洗玩具/清冰箱，每月清抽油烟机/冷气滤网', en: 'Establish deep-cleaning rotation: weekly bedding/toys/fridge, monthly range hood & AC filters.', done: false, note: '' },
-          { id: 'ob-16', phase: 'week34', zh: '关心周日休息归家状态，温和确认生活稳定、无财务借贷困扰', en: 'Check in warmly on Sunday rest routines and ensure she feels settled with healthy boundaries.', done: false, note: '' },
-          { id: 'ob-17', phase: 'week34', zh: '满月（Day 30）正式复盘 + 最终敲定年度法定假日与返乡计划日期', en: 'Day 30 full check-in: confirm smooth long-term routine, statutory holidays, and planned home leave dates.', done: false, note: '' }
+          { id: 'ob-2', phase: 'day1', zh: '居家安全导览：总电闸、煤气阀、窗花安全锁、只擦室内玻璃（香港法例）、急救箱', en: 'Home safety tour: power switch, gas valve, window locks, interior glass only (HK law), first-aid kit.', done: false, note: '' },
+          { id: 'ob-3', phase: 'day1', zh: '逐条核对 5 大类《核心家规与安全红线》（重点：宝宝安全第一 + Sir WFH 勿扰模式）', en: 'Review all 5 sections of House Rules (Baby Safety First + Sir WFH Do-Not-Disturb rule via WhatsApp group).', done: false, note: '' },
+          { id: 'ob-4', phase: 'day1', zh: '确认 07:30–21:30 每日时间表、Ma\'am 19:45 开饭节奏、周日 9:30 PM 门禁与午休时间', en: 'Confirm 07:30–21:30 daily schedule, 19:45 dinner time when Ma\'am arrives, Sunday 9:30 PM curfew & afternoon rest.', done: false, note: '' },
+          { id: 'ob-5', phase: 'day1', zh: '交接买菜现金专用袋、每月发薪方式、WhatsApp 群提前 3 天报缺货规则', en: 'Hand over grocery cash pouch, confirm payday/FPS, and WhatsApp group 3-day low-supply alert rule.', done: false, note: '' },
+          { id: 'ob-6', phase: 'week1', zh: '【核心补短板】手把手示范 1 岁宝宝护理：换尿布、洗澡测温、试温、独立安抚防分离焦虑', en: 'Hands-on 1yr baby care training: diaper hygiene, bath & milk temp check, patient independent soothing.', done: false, note: '' },
+          { id: 'ob-7', phase: 'week1', zh: '【核心补短板】示范宝宝专区清洗消毒 & 防噎切法（软烂可捏扁、圆果竖切四瓣、无盐糖蜂蜜）', en: 'Demonstrate separate baby utensils/cutting board, choking-safe food prep (quarter round fruits), no salt/honey.', done: false, note: '' },
+          { id: 'ob-8', phase: 'week1', zh: '演示量勺使用（tbsp/tsp）、肉类冷水飞水与腌制公式；第一周按 10 道快手菜每天 2 菜 1 汤', en: 'Walk through measuring spoons, meat blanching & marinade formula; pick 2 dishes + 1 soup daily from the 10-dish menu.', done: false, note: '' },
+          { id: 'ob-9', phase: 'week1', zh: '实操「一锅两吃」：蒸肉饼/清蒸鱼/番茄炒蛋在放盐前先盛出一小份给宝宝', en: 'Practice setting aside a small baby portion BEFORE adding salt/soy sauce (steamed fish, pork patty, tomato & egg).', done: false, note: '' },
+          { id: 'ob-10', phase: 'week1', zh: '指导 21:00–21:30 消毒玩具奶瓶并填写《宝宝每日记录》（奶量/辅食/睡眠/大小便）', en: 'Show how to sanitize toys/bottles at 21:00 and complete the Baby Daily Log every evening.', done: false, note: '' },
+          { id: 'ob-11', phase: 'week2', zh: '由 Grace 独立执行每日 07:30–21:30 节奏（含 13:30–15:30 午睡备晚餐食材 + 个人午休）', en: 'Grace leads full 07:30–21:30 routine independently (prepping dinner during afternoon nap + 45–60 min rest).', done: false, note: '' },
+          { id: 'ob-12', phase: 'week2', zh: '校准 Sir 极简快手午餐（面条/盖饭/热前一晚留菜）与全家晚餐口味咸淡', en: 'Calibrate Sir\'s quick lunch (noodles/rice bowl/reheated portion) and family dinner light seasoning.', done: false, note: '' },
+          { id: 'ob-13', phase: 'week2', zh: '周六首次核对买菜零用金收据与日用品库存，形成周结习惯', en: 'First Saturday settlement of grocery cash pouch & household supply inventory check.', done: false, note: '' },
+          { id: 'ob-14', phase: 'week2', zh: '进行第 2 周 15 分钟双语复盘：肯定 2 个具体优点 + 温和微调 1–2 个习惯', en: 'Week 2 15-min check-in: recognize 2 strengths + gently refine 1–2 daily habits.', done: false, note: '' },
+          { id: 'ob-15', phase: 'week34', zh: '验收周一至周六完整「每周深度清洁」闭环（床品、洗手间、厨房冰箱、床底）', en: 'Review complete Mon–Sat Weekly Deep Cleaning cycle (bedding, bathrooms, kitchen/fridge, under beds).', done: false, note: '' },
+          { id: 'ob-16', phase: 'week34', zh: '关心周日休假归家状态，温和确认生活稳定、无财务借贷困扰', en: 'Check in warmly on Sunday rest routines and ensure she feels settled with healthy boundaries.', done: false, note: '' },
+          { id: 'ob-17', phase: 'week34', zh: '满月（Day 30）正式复盘 + 最终敲定年度法定假日与返乡度假计划日期', en: 'Day 30 full check-in: confirm smooth long-term routine, statutory holidays, and planned home leave dates.', done: false, note: '' }
         ],
         checkins: [
-          { id: 'ci-1', date: '2027-02-28', good: '（示例）厨房台面每日清洁很到位，英语沟通顺畅', improve: '宝宝辅食青菜再切碎一点，少放盐' }
-        ],
-        schedule: [
-          { id: 'sc-1', time: '07:00 - 08:00', zh: '起床洗漱，准备全家早餐与宝宝温水/奶瓶消毒', en: 'Wake up, prepare family breakfast, warm water & sterilize baby bottles' },
-          { id: 'sc-2', time: '08:00 - 09:30', zh: '照顾宝宝早起洗漱、喂早餐/辅食，收拾餐桌', en: 'Assist baby morning routine, feed breakfast/solid food, tidy dining table' },
-          { id: 'sc-3', time: '09:30 - 11:00', zh: '日常家务：分类洗衣（宝宝衣物独立洗）、客厅吸尘拖地、整理卧室', en: 'Housework: separate baby laundry, vacuum & mop living area, tidy bedrooms' },
-          { id: 'sc-4', time: '11:00 - 12:30', zh: '准备午餐与宝宝午饭，协助喂食并清洁宝宝餐椅', en: 'Cook family lunch & baby meal, assist feeding, sanitize high chair' },
-          { id: 'sc-5', time: '12:30 - 14:30', zh: '宝宝午睡时间；清洗午餐碗筷，Grace 用午餐并休息 1 小时', en: 'Baby nap time; wash lunch dishes, Grace lunch & 1-hour rest break' },
-          { id: 'sc-6', time: '14:30 - 16:30', zh: '宝宝下午水果加餐、室内早教陪伴或楼下散步（严禁刷手机）', en: 'Baby afternoon fruit snack, playtime or stroller walk (no phone use while watching baby)' },
-          { id: 'sc-7', time: '16:30 - 18:30', zh: '街市/超市补买生鲜，准备全家晚餐（少油少盐）与宝宝晚餐', en: 'Quick grocery run if needed, prepare family dinner (less oil/salt) & baby dinner' },
-          { id: 'sc-8', time: '18:30 - 20:00', zh: '协助宝宝晚餐及睡前洗澡准备，清洗晚餐厨具与擦净灶台', en: 'Assist baby dinner & bath prep, wash dinner dishes and clean kitchen stove/counters' },
-          { id: 'sc-9', time: '20:00 - 21:00', zh: '倒垃圾、收晾衣物、消毒玩具与奶瓶、次日食材预处理；21:00 结束自由休息', en: 'Take out trash, fold laundry, sterilize toys/bottles, prep next-day items; finish work at 21:00' }
+          { id: 'ci-1', date: '2027-02-28', good: '（示例）量勺做菜咸淡刚好，宝宝每日记录填写很准时', improve: '13:30 宝宝午睡时先把晚餐肉腌好，18:30 做晚饭会更从容' }
         ],
         rules: [
-          { id: 'rl-1', zh: '接触或抱宝宝前、如厕后、买菜归来必须用洗手液彻底洗手', en: 'Always wash hands thoroughly with soap before holding baby, after restroom, and after coming home.', ack: false },
-          { id: 'rl-2', zh: '看护宝宝期间严禁刷手机、戴耳机或将宝宝独自留在高处/浴室/客厅', en: 'No personal phone scrolling or earphones while supervising baby; never leave baby unattended.', ack: false },
-          { id: 'rl-3', zh: '未经雇主书面/明确同意，不可带任何亲友或陌生人进入家中', en: 'Do not invite any friends, relatives, or visitors into the apartment without prior approval.', ack: false },
-          { id: 'rl-4', zh: '尊重家庭隐私：严禁在社交媒体（FB/TikTok/WhatsApp 状态）发布宝宝、家人或家中照片视频', en: 'Respect family privacy: never post photos or videos of the baby, family, or home on social media.', ack: false },
-          { id: 'rl-5', zh: '切勿向财务公司借贷，严禁使用雇主住址、姓名或电话作为贷款担保/联络信息', en: 'Never borrow from money lenders or use the employer\'s address, name, or phone as a reference.', ack: false },
-          { id: 'rl-6', zh: '雇主主卧及抽屉、贵重物品未经指示请勿翻动；快递/陌生人按门铃先确认再开门', en: 'Respect private drawers/valuables; always verify deliveries or strangers via intercom before opening.', ack: false },
-          { id: 'rl-7', zh: '若身体不适（发烧、咳嗽、肠胃炎）请第一时间告知，戴口罩并安排就医，切勿带病近距离照看宝宝', en: 'Report any illness (fever, cough, stomach issue) immediately so we can arrange rest and medical care.', ack: false },
-          { id: 'rl-8', zh: '家中物品不慎损坏或遇到困难请诚实沟通，我们重视信任与安全而非苛责小失误', en: 'If anything breaks or a mistake happens, please tell us honestly right away — safety and trust come first.', ack: false }
+          { id: 'rl-1', cat: 'priority', title: '工作优先级', zh: '宝宝安全第一，清洁卫生第二，做饭第三。如果宝宝需要照看，家务和做饭可以延后或从简，绝不能为了赶做饭而让宝宝离开视线。', en: 'Priority order: Baby\'s Safety > Hygiene & Cleanliness > Cooking & Chores. Always put the baby first. Housework or cooking can wait if the baby needs attention.', ack: false },
+          { id: 'rl-2', cat: 'baby', title: '看娃不刷手机', zh: '照看宝宝期间严禁使用手机（回复雇主消息、紧急联络或拍娃照片发给雇主除外）。', en: 'No personal phone use while taking care of the baby (except messaging employers, emergencies, or taking baby photos for employers).', ack: false },
+          { id: 'rl-3', cat: 'baby', title: '绝不独留宝宝', zh: '切勿将宝宝单独留在床边、沙发、餐椅、浴室或厨房；宝宝清醒时必须全程在视线范围内。', en: 'Never leave the baby unattended on beds, sofas, high chairs, in the bathroom, or near the kitchen. Always keep the baby within sight when awake.', ack: false },
+          { id: 'rl-4', cat: 'baby', title: '饮食安全', zh: '喂奶和辅食前必须试温；一岁前严禁喂食蜂蜜，辅食不加盐、糖和酱油；小块水果（如葡萄、蓝莓、圣女果）必须切成四瓣以防噎食。', en: 'Feeding safety: Always test milk and food temperature first. No honey, salt, sugar, or soy sauce for babies under 1 year old. Always quarter small round fruits (grapes, blueberries, cherry tomatoes) to prevent choking.', ack: false },
+          { id: 'rl-5', cat: 'baby', title: '异常即时汇报', zh: '宝宝出现发烧、呕吐、皮疹、摔碰等任何异常，须立刻通知雇主；未经允许不得擅自给宝宝喂药。', en: 'Report immediately: Inform employers immediately if the baby has a fever, rash, fall, or any unusual symptoms. Never give any medicine without our permission.', ack: false },
+          { id: 'rl-6', cat: 'hygiene', title: '勤洗手', zh: '外出回家、上洗手间后、做饭前、换尿布前后及抱宝宝前，必须用洗手液彻底洗手。', en: 'Wash hands with soap upon returning home, after using the toilet, before cooking, before/after changing diapers, and before holding the baby.', ack: false },
+          { id: 'rl-7', cat: 'hygiene', title: '宝宝用品专区专洗', zh: '宝宝的衣物、餐具、奶瓶、洗碗海绵、砧板和刀具必须与大人完全分开清洗和消毒。', en: 'Strict separation: Keep the baby\'s clothes, utensils, bottles, sponges, cutting boards, and knives completely separate from adults\' items.', ack: false },
+          { id: 'rl-8', cat: 'hygiene', title: '安全擦窗（香港法例）', zh: '仅可清洁室内玻璃，严禁探身窗外擦拭外窗。', en: 'Window safety (HK Law): Clean interior glass only. NEVER lean out of windows to clean the exterior.', ack: false },
+          { id: 'rl-9', cat: 'boundary', title: '休假与门禁', zh: '休息日通常为周日，请于晚上 9:30 PM 前回家；工作日一般早上 7:30 开始工作，晚上 9:30 PM 后为个人休息时间（下午宝宝午睡预留约 45–60 分钟午休），非紧急不打扰。', en: 'Rest day is normally Sunday; please return home by 9:30 PM. Working days start at 7:30 AM and personal rest starts after 9:30 PM (with ~45–60 mins afternoon rest during baby\'s nap).', ack: false },
+          { id: 'rl-10', cat: 'boundary', title: '隐私保护', zh: '未经允许不得带外人回家；严禁将宝宝照片、家中环境或雇主家庭信息发布到任何社交平台（Facebook、TikTok、Instagram 等）。', en: 'No visitors without permission. NEVER post photos or videos of the baby or our home on social media (Facebook, TikTok, Instagram, etc.).', ack: false },
+          { id: 'rl-11', cat: 'boundary', title: '财务清晰与诚实沟通', zh: '严禁向财务公司借贷或使用雇主家庭地址接收借贷信件；家中有任何物品损坏请如实告知，无需隐瞒。', en: 'Do not borrow money from finance companies or use our home address for loans. Please tell us honestly if anything at home is broken.', ack: false },
+          { id: 'rl-12', cat: 'boundary', title: '买菜记账与补货提醒', zh: '买菜现金专袋专用，超市保留收据，街市购买随手记账，每周末核对补齐；日用品、奶粉、纸尿裤快用完时提前 3 天在 WhatsApp 群内提醒。', en: 'Keep grocery money in the designated pouch. Keep supermarket receipts and write down wet market expenses; settle weekly. Notify us in the WhatsApp group 3 days before diapers, formula, or staples run low.', ack: false },
+          { id: 'rl-13', cat: 'wfh', title: 'WFH 关门/戴耳机即「勿扰模式」', zh: '男雇主居家办公期间，书房/房间门关闭或佩戴耳机时视同在公司上班，非紧急事项统一发在 WhatsApp 家庭群内，切勿敲门或口头打断；仅在宝宝安全、生病摔碰或突发必须户主处理时直接敲门。', en: 'WFH "Do Not Disturb" Rule: When Sir is working with door closed or headphones on, treat him as at the office. Send non-urgent matters to the WhatsApp group—do not knock. Knock immediately only for baby safety/health or urgent deliveries/repairs.', ack: false },
+          { id: 'rl-14', cat: 'wfh', title: '白天独立安抚 + 午饭从简 & 午后备菜', zh: '男雇主白天尽量减少露面以免宝宝分离焦虑，宝宝哼唧哭闹请先耐心独立安抚；男雇主午饭极简快手餐（面条/盖饭/热前晚留菜），请利用宝宝下午小睡提前洗切腌制晚餐食材。', en: 'Independent Soothing & Prep: Sir limits daytime appearances to prevent separation anxiety—please soothe baby patiently first. Keep Sir\'s lunch simple (noodles/rice bowl/leftover portion), and wash/chop/marinate dinner ingredients during baby\'s afternoon nap.', ack: false }
         ],
-        babySop: [
-          { zh: '【防噎食】葡萄、圣女果、蓝莓须竖切四瓣；严禁给 1 岁以下喂蜂蜜、整颗坚果、果冻或硬块食物。', en: 'Choking prevention: quarter grapes/cherry tomatoes lengthwise; no honey (<1yr), whole nuts, or hard chunks.' },
-          { zh: '【防烫伤】冲奶及宝宝洗澡前必须用手腕内侧或水温计测温（洗澡 37–38℃）；热汤热茶远离桌边。', en: 'Burn prevention: always test milk & bath water (37–38°C) with inner wrist/thermometer; keep hot drinks away from edges.' },
-          { zh: '【防坠落】换尿片台/沙发/床上绝不可转身离手；阳台门与窗花安全锁须时刻锁紧。', en: 'Fall prevention: always keep one hand on baby on changing tables/beds; keep window locks and balcony doors secured.' },
-          { zh: '【发烧应急】体温 ≥ 38.0℃ 立刻通知主负责人；未经雇主明确确认，严禁自行给宝宝喂任何药物。', en: 'Fever protocol: notify Primary Employer immediately if temperature ≥ 38.0°C; never give any medicine without explicit instruction.' },
-          { zh: '【每日消毒】宝宝奶瓶、水杯、辅食碗勺与常咬玩具每日清洗并蒸汽/沸水消毒，与大人餐具分开洗擦。', en: 'Daily sterilization: wash & sterilize baby bottles, bowls, spoons, and teethers daily using baby-only sponge.' }
+        schedule: [
+          { id: 'sc-1', time: '07:30 – 08:30', zh: '起床洗漱；准备自己及大人早餐；消毒奶瓶；开始洗宝宝衣物', en: 'Wake up; prepare breakfast (for yourself & employers); sterilize bottles; start baby\'s laundry.' },
+          { id: 'sc-2', time: '08:30 – 09:30', zh: '宝宝起床换尿布、喂奶/早餐；女雇主上班前陪宝宝玩并快速对齐当天晚饭与安排', en: 'Baby wakes up: change diaper, feed milk/breakfast; Ma\'am spends time with baby and aligns daily dinner/plan before work.' },
+          { id: 'sc-3', time: '09:30 – 10:30', zh: '带宝宝下楼散步，顺便去附近超市/街市买菜（如天气不好改为室内活动，买菜改网购）', en: 'Morning walk with baby & quick grocery run nearby (stay indoors if raining; rely on online groceries).' },
+          { id: 'sc-4', time: '10:30 – 11:30', zh: '宝宝上午小睡；晾衣服、简单整理客厅、准备宝宝午餐及男雇主极简午餐', en: 'Baby\'s morning nap; hang laundry, tidy living room, prep baby lunch & Sir\'s simple lunch.' },
+          { id: 'sc-5', time: '11:30 – 13:30', zh: '做并喂宝宝午餐；出餐男雇主简餐（面条/盖饭/热菜）并自己吃午饭；洗碗、擦台面；陪宝宝玩耍', en: 'Cook & feed baby lunch; serve Sir\'s simple lunch & have your own lunch; wash dishes & wipe counter; supervise playtime.' },
+          { id: 'sc-6', time: '13:30 – 15:30', zh: '宝宝下午小睡；先完成当天「每周深度清洁」及晚餐备菜（洗切、腌肉入冰箱），剩余约 45–60 分钟个人午休', en: 'Baby\'s afternoon nap; complete the day\'s "Weekly Cleaning Task" & prep/marinate dinner ingredients; enjoy ~45–60 mins personal rest.' },
+          { id: 'sc-7', time: '15:30 – 17:00', zh: '宝宝起床换尿布、吃下午加餐（水果/奶）；陪玩、收叠已干衣物', en: 'Baby wakes up: diaper change, afternoon snack (fruit/milk); playtime; fold dry clothes.' },
+          { id: 'sc-8', time: '17:00 – 18:30', zh: '错峰帮宝宝洗澡（或留到 19:45 爸妈接手）；准备并喂宝宝晚餐；简单收拾餐椅与地面', en: 'Bathe baby before dinner (or leave for parents after 19:45); prepare & feed baby dinner; tidy high chair & floor.' },
+          { id: 'sc-9', time: '18:30 – 19:45', zh: '烹饪大人晚餐（男雇主抽空陪娃，或让宝宝在安全围栏/视野内玩耍）；约 19:45–20:00 女雇主到家开饭', en: 'Cook family dinner (Sir assists with baby if available, or keep baby safely within sight); serve dinner around 19:45–20:00 when Ma\'am arrives.' },
+          { id: 'sc-10', time: '19:45 – 21:00', zh: '自己吃晚饭；收拾餐桌、洗碗、擦拭灶台；全屋扫地拖地、倒垃圾（此时由爸妈陪宝宝）', en: 'Have your own dinner; clear table, wash dishes, wipe stove; sweep/mop floors & take out trash (parents take over baby care).' },
+          { id: 'sc-11', time: '21:00 – 21:30', zh: '擦拭消毒宝宝玩具与爬行垫；清洗次日备用奶瓶；填写《宝宝每日记录》', en: 'Tidy & sanitize baby\'s toys and playmat; wash bottles for tomorrow; update Baby Daily Log.' },
+          { id: 'sc-12', time: '21:30 以后', zh: '结束工作，回房自由休息（非紧急情况不打扰）', en: 'Off duty. Personal rest time.' }
+        ],
+        weeklyCleaning: [
+          { id: 'wc-1', dayZh: '周一', dayEn: 'Mon', zh: '更换并清洗宝宝床单被套；擦拭婴儿床围栏；彻底消毒常用玩具', en: 'Change & wash baby\'s bedsheets; wipe crib; deep-sanitize baby toys.', done: false },
+          { id: 'wc-2', dayZh: '周二', dayEn: 'Tue', zh: '更换并清洗大人床单被套；卧室吸尘及擦拭衣柜、床头柜表面', en: 'Change & wash adults\' bedsheets; vacuum bedrooms & wipe surfaces/nightstands.', done: false },
+          { id: 'wc-3', dayZh: '周三', dayEn: 'Wed', zh: '深度清洁洗手间（刷瓷砖、马桶、洗手盆、镜面、清理地漏毛发）', en: 'Deep-clean bathrooms (scrub tiles, toilet, sink, mirrors, clear drain hair).', done: false },
+          { id: 'wc-4', dayZh: '周四', dayEn: 'Thu', zh: '深度清洁厨房（擦拭抽油烟机油网、炉头、微波炉/空气炸锅、整理擦拭冰箱并清理过期食物）', en: 'Deep-clean kitchen (range hood, stove, microwave/air fryer; wipe fridge & clear expired food).', done: false },
+          { id: 'wc-5', dayZh: '周五', dayEn: 'Fri', zh: '擦拭室内玻璃、鞋柜、大门及全屋柜面灰尘；清洗玄关地垫', en: 'Wipe interior glass, shoe cabinet, front door, and dust all cabinets; wash entrance mat.', done: false },
+          { id: 'wc-6', dayZh: '周六', dayEn: 'Sat', zh: '清理沙发及床底灰尘；检查并报备家庭日用品库存；核对本周买菜账目', en: 'Vacuum/mop under sofa & beds; check household supplies; settle weekly grocery cash.', done: false },
+          { id: 'wc-7', dayZh: '周日', dayEn: 'Sun', zh: '法定休息日（9:30 PM 前回家）', en: 'Rest Day (return home by 9:30 PM).', done: false }
+        ],
+        recipes: [
+          {
+            id: 'rec-1', cat: 'adult', tag: '可分宝宝份',
+            zhTitle: '1. 番茄炒蛋', enTitle: 'Tomato & Egg Stir-Fry',
+            ingredients: '鸡蛋 3 个、大番茄 2 个（去皮切块）、葱花少许',
+            stepsEn: [
+              'Beat 3 eggs with a pinch of salt and 1 tbsp water.',
+              'Heat 1 tbsp oil, scramble eggs until 80% cooked (still soft), then remove and set aside.',
+              'Add ½ tbsp oil, stir-fry chopped tomatoes for 2–3 mins until soft and juicy. Add ½ tsp sugar and ½ tsp salt (or 1 tbsp ketchup).',
+              'Return eggs to pan, toss gently for 30 seconds, top with spring onion and serve.'
+            ]
+          },
+          {
+            id: 'rec-2', cat: 'adult', tag: '快手时蔬',
+            zhTitle: '2. 蒜蓉炒时蔬（菜心 / 西兰花 / 娃娃菜）', enTitle: 'Garlic Stir-Fried Greens (Choy Sum / Broccoli)',
+            ingredients: '青菜 300g、蒜末 3 瓣',
+            stepsEn: [
+              'Wash veggies well. For broccoli, blanch in boiling water for 1 min and drain first.',
+              'Heat 1 tbsp oil on medium-high heat, sauté minced garlic for 10 seconds (do not burn).',
+              'Add veggies, stir-fry quickly for 1.5–2 mins. Add 2 tbsp water and cover for 30 seconds if stems are thick.',
+              'Season with ½ tsp salt (or 1 tsp oyster sauce). Keep veggies bright green and crunchy—do not overcook.'
+            ]
+          },
+          {
+            id: 'rec-3', cat: 'adult', tag: '可分宝宝份',
+            zhTitle: '3. 清蒸鲜鱼（鲈鱼 / 石斑）', enTitle: 'Steamed Whole Fish (Sea Bass / Grouper)',
+            ingredients: '鲜鱼 1 条（街市杀好洗净血块）、姜丝、葱丝、蒸鱼豉油 2 汤匙',
+            stepsEn: [
+              'Pat fish dry, place 3 ginger slices inside the belly and under the fish on a steaming plate.',
+              'Boil water in the wok first, then steam on high heat for 7–9 mins (test with a chopstick at the thickest part).',
+              'Pour away all the fishy steaming water from the plate. Discard old ginger.',
+              'Top with fresh spring onion shreds and ginger shreds. Heat 1.5 tbsp oil until smoking hot and pour over spring onions. Pour 2 tbsp steamed fish soy sauce around the side of the plate.'
+            ]
+          },
+          {
+            id: 'rec-4', cat: 'adult', tag: '10分钟快手',
+            zhTitle: '4. 白灼鲜虾', enTitle: 'Blanched Prawns',
+            ingredients: '鲜虾 300g、姜 3 片、葱 2 段、料酒 1 汤匙',
+            stepsEn: [
+              'Trim prawn whiskers and devein.',
+              'Bring a pot of water to a rolling boil with ginger slices, spring onion, and 1 tbsp cooking wine.',
+              'Add prawns and cook on high heat for 1.5–2 mins until they turn bright orange and curl into a "C" shape. Drain immediately.',
+              'Dipping sauce: Mix 2 tbsp light soy sauce + 1 tsp minced garlic + a few drops of sesame oil (or hot oil).'
+            ]
+          },
+          {
+            id: 'rec-5', cat: 'adult', tag: '可分宝宝份',
+            zhTitle: '5. 马蹄冬菇蒸肉饼', enTitle: 'Steamed Minced Pork Patty with Water Chestnut & Mushroom',
+            ingredients: '半肥瘦猪肉末 250g、马蹄 4 颗（切碎）、泡发冬菇 3 朵（切碎）',
+            stepsEn: [
+              'Mix minced pork with chopped water chestnuts and mushrooms.',
+              'Add 1 tbsp light soy sauce, 1 tsp oyster sauce, 1 tsp cornstarch, ½ tsp sugar, 1 tsp sesame oil, and 2 tbsp water. Stir in one direction until sticky.',
+              'Spread flat and thin on a shallow plate (about 1.5 cm thick).',
+              'Steam over boiling water on high heat for 12–15 mins until fully cooked. Top with chopped spring onion.'
+            ]
+          },
+          {
+            id: 'rec-6', cat: 'adult', tag: '空气炸锅/香煎',
+            zhTitle: '6. 蒜香酱油烤鸡扒', enTitle: 'Air-Fried / Pan-Seared Soy-Garlic Chicken Thighs',
+            ingredients: '去骨鸡腿肉 2 块（用叉子扎孔入味）、蒜末、生抽、蚝油、蜂蜜',
+            stepsEn: [
+              'Marinate chicken thighs for 30 mins with: 1.5 tbsp light soy sauce, 1 tbsp oyster sauce, 1 tsp honey, 1 tsp minced garlic, and a pinch of black pepper.',
+              'Air Fryer: Place skin-side down at 180°C for 10 mins, flip skin-side up, cook at 190°C for 6–8 mins until golden crispy. (Or pan-sear on medium-low heat 5–6 mins per side).',
+              'Rest 3 mins before slicing into strips.'
+            ]
+          },
+          {
+            id: 'rec-7', cat: 'adult', tag: '下饭快手',
+            zhTitle: '7. 滑蛋虾仁 / 滑蛋牛肉', enTitle: 'Silky Scrambled Eggs with Shrimp or Beef',
+            ingredients: '鸡蛋 4 个、虾仁 150g（或腌好牛肉片 150g）、葱花、牛奶或清水 2 汤匙',
+            stepsEn: [
+              'Season shrimp with a pinch of salt and ½ tsp cornstarch. Pan-fry shrimp (or marinated beef) until 90% cooked, remove and set aside.',
+              'Beat 4 eggs with 2 tbsp milk/water, ½ tsp salt, and chopped spring onion. Mix the cooked shrimp/beef into the egg mixture.',
+              'Heat 1.5 tbsp oil in a non-stick pan on medium-low heat. Pour in egg mixture, wait 10 seconds, then gently push edges toward the center with a spatula.',
+              'Turn off heat when eggs are just set and still glossy/soft (do not overcook).'
+            ]
+          },
+          {
+            id: 'rec-8', cat: 'adult', tag: '嫩滑蒸菜',
+            zhTitle: '8. 肉沫蒸水蛋', enTitle: 'Steamed Silky Egg Custard with Minced Pork',
+            ingredients: '鸡蛋 3 个、温水（蛋液 1.5 倍）、猪肉末 80g',
+            stepsEn: [
+              'Beat 3 eggs with ½ tsp salt, add 1.5x warm water (about 220ml), mix well and strain through a sieve into a shallow bowl. Cover with cling wrap (poke 2 tiny holes) or an upside-down plate.',
+              'Steam on medium-low heat for 10 mins until jiggly like tofu.',
+              'Meanwhile, stir-fry 80g minced pork with 1 tsp minced garlic, 1 tbsp light soy sauce, ½ tsp oyster sauce, and 3 tbsp water for 2 mins. Thicken slightly with a little cornstarch water.',
+              'Spoon the savory pork over the steamed egg and garnish with spring onion.'
+            ]
+          },
+          {
+            id: 'rec-9', cat: 'adult', tag: '粤式家常',
+            zhTitle: '9. 冬菇焖鸡', enTitle: 'Braised Chicken with Shiitake Mushrooms',
+            ingredients: '斩件鸡半只（约 500g）、泡发干冬菇 8 朵（保留泡菇水）、姜 4 片、蒜 4 瓣',
+            stepsEn: [
+              'Marinate chicken for 15 mins with 1 tbsp light soy sauce, 1 tbsp oyster sauce, 1 tsp cornstarch, and 1 tsp oil.',
+              'Heat 1 tbsp oil, sauté ginger and garlic, add chicken and pan-fry for 3 mins until lightly browned.',
+              'Add mushrooms, 1 tbsp dark soy sauce (for color), and 1 cup of the strained mushroom soaking water.',
+              'Bring to a boil, then cover and simmer on low heat for 15–18 mins until sauce thickens.'
+            ]
+          },
+          {
+            id: 'rec-10', cat: 'adult', tag: '滋润例汤',
+            zhTitle: '10. 玉米胡萝卜排骨汤 / 番茄豆腐快手汤', enTitle: 'Corn & Carrot Pork Rib Soup / Quick Tomato Tofu Soup',
+            ingredients: '（二选一）排骨 350g + 甜玉米 1 根 + 胡萝卜 1 根；或 番茄 2 个 + 嫩豆腐 1 盒 + 鸡蛋 1 个',
+            stepsEn: [
+              'Pork Rib Soup: Blanch ribs first. Put ribs, corn chunks, carrot chunks, and 3 ginger slices into a pot with 1.5L water. Boil, then simmer on low heat for 1 hour. Add ½ tsp salt before serving.',
+              'Quick Tomato Tofu Soup: Sauté 2 chopped tomatoes until soft, add 800ml boiling water and cubed soft tofu. Simmer 5 mins, swirl in 1 beaten egg, season with ½ tsp salt and a few drops of sesame oil.'
+            ]
+          },
+          {
+            id: 'rec-b1', cat: 'baby', tag: '11–14月龄主食',
+            zhTitle: '宝宝 1. 三文鱼西兰花软饭 / 烂面', enTitle: 'Salmon & Broccoli Soft Rice / Baby Noodles',
+            ingredients: '去皮去刺三文鱼、西兰花花蕾、软烂米饭或宝宝面条、核桃油/橄榄油 2–3 滴',
+            zhSummary: '三文鱼去皮去刺蒸熟（8分钟）捏碎并仔细检查无鱼刺；西兰花焯水煮软只取花蕾切碎；与软烂米饭或宝宝面条加少许温水或核桃油拌匀。',
+            stepsEn: [
+              'Steam boneless, skinless salmon (8 mins) and flake with fingers—double check carefully for any bones.',
+              'Boil broccoli florets until very soft and finely chop.',
+              'Mix with soft-cooked rice or baby noodles, a splash of warm water, and 2–3 drops of baby oil/olive oil.'
+            ]
+          },
+          {
+            id: 'rec-b2', cat: 'baby', tag: '11–14月龄主食',
+            zhTitle: '宝宝 2. 南瓜鸡肉小米/大米稠粥', enTitle: 'Pumpkin & Chicken Thick Porridge',
+            ingredients: '南瓜去皮小块、去皮鸡胸/鸡腿肉极细肉末、大米/小米（米水比 1:5）',
+            zhSummary: '南瓜去皮切小块、鸡肉去皮切极细肉末（加一点点水搅散防结块），与大米（1:5）同煮 25–30 分钟至浓稠软烂。',
+            stepsEn: [
+              'Mix raw finely minced chicken with 1 tbsp water first so it does not clump.',
+              'Cook rice with water (1:5 ratio), diced pumpkin, and the minced chicken for 25–30 mins until thick and very soft.'
+            ]
+          },
+          {
+            id: 'rec-b3', cat: 'baby', tag: '11–14月龄主食',
+            zhTitle: '宝宝 3. 番茄牛肉碎软面', enTitle: 'Minced Beef & Tomato Soft Noodles',
+            ingredients: '番茄 1 个（去皮去籽切碎）、瘦牛肉极细肉末、宝宝面条、橄榄油 ½ 茶匙',
+            zhSummary: '番茄去皮去籽切碎；瘦牛肉剁成极细肉末；少许橄榄油炒出番茄汁，加水煮沸下宝宝面条和牛肉末，小火煮 8 分钟至软烂。',
+            stepsEn: [
+              'Peel, deseed, and finely chop 1 tomato. Sauté tomato in ½ tsp olive oil until mushy.',
+              'Add 1 cup water and bring to a boil.',
+              'Add baby noodles and finely minced lean beef; simmer 8 mins until very tender.'
+            ]
+          },
+          {
+            id: 'rec-b4', cat: 'baby', tag: '嫩滑加餐/正餐',
+            zhTitle: '宝宝 4. 虾仁嫩豆腐蒸蛋羹', enTitle: 'Steamed Egg with Minced Shrimp & Silken Tofu',
+            ingredients: '鸡蛋 1 个、温水（1.5倍）、嫩豆腐碎、去虾线鲜虾仁碎、核桃油/芝麻油 2 滴',
+            zhSummary: '1 个鸡蛋加 1.5 倍温水打匀过筛，放入切碎嫩豆腐和去虾线鲜虾仁碎，盖盖小火蒸 10 分钟，出锅滴 2 滴核桃油或芝麻油。',
+            stepsEn: [
+              'Beat 1 egg with 1.5x warm water and strain through a sieve into a bowl.',
+              'Add finely diced silken tofu and minced fresh shrimp (deveined).',
+              'Cover and steam on low heat for 10 mins. Drizzle 2 drops of sesame or walnut oil before serving.'
+            ]
+          },
+          {
+            id: 'rec-b5', cat: 'baby', tag: '练自主进食',
+            zhTitle: '宝宝 5. 鳕鱼土豆手指软饼', enTitle: 'Cod & Potato Soft Finger Patties',
+            ingredients: '去刺银鳕鱼、土豆块、焯熟切碎菠菜 1 汤匙、面粉 1 汤匙（或蛋黄 1 个）',
+            zhSummary: '去刺银鳕鱼和土豆块蒸熟（12分钟）压泥（再次摸一遍确认无刺），拌入熟菠菜碎和 1 汤匙面粉/蛋黄，捏小圆饼，刷极薄油小火每面煎 2 分钟。',
+            stepsEn: [
+              'Steam boneless cod and diced potato for 12 mins, then mash together (check carefully with fingers for any bones).',
+              'Mix with 1 tbsp finely chopped cooked spinach and 1 tbsp flour (or 1 egg yolk).',
+              'Shape into small soft patties and pan-fry on low heat with a tiny brush of oil (about 2 mins per side).'
+            ]
+          },
+          {
+            id: 'rec-b6', cat: 'baby', tag: '每日果蔬搭配',
+            zhTitle: '宝宝 6. 手指蔬菜条与安全水果', enTitle: 'Daily Finger Veggies & Safe Fruits',
+            ingredients: '胡萝卜/南瓜/红薯/西葫芦；香蕉/熟牛油果/火龙果/蒸软苹果梨/竖切四瓣蓝莓葡萄草莓',
+            zhSummary: '蔬菜切宝宝食指粗细长条蒸 10–12 分钟至一捏就扁；软水果切小丁，苹果/梨蒸 5 分钟变软，蓝莓/葡萄/草莓务必竖切四瓣。',
+            stepsEn: [
+              'Veggie Sticks: Cut carrot, pumpkin, sweet potato, or zucchini into finger-sized sticks. Steam 10–12 mins until easily squished between two fingers.',
+              'Safe Fruits: Serve soft fruits (banana, ripe avocado, dragon fruit, mango) in bite-sized cubes. Steam apple/pear for 5 mins until soft. ALWAYS quarter grapes, blueberries, and strawberries lengthwise.'
+            ]
+          }
+        ],
+        babyLogs: [
+          {
+            id: 'bl-sample',
+            date: '示例 Sample',
+            milk: '08:00 180ml; 15:00 150ml',
+            solid: '12:00 蒸蛋+西兰花碎+粥',
+            nap: '10:30–11:30; 14:00–15:30',
+            diaper: '尿5次；便1次（软条）',
+            note: '精神好，午后学步15分钟'
+          }
         ],
         prefs: {
-          cooking: 'Less oil, less salt, no MSG. Dinner: 2 dishes + 1 soup. Baby food: steamed/boiled, finely chopped, no added salt/sugar.',
-          appliances: 'Wash baby clothes separately using baby detergent. Delicate/wool items: hand wash or gentle cycle, do not tumble dry.',
-          emergency: 'Primary Employer: (请填本机备忘) | Nearest Hospital: Tseung Kwan O Hospital (将军澳医院) | Emergency: 999'
+          cooking: 'Keep grocery money in designated pouch. Keep supermarket receipts & write down wet market costs. Notify WhatsApp group 3 days before diapers, formula, or staples run low.',
+          appliances: 'Keep baby clothes, bottles, utensils, sponges, cutting boards & knives completely separate from adults. Clean interior window glass ONLY (never lean out).',
+          emergency: 'Non-urgent matters -> WhatsApp Family Group (do not knock during Sir\'s WFH). Urgent baby health/safety -> Knock immediately! Nearest Hospital: Tseung Kwan O Hospital | 999'
         },
         payrollConfig: {
           salary: 5500,
@@ -1009,10 +1368,18 @@
       };
 
       const PHASE_META = {
-        day1: 'Day 1 目标：热情欢迎但清晰立规矩。先确认合法证件、安全动线、英文红线与日常沟通渠道，避免日后因「没说清楚」产生摩擦。',
-        week1: 'Week 1 目标：重点补齐 Grace「无照顾婴儿经验」的短板！前 7 天所有婴幼儿抱姿、辅食、消毒、洗澡及家电操作务必手把手示范。',
-        week2: 'Week 2 目标：逐步放手让 Grace 主导节奏，校准中餐和宝宝辅食口味（她上份工不需天天煮食），并在周末做一次 15 分钟双语复盘。',
-        week34: 'Week 3–4 目标：建立周期深度清洁节奏，温和观察周日休假与生活适应状态，满月复盘并敲定年度法定假日与返乡时间。'
+        day1: 'Day 1 目标：热情欢迎但清晰立规矩。逐条核对 5 大类英文家规（宝宝安全第一 + Sir WFH 勿扰边界 + 仅擦室内玻璃）、07:30–21:30 作息表及 WhatsApp 家庭群沟通机制。',
+        week1: 'Week 1 目标：补齐 Grace「无照顾婴儿经验」短板 + 建立量勺做饭习惯！手把手示范 11–14 月龄安全切法、宝宝专区清洗消毒、每天从 10 道快手菜选 2 菜 1 汤（放盐前先盛出宝宝份）及填写《宝宝每日记录》。',
+        week2: 'Week 2 目标：逐步放手由 Grace 独立执行完整作息（含 13:30–15:30 午睡备菜与个人午休）、校准 Sir 极简午餐和晚餐口味，周六完成首次买菜零用金核对并做 15 分钟双语复盘。',
+        week34: 'Week 3–4 目标：验收周一至周六「每周深度清洁」闭环，温和关心周日休假适应状态，满月复盘并最终确认年度法定假日与返乡计划。'
+      };
+
+      const RULE_CAT_LABELS = {
+        priority: '1. 工作优先级',
+        baby: '2. 宝宝看护红线',
+        hygiene: '3. 卫生与擦窗标准',
+        boundary: '4. 作息隐私与财务',
+        wfh: '5. WFH 与沟通边界'
       };
 
       function deepClone(obj) {
@@ -1021,16 +1388,27 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return deepClone(DEFAULT_STATE);
-          const parsed = JSON.parse(raw);
-          return Object.assign(deepClone(DEFAULT_STATE), parsed, {
-            prefs: Object.assign(deepClone(DEFAULT_STATE.prefs), parsed.prefs || {}),
-            payrollConfig: Object.assign(deepClone(DEFAULT_STATE.payrollConfig), parsed.payrollConfig || {}),
-            homeLeave: Object.assign(deepClone(DEFAULT_STATE.homeLeave), parsed.homeLeave || {}),
-            insurance: Object.assign(deepClone(DEFAULT_STATE.insurance), parsed.insurance || {}),
-            vault: Object.assign(deepClone(DEFAULT_STATE.vault), parsed.vault || {})
-          });
+          const rawV2 = localStorage.getItem(STORAGE_KEY);
+          if (rawV2) {
+            const parsed = JSON.parse(rawV2);
+            return Object.assign(deepClone(DEFAULT_STATE), parsed, {
+              prefs: Object.assign(deepClone(DEFAULT_STATE.prefs), parsed.prefs || {}),
+              payrollConfig: Object.assign(deepClone(DEFAULT_STATE.payrollConfig), parsed.payrollConfig || {}),
+              homeLeave: Object.assign(deepClone(DEFAULT_STATE.homeLeave), parsed.homeLeave || {}),
+              insurance: Object.assign(deepClone(DEFAULT_STATE.insurance), parsed.insurance || {}),
+              vault: Object.assign(deepClone(DEFAULT_STATE.vault), parsed.vault || {})
+            });
+          }
+          // Smoothly migrate personal records from v1 while adopting new Doc1 & Doc2 templates
+          const rawV1 = localStorage.getItem(LEGACY_KEY);
+          const fresh = deepClone(DEFAULT_STATE);
+          if (rawV1) {
+            const old = JSON.parse(rawV1);
+            ['milestones', 'payrollConfig', 'payrollRecords', 'pettyCash', 'homeLeave', 'holidays2027', 'insurance', 'vault', 'portrait'].forEach(function (k) {
+              if (old[k] !== undefined) fresh[k] = old[k];
+            });
+          }
+          return fresh;
         } catch (e) {
           return deepClone(DEFAULT_STATE);
         }
@@ -1099,7 +1477,6 @@
         document.getElementById('modal-photo-img').src = state.portrait || DEFAULT_PORTRAIT;
         document.getElementById('hero-start-date').textContent = state.startDate;
 
-        // Live countdown relative to local calendar day
         const now = new Date();
         const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
         const parts = state.startDate.split('-').map(Number);
@@ -1119,13 +1496,10 @@
           valEl.textContent = '第 ' + (Math.abs(diffDays) + 1) + ' 天';
         }
 
-        // Pre-arrival progress %
         const total = state.preChecklist.length || 1;
         const done = state.preChecklist.filter(function (i) { return i.done; }).length;
-        const pct = Math.round((done / total) * 100);
-        document.getElementById('hero-progress-pct').textContent = pct + '%';
+        document.getElementById('hero-progress-pct').textContent = Math.round((done / total) * 100) + '%';
 
-        // Urgent banner logic
         const insItem = state.preChecklist.find(function (i) { return i.id === 'pre-1'; });
         const medItem = state.preChecklist.find(function (i) { return i.id === 'pre-2'; });
         const banner = document.getElementById('urgent-banner');
@@ -1153,7 +1527,7 @@
         document.querySelectorAll('.pill-tab').forEach(function (btn) {
           btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
         });
-        ['pre-arrival', 'onboarding', 'sop', 'ledger', 'profile'].forEach(function (name) {
+        ['pre-arrival', 'onboarding', 'sop', 'recipes', 'ledger', 'profile'].forEach(function (name) {
           const sec = document.getElementById('tab-' + name);
           if (sec) sec.classList.toggle('hidden', name !== tabName);
         });
@@ -1178,7 +1552,7 @@
                 '<div class="text-sm font-semibold text-[var(--foreground)]">' + escHtml(m.title) + '</div>' +
                 '<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">' + escHtml(m.note) + '</p>' +
               '</div>' +
-              '<div class="pt-1 border-t border-[var(--card-border)] flex items-center gap-2">' +
+              '<div class="pt-1 border-t border-[var(--card-border)]">' +
                 '<input type="text" class="ms-note-input input-field py-1 px-2 text-xs" data-id="' + escHtml(m.id) + '" value="' + escHtml(m.note) + '" placeholder="记录进展或实际日期..." />' +
               '</div>' +
             '</div>'
@@ -1200,17 +1574,13 @@
         container.querySelectorAll('.ms-note-input').forEach(function (inp) {
           inp.addEventListener('change', function () {
             const item = state.milestones.find(function (x) { return x.id === inp.dataset.id; });
-            if (item) {
-              item.note = inp.value.trim();
-              saveState();
-              showToast('里程碑备注已保存');
-            }
+            if (item) { item.note = inp.value.trim(); saveState(); showToast('里程碑备注已保存'); }
           });
         });
       }
 
       function renderPreChecklist() {
-        const catNames = { legal: '签证与合规', health: '体检与保险', home: '居家与沟通' };
+        const catNames = { legal: '签证与合规', health: '体检与保险', home: '居家与厨房筹备' };
         const total = state.preChecklist.length;
         const done = state.preChecklist.filter(function (i) { return i.done; }).length;
         const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1253,21 +1623,14 @@
         container.querySelectorAll('.pre-chk').forEach(function (chk) {
           chk.addEventListener('change', function () {
             const it = state.preChecklist.find(function (x) { return x.id === chk.dataset.id; });
-            if (it) {
-              it.done = chk.checked;
-              saveState();
-              renderPreChecklist();
-              renderHero();
-            }
+            if (it) { it.done = chk.checked; saveState(); renderPreChecklist(); renderHero(); }
           });
         });
 
         container.querySelectorAll('.pre-del').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.preChecklist = state.preChecklist.filter(function (x) { return x.id !== btn.dataset.id; });
-            saveState();
-            renderPreChecklist();
-            renderHero();
+            saveState(); renderPreChecklist(); renderHero();
           });
         });
       }
@@ -1302,7 +1665,7 @@
                   '<button type="button" class="ob-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1.5 py-1" data-id="' + escHtml(t.id) + '">✕</button>' +
                 '</div>' +
               '</div>' +
-              '<input type="text" class="ob-note input-field py-1.5 px-2.5 text-xs" data-id="' + escHtml(t.id) + '" value="' + escHtml(t.note || '') + '" placeholder="带教观察记录（例如：已掌握 / 需下周再强调一次）..." />' +
+              '<input type="text" class="ob-note input-field py-1.5 px-2.5 text-xs" data-id="' + escHtml(t.id) + '" value="' + escHtml(t.note || '') + '" placeholder="带教观察记录（例如：已掌握 / 下周再提醒一次）..." />' +
             '</div>'
           );
         }).join('');
@@ -1313,25 +1676,19 @@
             if (t) { t.done = chk.checked; saveState(); renderOnboarding(); }
           });
         });
-
         container.querySelectorAll('.ob-copy').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            copyText(btn.dataset.en, '英文带教要点已复制');
-          });
+          btn.addEventListener('click', function () { copyText(btn.dataset.en, '英文带教要点已复制'); });
         });
-
         container.querySelectorAll('.ob-note').forEach(function (inp) {
           inp.addEventListener('change', function () {
             const t = state.onboardingTasks.find(function (x) { return x.id === inp.dataset.id; });
             if (t) { t.note = inp.value.trim(); saveState(); showToast('观察笔记已保存'); }
           });
         });
-
         container.querySelectorAll('.ob-del').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.onboardingTasks = state.onboardingTasks.filter(function (x) { return x.id !== btn.dataset.id; });
-            saveState();
-            renderOnboarding();
+            saveState(); renderOnboarding();
           });
         });
 
@@ -1360,8 +1717,7 @@
         container.querySelectorAll('.ci-del').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.checkins = state.checkins.filter(function (x) { return x.id !== btn.dataset.id; });
-            saveState();
-            renderCheckins();
+            saveState(); renderCheckins();
           });
         });
       }
@@ -1373,48 +1729,37 @@
           b.className = 'lang-mode-btn ' + (active ? 'btn-primary' : 'text-[var(--muted-foreground)]') + ' text-xs font-medium px-3 py-1 rounded-lg';
         });
 
-        // Schedule
-        const scContainer = document.getElementById('schedule-list');
-        scContainer.innerHTML = state.schedule.map(function (s) {
-          return (
-            '<div class="surface-subtle p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-              '<div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4 min-w-0 flex-1">' +
-                '<span class="font-mono text-xs font-semibold text-[var(--primary)] tabular-nums shrink-0 sm:w-28">' + escHtml(s.time) + '</span>' +
-                '<div class="min-w-0 space-y-0.5">' +
-                  (enOnly ? '' : '<div class="text-sm font-medium text-[var(--foreground)]">' + escHtml(s.zh) + '</div>') +
-                  '<div class="' + (enOnly ? 'text-sm font-medium text-[var(--foreground)]' : 'text-xs text-[var(--muted-foreground)]') + '">' + escHtml(s.en) + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<button type="button" class="sc-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 self-end sm:self-center shrink-0" data-id="' + escHtml(s.id) + '" title="删除时段">删除</button>' +
-            '</div>'
-          );
-        }).join('');
-
-        scContainer.querySelectorAll('.sc-del').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.schedule = state.schedule.filter(function (x) { return x.id !== btn.dataset.id; });
-            saveState();
-            renderSOP();
-          });
+        // Rules filter buttons & summary
+        const ackCount = state.rules.filter(function (r) { return r.ack; }).length;
+        document.getElementById('rules-ack-summary').textContent = 'Day 1 逐条核对确认：已确认 ' + ackCount + ' / ' + state.rules.length + ' 条';
+        document.querySelectorAll('.rule-cat-btn').forEach(function (b) {
+          const active = b.dataset.rcat === state.ruleCatFilter;
+          b.className = 'rule-cat-btn ' + (active ? 'btn-primary' : 'btn-ghost') + ' text-xs px-2.5 py-1 rounded-lg';
         });
 
-        // House rules
+        const filteredRules = state.rules.filter(function (r) {
+          return state.ruleCatFilter === 'all' || r.cat === state.ruleCatFilter;
+        });
+
         const rlContainer = document.getElementById('rules-list');
-        rlContainer.innerHTML = state.rules.map(function (r, idx) {
+        rlContainer.innerHTML = filteredRules.map(function (r) {
+          const catBadge = RULE_CAT_LABELS[r.cat] || '家规';
+          const badgeStyle = r.cat === 'baby' ? 'badge-err' : (r.cat === 'wfh' ? 'badge-info' : 'badge-neutral');
           return (
             '<div class="surface-subtle p-3.5 flex items-start justify-between gap-2.5">' +
               '<label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">' +
                 '<input type="checkbox" class="rl-ack accent-[var(--primary)] w-4 h-4 mt-0.5 shrink-0" data-id="' + escHtml(r.id) + '"' + (r.ack ? ' checked' : '') + ' />' +
-                '<div class="space-y-1 min-w-0">' +
-                  '<div class="flex items-center gap-1.5">' +
-                    '<span class="text-xs font-mono text-[var(--muted-foreground)]">#' + (idx + 1) + '</span>' +
-                    (r.ack ? '<span class="badge-ok text-xs px-1.5 py-0 rounded">已当面确认</span>' : '') +
+                '<div class="space-y-1.5 min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="' + badgeStyle + ' text-xs px-2 py-0.5 rounded-full">' + escHtml(catBadge) + '</span>' +
+                    (r.title && !enOnly ? '<strong class="text-xs text-[var(--foreground)]">' + escHtml(r.title) + '</strong>' : '') +
+                    (r.ack ? '<span class="badge-ok text-xs px-1.5 py-0.5 rounded-full">已当面确认</span>' : '') +
                   '</div>' +
-                  (enOnly ? '' : '<div class="text-sm font-medium text-[var(--foreground)]">' + escHtml(r.zh) + '</div>') +
-                  '<div class="' + (enOnly ? 'text-sm font-medium text-[var(--foreground)]' : 'text-xs text-[var(--muted-foreground)]') + '">' + escHtml(r.en) + '</div>' +
+                  (enOnly ? '' : '<div class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">' + escHtml(r.zh) + '</div>') +
+                  '<div class="' + (enOnly ? 'text-sm font-medium text-[var(--foreground)] leading-relaxed' : 'text-xs text-[var(--muted-foreground)] leading-relaxed') + '">' + escHtml(r.en) + '</div>' +
                 '</div>' +
               '</label>' +
-              '<button type="button" class="rl-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1" data-id="' + escHtml(r.id) + '">✕</button>' +
+              '<button type="button" class="rl-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 shrink-0" data-id="' + escHtml(r.id) + '">✕</button>' +
             '</div>'
           );
         }).join('');
@@ -1428,29 +1773,218 @@
         rlContainer.querySelectorAll('.rl-del').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.rules = state.rules.filter(function (x) { return x.id !== btn.dataset.id; });
-            saveState();
-            renderSOP();
+            saveState(); renderSOP();
           });
         });
 
-        // Baby SOP
-        const babyContainer = document.getElementById('baby-sop-list');
-        babyContainer.innerHTML = state.babySop.map(function (b) {
+        // Daily Schedule
+        const scContainer = document.getElementById('schedule-list');
+        scContainer.innerHTML = state.schedule.map(function (s) {
           return (
-            '<div class="surface-subtle p-3 space-y-1">' +
-              (enOnly ? '' : '<div class="font-medium text-[var(--foreground)]">' + escHtml(b.zh) + '</div>') +
-              '<div class="' + (enOnly ? 'font-medium text-[var(--foreground)]' : 'text-[var(--muted-foreground)]') + '">' + escHtml(b.en) + '</div>' +
+            '<div class="surface-subtle p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+              '<div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4 min-w-0 flex-1">' +
+                '<span class="font-mono text-xs font-semibold text-[var(--primary)] tabular-nums shrink-0 sm:w-28">' + escHtml(s.time) + '</span>' +
+                '<div class="min-w-0 space-y-0.5">' +
+                  (enOnly ? '' : '<div class="text-sm font-medium text-[var(--foreground)]">' + escHtml(s.zh) + '</div>') +
+                  '<div class="' + (enOnly ? 'text-sm font-medium text-[var(--foreground)]' : 'text-xs text-[var(--muted-foreground)]') + '">' + escHtml(s.en) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="sc-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-2 py-1 self-end sm:self-center shrink-0" data-id="' + escHtml(s.id) + '">删除</button>' +
             '</div>'
           );
         }).join('');
 
-        // Prefs inputs
+        scContainer.querySelectorAll('.sc-del').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.schedule = state.schedule.filter(function (x) { return x.id !== btn.dataset.id; });
+            saveState(); renderSOP();
+          });
+        });
+
+        // Weekly Cleaning Grid
+        const wcGrid = document.getElementById('weekly-cleaning-grid');
+        wcGrid.innerHTML = state.weeklyCleaning.map(function (w) {
+          const isRest = w.dayEn === 'Sun';
+          return (
+            '<div class="surface-subtle p-3.5 flex flex-col justify-between gap-2">' +
+              '<div class="space-y-1.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="text-xs font-semibold ' + (isRest ? 'badge-ok px-2 py-0.5 rounded-full' : 'text-[var(--primary)]') + '">' + (enOnly ? escHtml(w.dayEn) : escHtml(w.dayZh + ' (' + w.dayEn + ')')) + '</span>' +
+                  (isRest ? '' : '<label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer"><input type="checkbox" class="wc-chk accent-[var(--primary)] w-3.5 h-3.5" data-id="' + escHtml(w.id) + '"' + (w.done ? ' checked' : '') + ' />本周完成</label>') +
+                '</div>' +
+                (enOnly ? '' : '<div class="text-xs font-medium ' + (w.done ? 'check-done' : 'text-[var(--foreground)]') + ' leading-relaxed">' + escHtml(w.zh) + '</div>') +
+                '<div class="text-xs ' + (enOnly ? (w.done ? 'check-done' : 'text-[var(--foreground)] font-medium') : 'text-[var(--muted-foreground)]') + ' leading-relaxed">' + escHtml(w.en) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        wcGrid.querySelectorAll('.wc-chk').forEach(function (chk) {
+          chk.addEventListener('change', function () {
+            const w = state.weeklyCleaning.find(function (x) { return x.id === chk.dataset.id; });
+            if (w) { w.done = chk.checked; saveState(); renderSOP(); }
+          });
+        });
+
         document.getElementById('pref-cooking').value = state.prefs.cooking || '';
         document.getElementById('pref-appliances').value = state.prefs.appliances || '';
         document.getElementById('pref-emergency').value = state.prefs.emergency || '';
       }
 
+      function renderRecipes() {
+        const enOnly = state.recipeLangMode === 'en';
+        document.querySelectorAll('.recipe-lang-btn').forEach(function (b) {
+          const active = b.dataset.rmode === state.recipeLangMode;
+          b.className = 'recipe-lang-btn ' + (active ? 'btn-primary' : 'text-[var(--muted-foreground)]') + ' text-xs font-medium px-3 py-1 rounded-lg';
+        });
+
+        // Kitchen rules
+        document.getElementById('kitchen-rules-grid').innerHTML = KITCHEN_RULES.map(function (k) {
+          return (
+            '<div class="surface-subtle p-3.5 space-y-1.5">' +
+              '<div class="font-semibold text-[var(--foreground)]">' + (enOnly ? escHtml(k.enTitle) : escHtml(k.zhTitle + ' · ' + k.enTitle)) + '</div>' +
+              (enOnly ? '' : '<p class="text-[var(--foreground)] leading-relaxed">' + escHtml(k.zh) + '</p>') +
+              '<p class="' + (enOnly ? 'text-[var(--foreground)] leading-relaxed' : 'text-[var(--muted-foreground)] leading-relaxed') + '">' + escHtml(k.en) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Today's selected menu bar
+        const selectedRecipes = state.recipes.filter(function (r) { return state.todayMenuIds.indexOf(r.id) !== -1; });
+        const bar = document.getElementById('today-menu-bar');
+        if (!selectedRecipes.length) {
+          bar.innerHTML = '<span class="text-[var(--muted-foreground)]">今日已选菜单：暂未选择（点击下方任意菜谱的「+ 今日菜单」，即可一键生成发给 Grace 的英文步骤指令）</span>';
+        } else {
+          bar.innerHTML = '<span class="font-medium text-[var(--foreground)] shrink-0">今日已选 (' + selectedRecipes.length + ')：</span>' +
+            selectedRecipes.map(function (r) {
+              return '<button type="button" class="today-pill badge-info px-2.5 py-1 rounded-full inline-flex items-center gap-1.5" data-id="' + escHtml(r.id) + '">' +
+                '<span>' + escHtml(enOnly ? r.enTitle : r.zhTitle) + '</span><span>✕</span></button>';
+            }).join('');
+          bar.querySelectorAll('.today-pill').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.todayMenuIds = state.todayMenuIds.filter(function (id) { return id !== btn.dataset.id; });
+              saveState(); renderRecipes();
+            });
+          });
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.recipe-filter').forEach(function (b) {
+          const active = b.dataset.rcat === state.recipeFilter;
+          b.className = 'recipe-filter ' + (active ? 'btn-primary' : 'btn-ghost') + ' text-xs font-medium px-3 py-1.5 rounded-lg';
+        });
+
+        document.getElementById('baby-food-rules-box').classList.toggle('hidden', state.recipeFilter === 'adult');
+
+        const query = (document.getElementById('recipe-search').value || '').trim().toLowerCase();
+        const filtered = state.recipes.filter(function (r) {
+          if (state.recipeFilter === 'adult' && r.cat !== 'adult') return false;
+          if (state.recipeFilter === 'baby' && r.cat !== 'baby') return false;
+          if (state.recipeFilter === 'selected' && state.todayMenuIds.indexOf(r.id) === -1) return false;
+          if (query) {
+            const hay = (r.zhTitle + ' ' + r.enTitle + ' ' + r.ingredients + ' ' + (r.zhSummary || '') + ' ' + r.stepsEn.join(' ')).toLowerCase();
+            if (hay.indexOf(query) === -1) return false;
+          }
+          return true;
+        });
+
+        const grid = document.getElementById('recipe-grid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="surface-subtle p-4 text-xs text-[var(--muted-foreground)] lg:col-span-2">未找到匹配菜谱，可清空搜索词或点击下方添加自家新菜。</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (r) {
+          const isSelected = state.todayMenuIds.indexOf(r.id) !== -1;
+          const isBaby = r.cat === 'baby';
+          const stepsHtml = r.stepsEn.map(function (st, idx) {
+            return '<li class="leading-relaxed"><span class="font-mono text-[var(--muted-foreground)] mr-1">' + (idx + 1) + '.</span>' + escHtml(st) + '</li>';
+          }).join('');
+          return (
+            '<article class="surface-subtle p-4 flex flex-col justify-between gap-3">' +
+              '<div class="space-y-2">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex flex-wrap items-center gap-1.5 mb-1">' +
+                      '<span class="' + (isBaby ? 'badge-warn' : 'badge-ok') + ' text-xs px-2 py-0.5 rounded-full">' + (isBaby ? '宝宝辅食' : '中式家常') + '</span>' +
+                      (r.tag ? '<span class="badge-neutral text-xs px-2 py-0.5 rounded-full">' + escHtml(r.tag) + '</span>' : '') +
+                    '</div>' +
+                    (enOnly ? '' : '<h4 class="text-sm font-semibold text-[var(--foreground)]">' + escHtml(r.zhTitle) + '</h4>') +
+                    '<div class="' + (enOnly ? 'text-sm font-semibold text-[var(--foreground)]' : 'text-xs text-[var(--muted-foreground)]') + '">' + escHtml(r.enTitle) + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="rec-toggle ' + (isSelected ? 'btn-primary' : 'btn-ghost') + ' text-xs font-medium px-2.5 py-1 rounded-lg shrink-0" data-id="' + escHtml(r.id) + '">' + (isSelected ? '✓ 已入今日' : '+ 今日菜单') + '</button>' +
+                '</div>' +
+                '<div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">食材：</strong>' + escHtml(r.ingredients) + '</div>' +
+                (r.zhSummary && !enOnly ? '<div class="text-xs text-[var(--foreground)] leading-relaxed">' + escHtml(r.zhSummary) + '</div>' : '') +
+                '<div class="pt-1.5 border-t border-[var(--card-border)] space-y-1">' +
+                  '<div class="text-xs font-semibold text-[var(--muted-foreground)]">English Steps (给 Grace 操作步骤)</div>' +
+                  '<ol class="text-xs text-[var(--foreground)] space-y-1 pl-0 list-none m-0">' + stepsHtml + '</ol>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">' +
+                '<button type="button" class="rec-copy btn-ghost text-xs px-2.5 py-1 rounded-lg" data-id="' + escHtml(r.id) + '">复制单道英文步骤</button>' +
+                (r.custom ? '<button type="button" class="rec-del text-xs text-[var(--muted-foreground)] hover:text-[var(--error)]" data-id="' + escHtml(r.id) + '">删除</button>' : '') +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('.rec-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.dataset.id;
+            if (state.todayMenuIds.indexOf(id) !== -1) {
+              state.todayMenuIds = state.todayMenuIds.filter(function (x) { return x !== id; });
+            } else {
+              state.todayMenuIds.push(id);
+            }
+            saveState(); renderRecipes();
+          });
+        });
+
+        grid.querySelectorAll('.rec-copy').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const r = state.recipes.find(function (x) { return x.id === btn.dataset.id; });
+            if (!r) return;
+            const txt = r.enTitle + ' (' + r.zhTitle + ')\nIngredients: ' + r.ingredients + '\nSteps:\n' + r.stepsEn.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n');
+            copyText(txt, '英文菜谱步骤已复制');
+          });
+        });
+
+        grid.querySelectorAll('.rec-del').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.recipes = state.recipes.filter(function (x) { return x.id !== btn.dataset.id; });
+            state.todayMenuIds = state.todayMenuIds.filter(function (x) { return x !== btn.dataset.id; });
+            saveState(); renderRecipes();
+          });
+        });
+      }
+
+      function renderBabyLogs() {
+        const tbody = document.getElementById('babylog-tbody');
+        tbody.innerHTML = state.babyLogs.map(function (row) {
+          return (
+            '<tr>' +
+              '<td class="py-2.5 px-2.5 font-mono text-[var(--foreground)] whitespace-nowrap">' + escHtml(row.date) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-[var(--foreground)]">' + escHtml(row.milk) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-[var(--foreground)]">' + escHtml(row.solid) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-[var(--foreground)]">' + escHtml(row.nap) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-[var(--foreground)]">' + escHtml(row.diaper) + '</td>' +
+              '<td class="py-2.5 px-2.5 text-[var(--muted-foreground)]">' + escHtml(row.note) + '</td>' +
+              '<td class="py-2.5 px-2 text-right"><button type="button" class="bl-del text-[var(--muted-foreground)] hover:text-[var(--error)]" data-id="' + escHtml(row.id) + '">✕</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tbody.querySelectorAll('.bl-del').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.babyLogs = state.babyLogs.filter(function (x) { return x.id !== btn.dataset.id; });
+            saveState(); renderBabyLogs();
+          });
+        });
+      }
+
       function renderLedger() {
+        renderBabyLogs();
         document.getElementById('cfg-salary').value = state.payrollConfig.salary;
         document.getElementById('cfg-food-mode').value = state.payrollConfig.foodMode;
         document.getElementById('cfg-payday').value = state.payrollConfig.payday;
@@ -1462,7 +1996,6 @@
         const payMonthInp = document.getElementById('pay-month');
         if (!payMonthInp.value) payMonthInp.value = '2027-03';
 
-        // Payroll records
         const prContainer = document.getElementById('payroll-list');
         if (!state.payrollRecords.length) {
           prContainer.innerHTML = '<div class="surface-subtle p-3 text-xs text-[var(--muted-foreground)]">尚未记录发薪（预计 2027-02-15 到职后，首月工资建议于 2027-03-15 发放并点击「打印签收单」双方签字留底）。</div>';
@@ -1503,22 +2036,18 @@
           prContainer.querySelectorAll('.pr-del').forEach(function (btn) {
             btn.addEventListener('click', function () {
               state.payrollRecords = state.payrollRecords.filter(function (x) { return x.id !== btn.dataset.id; });
-              saveState();
-              renderLedger();
+              saveState(); renderLedger();
             });
           });
         }
 
-        // Petty cash
         let balance = 0;
-        state.pettyCash.forEach(function (p) {
-          balance += p.type === 'in' ? Number(p.amount) : -Number(p.amount);
-        });
+        state.pettyCash.forEach(function (p) { balance += p.type === 'in' ? Number(p.amount) : -Number(p.amount); });
         document.getElementById('petty-balance').textContent = (balance < 0 ? '-HK$' : 'HK$') + Math.abs(balance).toFixed(1).replace(/\.0$/, '');
 
         const pcContainer = document.getElementById('petty-list');
         if (!state.pettyCash.length) {
-          pcContainer.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] py-2">暂无买菜备用金记录。每次拨给 Grace HK$500 或核对买菜小票时随手记一笔。</p>';
+          pcContainer.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] py-2">暂无买菜备用金记录。每次拨给 Grace HK$500 或周六对账时随手记一笔。</p>';
         } else {
           pcContainer.innerHTML = state.pettyCash.map(function (p) {
             const isIn = p.type === 'in';
@@ -1538,20 +2067,17 @@
           pcContainer.querySelectorAll('.pc-del').forEach(function (btn) {
             btn.addEventListener('click', function () {
               state.pettyCash = state.pettyCash.filter(function (x) { return x.id !== btn.dataset.id; });
-              saveState();
-              renderLedger();
+              saveState(); renderLedger();
             });
           });
         }
 
-        // Home leave
         document.getElementById('leave-start').value = state.homeLeave.start || '';
         document.getElementById('leave-end').value = state.homeLeave.end || '';
         document.getElementById('leave-oec').checked = !!state.homeLeave.oec;
         document.getElementById('leave-backup').checked = !!state.homeLeave.backup;
         document.getElementById('leave-note').value = state.homeLeave.note || '';
 
-        // 2027 Statutory Holidays
         const hStatusMeta = {
           na: { text: '未到职', cls: 'badge-neutral' },
           pending: { text: '待安排', cls: 'badge-warn' },
@@ -1582,8 +2108,7 @@
             if (!h) return;
             const order = ['pending', 'taken', 'alt', 'na'];
             h.status = order[(order.indexOf(h.status) + 1) % order.length];
-            saveState();
-            renderLedger();
+            saveState(); renderLedger();
           });
         });
       }
@@ -1602,31 +2127,81 @@
 
       function printBilingualHandbook() {
         const sheet = document.getElementById('print-sheet');
-        const schedRows = state.schedule.map(function (s) {
-          return '<tr><td style="padding:6px 8px;border:1px solid #d4d4d8;font-family:monospace;white-space:nowrap;">' + escHtml(s.time) + '</td><td style="padding:6px 8px;border:1px solid #d4d4d8;"><strong>' + escHtml(s.en) + '</strong><br/><span style="color:#52525b;font-size:12px;">' + escHtml(s.zh) + '</span></td></tr>';
-        }).join('');
         const ruleRows = state.rules.map(function (r, i) {
-          return '<li style="margin-bottom:6px;"><strong>' + (i + 1) + '. ' + escHtml(r.en) + '</strong><br/><span style="color:#52525b;font-size:12px;">' + escHtml(r.zh) + '</span></li>';
+          return '<li style="margin-bottom:6px;"><strong>' + (i + 1) + '. [' + escHtml(RULE_CAT_LABELS[r.cat] || '') + '] ' + escHtml(r.en) + '</strong><br/><span style="color:#52525b;font-size:12px;">' + escHtml(r.zh) + '</span></li>';
         }).join('');
-        const babyRows = state.babySop.map(function (b) {
-          return '<li style="margin-bottom:6px;"><strong>' + escHtml(b.en) + '</strong><br/><span style="color:#52525b;font-size:12px;">' + escHtml(b.zh) + '</span></li>';
+        const schedRows = state.schedule.map(function (s) {
+          return '<tr><td style="padding:5px 8px;border:1px solid #d4d4d8;font-family:monospace;white-space:nowrap;">' + escHtml(s.time) + '</td><td style="padding:5px 8px;border:1px solid #d4d4d8;"><strong>' + escHtml(s.en) + '</strong><br/><span style="color:#52525b;font-size:12px;">' + escHtml(s.zh) + '</span></td></tr>';
+        }).join('');
+        const cleanRows = state.weeklyCleaning.map(function (w) {
+          return '<tr><td style="padding:5px 8px;border:1px solid #d4d4d8;white-space:nowrap;font-weight:600;">' + escHtml(w.dayZh + ' (' + w.dayEn + ')') + '</td><td style="padding:5px 8px;border:1px solid #d4d4d8;"><strong>' + escHtml(w.en) + '</strong><br/><span style="color:#52525b;font-size:12px;">' + escHtml(w.zh) + '</span></td></tr>';
         }).join('');
 
         sheet.innerHTML =
-          '<h1 style="font-size:20px;font-weight:700;margin:0 0 4px;">Welcome Home Handbook · Daily Routine &amp; House Rules (Grace)</h1>' +
-          '<p style="font-size:12px;color:#52525b;margin:0 0 16px;">Tseung Kwan O Household · Start Date: ' + escHtml(state.startDate) + ' · Bilingual Reference</p>' +
-          '<h2 style="font-size:15px;font-weight:700;margin:14px 0 6px;">1. Daily Schedule / 每日作息时间表</h2>' +
-          '<table style="width:100%;border-collapse:collapse;font-size:13px;">' + schedRows + '</table>' +
-          '<h2 style="font-size:15px;font-weight:700;margin:16px 0 6px;">2. House Rules &amp; Boundaries / 核心家庭红线</h2>' +
-          '<ul style="padding-left:18px;font-size:13px;list-style:none;margin:0;">' + ruleRows + '</ul>' +
-          '<h2 style="font-size:15px;font-weight:700;margin:16px 0 6px;">3. Baby Care &amp; Safety Guidelines / 婴幼儿安全红线</h2>' +
-          '<ul style="padding-left:18px;font-size:13px;margin:0;">' + babyRows + '</ul>' +
-          '<h2 style="font-size:15px;font-weight:700;margin:16px 0 6px;">4. Household Preferences / 家庭饮食与家电偏好</h2>' +
-          '<p style="font-size:12px;white-space:pre-wrap;margin:4px 0;"><strong>Cooking:</strong> ' + escHtml(state.prefs.cooking) + '</p>' +
-          '<p style="font-size:12px;white-space:pre-wrap;margin:4px 0;"><strong>Laundry &amp; Appliances:</strong> ' + escHtml(state.prefs.appliances) + '</p>' +
-          '<p style="font-size:12px;white-space:pre-wrap;margin:4px 0;"><strong>Emergency:</strong> ' + escHtml(state.prefs.emergency) + '</p>' +
+          '<h1 style="font-size:19px;font-weight:700;margin:0 0 4px;">House Rules, Daily Schedule &amp; Weekly Cleaning (Grace)</h1>' +
+          '<p style="font-size:12px;color:#52525b;margin:0 0 14px;">Tseung Kwan O Household · Start Date: ' + escHtml(state.startDate) + ' · Please review together on Day 1</p>' +
+          '<h2 style="font-size:15px;font-weight:700;margin:14px 0 6px;">1. House Rules &amp; Safety Guidelines / 核心家规与安全红线</h2>' +
+          '<ul style="padding-left:0;font-size:12.5px;list-style:none;margin:0;">' + ruleRows + '</ul>' +
+          '<h2 style="font-size:15px;font-weight:700;margin:16px 0 6px;">2. Daily Schedule / 每日工作参考时间表</h2>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12.5px;">' + schedRows + '</table>' +
+          '<h2 style="font-size:15px;font-weight:700;margin:16px 0 6px;">3. Weekly Cleaning Schedule / 每周深度清洁计划</h2>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12.5px;">' + cleanRows + '</table>' +
           '<div style="margin-top:24px;display:flex;justify-content:space-between;font-size:13px;"><span>Employer Signature: ___________________</span><span>Helper Signature (Grace): ___________________</span><span>Date: ____________</span></div>';
 
+        window.print();
+      }
+
+      function printRecipeHandbook() {
+        const sheet = document.getElementById('print-sheet');
+        const rulesHtml = KITCHEN_RULES.map(function (k) {
+          return '<li style="margin-bottom:4px;"><strong>' + escHtml(k.enTitle) + ':</strong> ' + escHtml(k.en) + ' <span style="color:#52525b;">(' + escHtml(k.zh) + ')</span></li>';
+        }).join('');
+        const adultHtml = state.recipes.filter(function (r) { return r.cat === 'adult'; }).map(function (r) {
+          return '<div style="margin-bottom:10px;padding:8px 10px;border:1px solid #d4d4d8;border-radius:6px;break-inside:avoid;">' +
+            '<div style="font-weight:700;font-size:13px;">' + escHtml(r.enTitle) + ' · ' + escHtml(r.zhTitle) + '</div>' +
+            '<div style="font-size:12px;color:#52525b;margin:2px 0 4px;">Ingredients: ' + escHtml(r.ingredients) + '</div>' +
+            '<ol style="margin:0;padding-left:18px;font-size:12px;">' + r.stepsEn.map(function (s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol>' +
+          '</div>';
+        }).join('');
+        const babyHtml = state.recipes.filter(function (r) { return r.cat === 'baby'; }).map(function (r) {
+          return '<div style="margin-bottom:10px;padding:8px 10px;border:1px solid #d4d4d8;border-radius:6px;break-inside:avoid;">' +
+            '<div style="font-weight:700;font-size:13px;">' + escHtml(r.enTitle) + ' · ' + escHtml(r.zhTitle) + '</div>' +
+            '<ol style="margin:4px 0 0;padding-left:18px;font-size:12px;">' + r.stepsEn.map(function (s) { return '<li>' + escHtml(s) + '</li>'; }).join('') + '</ol>' +
+          '</div>';
+        }).join('');
+
+        sheet.innerHTML =
+          '<h1 style="font-size:19px;font-weight:700;margin:0 0 4px;">Chinese Quick Dishes &amp; Baby Meals Handbook (Grace)</h1>' +
+          '<p style="font-size:12px;color:#52525b;margin:0 0 12px;">Light seasoning (less oil, less salt, no MSG) · Always use measuring spoons (1 tbsp = 15ml, 1 tsp = 5ml)</p>' +
+          '<h2 style="font-size:14px;font-weight:700;margin:10px 0 6px;">Basic Kitchen Rules</h2><ul style="padding-left:18px;font-size:12px;margin:0 0 14px;">' + rulesHtml + '</ul>' +
+          '<h2 style="font-size:15px;font-weight:700;margin:12px 0 8px;">10 Quick Chinese Dishes</h2>' + adultHtml +
+          '<h2 style="font-size:15px;font-weight:700;margin:14px 0 6px;">Baby Meals (11–14 Months) — NO Salt/Sugar/Honey (&lt;1yr), Quarter Round Fruits</h2>' + babyHtml;
+        window.print();
+      }
+
+      function printBlankBabyLog() {
+        const sheet = document.getElementById('print-sheet');
+        let emptyRows = '';
+        for (let i = 0; i < 14; i++) {
+          emptyRows += '<tr><td style="height:30px;border:1px solid #d4d4d8;"></td><td style="border:1px solid #d4d4d8;"></td><td style="border:1px solid #d4d4d8;"></td><td style="border:1px solid #d4d4d8;"></td><td style="border:1px solid #d4d4d8;"></td><td style="border:1px solid #d4d4d8;"></td></tr>';
+        }
+        sheet.innerHTML =
+          '<h1 style="font-size:18px;font-weight:700;margin:0 0 4px;">Baby Daily Log / 宝宝每日记录表</h1>' +
+          '<p style="font-size:12px;color:#52525b;margin:0 0 12px;">Please update every evening at 21:00–21:30. Report fever, rash, or falls immediately.</p>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
+            '<thead><tr style="background:#f4f4f5;">' +
+              '<th style="padding:6px;border:1px solid #d4d4d8;width:11%;">Date 日期</th>' +
+              '<th style="padding:6px;border:1px solid #d4d4d8;width:18%;">Milk &amp; Water 喝奶/水</th>' +
+              '<th style="padding:6px;border:1px solid #d4d4d8;width:22%;">Solid Food 辅食</th>' +
+              '<th style="padding:6px;border:1px solid #d4d4d8;width:16%;">Naps 睡眠</th>' +
+              '<th style="padding:6px;border:1px solid #d4d4d8;width:16%;">Diapers 大小便</th>' +
+              '<th style="padding:6px;border:1px solid #d4d4d8;width:17%;">Remarks 备注</th>' +
+            '</tr></thead>' +
+            '<tbody>' +
+              '<tr><td style="padding:5px;border:1px solid #d4d4d8;color:#52525b;">Sample</td><td style="padding:5px;border:1px solid #d4d4d8;color:#52525b;">08:00 180ml; 15:00 150ml</td><td style="padding:5px;border:1px solid #d4d4d8;color:#52525b;">12:00 Egg+Broccoli+Porridge</td><td style="padding:5px;border:1px solid #d4d4d8;color:#52525b;">10:30–11:30; 14:00–15:30</td><td style="padding:5px;border:1px solid #d4d4d8;color:#52525b;">5 wet; 1 soft stool</td><td style="padding:5px;border:1px solid #d4d4d8;color:#52525b;">Happy, walked 15m</td></tr>' +
+              emptyRows +
+            '</tbody>' +
+          '</table>';
         window.print();
       }
 
@@ -1655,80 +2230,45 @@
       }
 
       function bindEvents() {
-        // Tabs
         document.querySelectorAll('.pill-tab').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            switchTab(btn.dataset.tab);
-          });
+          btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
         });
 
-        // Pre-arrival filters
         document.querySelectorAll('.pre-filter').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.preFilter = btn.dataset.cat;
-            saveState();
-            renderPreChecklist();
-          });
+          btn.addEventListener('click', function () { state.preFilter = btn.dataset.cat; saveState(); renderPreChecklist(); });
         });
 
-        // Add pre-arrival task
         document.getElementById('form-add-pre').addEventListener('submit', function (e) {
           e.preventDefault();
           const title = document.getElementById('pre-new-title').value.trim();
           if (!title) return;
-          state.preChecklist.push({
-            id: 'pre-' + Date.now(),
-            cat: document.getElementById('pre-new-cat').value,
-            title: title,
-            desc: '',
-            priority: 'normal',
-            done: false
-          });
+          state.preChecklist.push({ id: 'pre-' + Date.now(), cat: document.getElementById('pre-new-cat').value, title: title, desc: '', priority: 'normal', done: false });
           document.getElementById('pre-new-title').value = '';
-          saveState();
-          renderPreChecklist();
-          renderHero();
+          saveState(); renderPreChecklist(); renderHero();
           showToast('已添加入职前待办');
         });
 
-        // Onboarding phase tabs
         document.querySelectorAll('.phase-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.activePhase = btn.dataset.phase;
-            saveState();
-            renderOnboarding();
-          });
+          btn.addEventListener('click', function () { state.activePhase = btn.dataset.phase; saveState(); renderOnboarding(); });
         });
 
-        // Copy current phase English summary
         document.getElementById('btn-copy-onboard-en').addEventListener('click', function () {
           const items = state.onboardingTasks.filter(function (t) { return t.phase === state.activePhase && t.en; });
-          const text = 'Onboarding Plan (' + state.activePhase.toUpperCase() + '):\n' + items.map(function (t, i) { return (i + 1) + '. ' + t.en; }).join('\n');
-          copyText(text, '本阶段英文带教清单已复制');
+          copyText('Onboarding Plan (' + state.activePhase.toUpperCase() + '):\n' + items.map(function (t, i) { return (i + 1) + '. ' + t.en; }).join('\n'), '本阶段英文带教清单已复制');
         });
 
-        // Add onboarding task
         document.getElementById('form-add-onboard').addEventListener('submit', function (e) {
           e.preventDefault();
           const zh = document.getElementById('onboard-new-zh').value.trim();
           const en = document.getElementById('onboard-new-en').value.trim();
           if (!zh) return;
-          state.onboardingTasks.push({
-            id: 'ob-' + Date.now(),
-            phase: state.activePhase,
-            zh: zh,
-            en: en,
-            done: false,
-            note: ''
-          });
+          state.onboardingTasks.push({ id: 'ob-' + Date.now(), phase: state.activePhase, zh: zh, en: en, done: false, note: '' });
           document.getElementById('onboard-new-zh').value = '';
           document.getElementById('onboard-new-en').value = '';
-          saveState();
-          renderOnboarding();
+          saveState(); renderOnboarding();
           showToast('已加入当前带教阶段');
         });
 
-        // Add check-in
         document.getElementById('form-add-checkin').addEventListener('submit', function (e) {
           e.preventDefault();
           const date = document.getElementById('checkin-date').value || new Date().toISOString().slice(0, 10);
@@ -1738,58 +2278,73 @@
           state.checkins.unshift({ id: 'ci-' + Date.now(), date: date, good: good || '-', improve: improve || '-' });
           document.getElementById('checkin-good').value = '';
           document.getElementById('checkin-improve').value = '';
-          saveState();
-          renderCheckins();
+          saveState(); renderCheckins();
           showToast('复盘日志已记录');
         });
 
-        // SOP language mode
+        // SOP Tab controls
         document.querySelectorAll('.lang-mode-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.langMode = btn.dataset.mode;
-            saveState();
-            renderSOP();
-          });
+          btn.addEventListener('click', function () { state.langMode = btn.dataset.mode; saveState(); renderSOP(); });
         });
 
-        // Copy buttons in SOP
-        document.getElementById('btn-copy-schedule').addEventListener('click', function () {
-          const text = 'Daily Schedule (Grace):\n' + state.schedule.map(function (s) { return s.time + ' — ' + s.en; }).join('\n');
-          copyText(text, '英文每日作息表已复制，可直接发 WhatsApp');
+        document.querySelectorAll('.rule-cat-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.ruleCatFilter = btn.dataset.rcat; saveState(); renderSOP(); });
         });
 
         document.getElementById('btn-copy-rules').addEventListener('click', function () {
-          const text = 'House Rules & Boundaries:\n' + state.rules.map(function (r, i) { return (i + 1) + '. ' + r.en; }).join('\n');
-          copyText(text, '英文家庭红线已复制');
+          const txt = 'House Rules & Safety Guidelines (Grace):\n' + state.rules.map(function (r, i) { return (i + 1) + '. ' + r.en; }).join('\n');
+          copyText(txt, '英文核心家规已复制');
         });
 
-        document.getElementById('btn-copy-baby-card').addEventListener('click', function () {
-          const text = 'Baby Care & Safety Guidelines:\n' + state.babySop.map(function (b, i) { return (i + 1) + '. ' + b.en; }).join('\n');
-          copyText(text, '英文婴幼儿安全卡已复制');
+        document.getElementById('btn-copy-schedule').addEventListener('click', function () {
+          const txt = 'Daily Schedule (Grace):\n' + state.schedule.map(function (s) { return s.time + ' | ' + s.en; }).join('\n');
+          copyText(txt, '英文每日时间表已复制');
+        });
+
+        document.getElementById('btn-copy-cleaning').addEventListener('click', function () {
+          const txt = 'Weekly Deep Cleaning Schedule (during 13:30-15:30 baby nap):\n' + state.weeklyCleaning.map(function (w) { return w.dayEn + ': ' + w.en; }).join('\n');
+          copyText(txt, '英文每周深度清洁计划已复制');
+        });
+
+        document.getElementById('btn-reset-cleaning').addEventListener('click', function () {
+          state.weeklyCleaning.forEach(function (w) { w.done = false; });
+          saveState(); renderSOP();
+          showToast('已重置本周深度清洁打卡');
         });
 
         document.getElementById('btn-copy-prefs').addEventListener('click', function () {
-          const text = 'Household Preferences:\n- Cooking: ' + state.prefs.cooking + '\n- Laundry & Appliances: ' + state.prefs.appliances + '\n- Emergency: ' + state.prefs.emergency;
-          copyText(text, '家庭偏好说明已复制');
+          const txt = 'Household Notes:\n- Grocery & Supplies: ' + state.prefs.cooking + '\n- Hygiene & Appliances: ' + state.prefs.appliances + '\n- Communication & Emergency: ' + state.prefs.emergency;
+          copyText(txt, '家庭备忘说明已复制');
         });
 
         document.getElementById('btn-copy-sop-all').addEventListener('click', function () {
-          const text = [
+          const txt = [
             'Welcome Home Guide (Grace)',
-            '',
-            '=== DAILY SCHEDULE ===',
-            state.schedule.map(function (s) { return s.time + ' | ' + s.en; }).join('\n'),
             '',
             '=== HOUSE RULES ===',
             state.rules.map(function (r, i) { return (i + 1) + '. ' + r.en; }).join('\n'),
             '',
-            '=== BABY SAFETY ===',
-            state.babySop.map(function (b, i) { return (i + 1) + '. ' + b.en; }).join('\n')
+            '=== DAILY SCHEDULE ===',
+            state.schedule.map(function (s) { return s.time + ' | ' + s.en; }).join('\n'),
+            '',
+            '=== WEEKLY CLEANING ===',
+            state.weeklyCleaning.map(function (w) { return w.dayEn + ': ' + w.en; }).join('\n')
           ].join('\n');
-          copyText(text, '完整英文交接指南已复制');
+          copyText(txt, '完整英文家规、时间表与周清洁已复制');
         });
 
-        // Add schedule slot
+        document.getElementById('form-add-rule').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const zh = document.getElementById('rule-zh').value.trim();
+          const en = document.getElementById('rule-en').value.trim();
+          if (!zh && !en) return;
+          state.rules.push({ id: 'rl-' + Date.now(), cat: document.getElementById('rule-cat').value, title: '补充家规', zh: zh || en, en: en || zh, ack: false });
+          document.getElementById('rule-zh').value = '';
+          document.getElementById('rule-en').value = '';
+          saveState(); renderSOP();
+          showToast('已新增家规');
+        });
+
         document.getElementById('form-add-schedule').addEventListener('submit', function (e) {
           e.preventDefault();
           const time = document.getElementById('sched-time').value.trim();
@@ -1800,34 +2355,103 @@
           document.getElementById('sched-time').value = '';
           document.getElementById('sched-zh').value = '';
           document.getElementById('sched-en').value = '';
-          saveState();
-          renderSOP();
-          showToast('已添加作息时段');
+          saveState(); renderSOP();
+          showToast('已新增时间段');
         });
 
-        // Add house rule
-        document.getElementById('form-add-rule').addEventListener('submit', function (e) {
-          e.preventDefault();
-          const zh = document.getElementById('rule-zh').value.trim();
-          const en = document.getElementById('rule-en').value.trim();
-          if (!zh && !en) return;
-          state.rules.push({ id: 'rl-' + Date.now(), zh: zh || en, en: en || zh, ack: false });
-          document.getElementById('rule-zh').value = '';
-          document.getElementById('rule-en').value = '';
-          saveState();
-          renderSOP();
-          showToast('已添加家庭红线');
-        });
-
-        // Prefs auto-save
         ['cooking', 'appliances', 'emergency'].forEach(function (k) {
-          document.getElementById('pref-' + k).addEventListener('input', function (e) {
-            state.prefs[k] = e.target.value;
-            saveState();
-          });
+          document.getElementById('pref-' + k).addEventListener('input', function (e) { state.prefs[k] = e.target.value; saveState(); });
         });
 
-        // Payroll config auto-save
+        // Recipes Tab controls
+        document.querySelectorAll('.recipe-lang-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.recipeLangMode = btn.dataset.rmode; saveState(); renderRecipes(); });
+        });
+
+        document.querySelectorAll('.recipe-filter').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.recipeFilter = btn.dataset.rcat; saveState(); renderRecipes(); });
+        });
+
+        document.getElementById('recipe-search').addEventListener('input', renderRecipes);
+
+        document.getElementById('btn-copy-kitchen-rules').addEventListener('click', function () {
+          const txt = 'Basic Kitchen Rules:\n' + KITCHEN_RULES.map(function (k, i) { return (i + 1) + '. ' + k.enTitle + ': ' + k.en; }).join('\n');
+          copyText(txt, '英文厨房通用标准已复制');
+        });
+
+        document.getElementById('btn-copy-today-menu').addEventListener('click', function () {
+          const picked = state.recipes.filter(function (r) { return state.todayMenuIds.indexOf(r.id) !== -1; });
+          if (!picked.length) {
+            showToast('请先在下方菜谱点击「+ 今日菜单」选菜');
+            return;
+          }
+          const lines = ['Hi Grace, here is today\'s menu & steps (light oil & salt, please use measuring spoons; set aside baby portion before adding salt/soy sauce):', ''];
+          picked.forEach(function (r, idx) {
+            lines.push('【' + (idx + 1) + '】 ' + r.enTitle + ' (' + r.zhTitle + ')');
+            lines.push('Ingredients: ' + r.ingredients);
+            r.stepsEn.forEach(function (st, si) { lines.push('  ' + (si + 1) + '. ' + st); });
+            lines.push('');
+          });
+          copyText(lines.join('\n'), '今日英文菜单与详细步骤已复制，可直接发 WhatsApp');
+        });
+
+        document.getElementById('btn-clear-today-menu').addEventListener('click', function () {
+          state.todayMenuIds = [];
+          saveState(); renderRecipes();
+          showToast('已清空今日菜单');
+        });
+
+        document.getElementById('form-add-recipe').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const zhTitle = document.getElementById('rec-title-zh').value.trim();
+          const enTitle = document.getElementById('rec-title-en').value.trim();
+          const ingredients = document.getElementById('rec-ingredients').value.trim();
+          const stepsRaw = document.getElementById('rec-steps-en').value.trim();
+          if (!zhTitle && !enTitle) return;
+          const steps = stepsRaw ? stepsRaw.split(/[;；\n]+/).map(function (s) { return s.trim(); }).filter(Boolean) : ['Follow family light-seasoning standard.'];
+          state.recipes.push({
+            id: 'rec-custom-' + Date.now(),
+            cat: document.getElementById('rec-cat').value,
+            tag: '自家新增',
+            zhTitle: zhTitle || enTitle,
+            enTitle: enTitle || zhTitle,
+            ingredients: ingredients || '按需准备',
+            stepsEn: steps,
+            custom: true
+          });
+          document.getElementById('rec-title-zh').value = '';
+          document.getElementById('rec-title-en').value = '';
+          document.getElementById('rec-ingredients').value = '';
+          document.getElementById('rec-steps-en').value = '';
+          saveState(); renderRecipes();
+          showToast('已保存自家新菜谱');
+        });
+
+        // Baby Daily Log controls
+        document.getElementById('form-add-babylog').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const date = document.getElementById('bl-date').value || new Date().toISOString().slice(0, 10);
+          const milk = document.getElementById('bl-milk').value.trim();
+          const solid = document.getElementById('bl-solid').value.trim();
+          const nap = document.getElementById('bl-nap').value.trim();
+          const diaper = document.getElementById('bl-diaper').value.trim();
+          const note = document.getElementById('bl-note').value.trim();
+          if (!milk && !solid && !nap && !diaper && !note) return;
+          state.babyLogs.unshift({ id: 'bl-' + Date.now(), date: date, milk: milk || '-', solid: solid || '-', nap: nap || '-', diaper: diaper || '-', note: note || '-' });
+          ['bl-milk', 'bl-solid', 'bl-nap', 'bl-diaper', 'bl-note'].forEach(function (id) { document.getElementById(id).value = ''; });
+          saveState(); renderBabyLogs();
+          showToast('宝宝每日记录已保存');
+        });
+
+        document.getElementById('btn-copy-babylog-tpl').addEventListener('click', function () {
+          const today = new Date().toISOString().slice(0, 10);
+          const tpl = 'Baby Daily Log (' + today + ')\n- Milk & Water (time + ml): \n- Solid Food (time + items): \n- Naps (start - end): \n- Diapers (wet / stool count & texture): \n- Remarks (mood / temp / notes): ';
+          copyText(tpl, '英文宝宝打卡模板已复制，发给 Grace 每天填写');
+        });
+
+        document.getElementById('btn-print-babylog').addEventListener('click', printBlankBabyLog);
+
+        // Payroll & Petty Cash & Home Leave
         ['cfg-salary', 'cfg-food-mode', 'cfg-payday', 'cfg-restday'].forEach(function (id) {
           document.getElementById(id).addEventListener('change', function () {
             state.payrollConfig.salary = Number(document.getElementById('cfg-salary').value) || 5500;
@@ -1836,53 +2460,32 @@
             state.payrollConfig.restday = document.getElementById('cfg-restday').value;
             const foodAdd = state.payrollConfig.foodMode === 'allowance' ? 1236 : 0;
             document.getElementById('pay-amount').value = state.payrollConfig.salary + foodAdd;
-            saveState();
-            showToast('薪酬配置已保存');
+            saveState(); showToast('薪酬配置已保存');
           });
         });
 
-        // Add payroll entry
         document.getElementById('form-add-payroll').addEventListener('submit', function (e) {
           e.preventDefault();
           const month = document.getElementById('pay-month').value;
           const amount = Number(document.getElementById('pay-amount').value);
           if (!month || !amount) return;
-          state.payrollRecords.unshift({
-            id: 'pr-' + Date.now(),
-            month: month,
-            amount: amount,
-            method: document.getElementById('pay-method').value,
-            note: document.getElementById('pay-note').value.trim(),
-            signed: false
-          });
+          state.payrollRecords.unshift({ id: 'pr-' + Date.now(), month: month, amount: amount, method: document.getElementById('pay-method').value, note: document.getElementById('pay-note').value.trim(), signed: false });
           document.getElementById('pay-note').value = '';
-          saveState();
-          renderLedger();
-          showToast('已添加发薪记录');
+          saveState(); renderLedger(); showToast('已添加发薪记录');
         });
 
-        // Add petty cash
         document.getElementById('form-add-petty').addEventListener('submit', function (e) {
           e.preventDefault();
           const amount = Number(document.getElementById('petty-amount').value);
           const desc = document.getElementById('petty-desc').value.trim();
           if (!amount || amount <= 0) return;
           const type = document.getElementById('petty-type').value;
-          state.pettyCash.unshift({
-            id: 'pc-' + Date.now(),
-            date: new Date().toISOString().slice(0, 10),
-            type: type,
-            amount: amount,
-            desc: desc || (type === 'in' ? '拨入买菜备用金' : '日常买菜支出')
-          });
+          state.pettyCash.unshift({ id: 'pc-' + Date.now(), date: new Date().toISOString().slice(0, 10), type: type, amount: amount, desc: desc || (type === 'in' ? '拨入买菜备用金' : '日常买菜支出') });
           document.getElementById('petty-amount').value = '';
           document.getElementById('petty-desc').value = '';
-          saveState();
-          renderLedger();
-          showToast('零用金已记账');
+          saveState(); renderLedger(); showToast('零用金已记账');
         });
 
-        // Home leave auto-save
         ['leave-start', 'leave-end', 'leave-oec', 'leave-backup', 'leave-note'].forEach(function (id) {
           document.getElementById(id).addEventListener('change', function () {
             state.homeLeave.start = document.getElementById('leave-start').value;
@@ -1894,14 +2497,12 @@
           });
         });
 
-        // Insurance & medical auto-save
         ['ins-company', 'ins-policy', 'ins-start', 'med-status'].forEach(function (id) {
           document.getElementById(id).addEventListener('change', function () {
             state.insurance.company = document.getElementById('ins-company').value.trim();
             state.insurance.policy = document.getElementById('ins-policy').value.trim();
             state.insurance.start = document.getElementById('ins-start').value;
             state.insurance.medStatus = document.getElementById('med-status').value;
-            // Auto sync pre-arrival medical item when marked passed
             if (state.insurance.medStatus === 'passed') {
               const m = state.preChecklist.find(function (x) { return x.id === 'pre-2'; });
               if (m) m.done = true;
@@ -1910,32 +2511,19 @@
               const i = state.preChecklist.find(function (x) { return x.id === 'pre-1'; });
               if (i) i.done = true;
             }
-            saveState();
-            renderPreChecklist();
-            renderHero();
-            showToast('保险与验身记录已保存');
+            saveState(); renderPreChecklist(); renderHero(); showToast('保险与验身记录已保存');
           });
         });
 
-        // Local-only vault auto-save
         ['passport', 'hkid', 'phone', 'bank'].forEach(function (k) {
-          document.getElementById('vault-' + k).addEventListener('input', function (e) {
-            state.vault[k] = e.target.value;
-            saveState();
-          });
+          document.getElementById('vault-' + k).addEventListener('input', function (e) { state.vault[k] = e.target.value; saveState(); });
         });
 
-        // Photo modal & upload
+        // Photo modal
         const photoModal = document.getElementById('modal-photo');
-        document.getElementById('btn-open-photo').addEventListener('click', function () {
-          photoModal.classList.add('open');
-        });
-        document.getElementById('btn-close-photo').addEventListener('click', function () {
-          photoModal.classList.remove('open');
-        });
-        photoModal.addEventListener('click', function (e) {
-          if (e.target === photoModal) photoModal.classList.remove('open');
-        });
+        document.getElementById('btn-open-photo').addEventListener('click', function () { photoModal.classList.add('open'); });
+        document.getElementById('btn-close-photo').addEventListener('click', function () { photoModal.classList.remove('open'); });
+        photoModal.addEventListener('click', function (e) { if (e.target === photoModal) photoModal.classList.remove('open'); });
         document.getElementById('input-replace-photo').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
@@ -1945,45 +2533,33 @@
             img.onload = function () {
               const canvas = document.createElement('canvas');
               const maxDim = 480;
-              let w = img.width;
-              let h = img.height;
+              let w = img.width, h = img.height;
               if (w > maxDim || h > maxDim) {
                 if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
                 else { w = Math.round(w * maxDim / h); h = maxDim; }
               }
-              canvas.width = w;
-              canvas.height = h;
+              canvas.width = w; canvas.height = h;
               canvas.getContext('2d').drawImage(img, 0, 0, w, h);
               state.portrait = canvas.toDataURL('image/webp', 0.85);
-              saveState();
-              renderHero();
-              showToast('已更新本地照片');
+              saveState(); renderHero(); showToast('已更新本地照片');
             };
             img.src = ev.target.result;
           };
           reader.readAsDataURL(file);
         });
         document.getElementById('btn-reset-photo').addEventListener('click', function () {
-          state.portrait = DEFAULT_PORTRAIT;
-          saveState();
-          renderHero();
-          showToast('已恢复简历原照');
+          state.portrait = DEFAULT_PORTRAIT; saveState(); renderHero(); showToast('已恢复简历原照');
         });
 
-        // Print handbook
+        // Print buttons
         document.getElementById('btn-print-handbook').addEventListener('click', printBilingualHandbook);
+        document.getElementById('btn-print-recipes').addEventListener('click', printRecipeHandbook);
 
         // Backup modal
         const backupModal = document.getElementById('modal-backup');
-        document.getElementById('btn-backup-modal').addEventListener('click', function () {
-          backupModal.classList.add('open');
-        });
-        document.getElementById('btn-close-backup').addEventListener('click', function () {
-          backupModal.classList.remove('open');
-        });
-        backupModal.addEventListener('click', function (e) {
-          if (e.target === backupModal) backupModal.classList.remove('open');
-        });
+        document.getElementById('btn-backup-modal').addEventListener('click', function () { backupModal.classList.add('open'); });
+        document.getElementById('btn-close-backup').addEventListener('click', function () { backupModal.classList.remove('open'); });
+        backupModal.addEventListener('click', function (e) { if (e.target === backupModal) backupModal.classList.remove('open'); });
 
         document.getElementById('btn-export-json').addEventListener('click', function () {
           const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -2003,18 +2579,10 @@
           reader.onload = function (ev) {
             try {
               const imported = JSON.parse(ev.target.result);
-              if (!imported || !Array.isArray(imported.preChecklist)) {
-                showToast('备份文件格式无效');
-                return;
-              }
+              if (!imported || !Array.isArray(imported.preChecklist)) { showToast('备份文件格式无效'); return; }
               state = Object.assign(deepClone(DEFAULT_STATE), imported);
-              saveState();
-              renderAll();
-              backupModal.classList.remove('open');
-              showToast('数据已成功恢复');
-            } catch (err) {
-              showToast('解析备份文件失败');
-            }
+              saveState(); renderAll(); backupModal.classList.remove('open'); showToast('数据已成功恢复');
+            } catch (err) { showToast('解析备份文件失败'); }
           };
           reader.readAsText(file);
         });
@@ -2022,13 +2590,9 @@
         document.getElementById('btn-reset-all').addEventListener('click', function () {
           if (!confirm('确认清除当前浏览器的所有自定义记录并恢复默认模板吗？建议先导出备份。')) return;
           state = deepClone(DEFAULT_STATE);
-          saveState();
-          renderAll();
-          backupModal.classList.remove('open');
-          showToast('已恢复为初始默认模板');
+          saveState(); renderAll(); backupModal.classList.remove('open'); showToast('已恢复为初始默认模板');
         });
 
-        // Escape key closes modals
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             photoModal.classList.remove('open');
@@ -2043,6 +2607,7 @@
         renderPreChecklist();
         renderOnboarding();
         renderSOP();
+        renderRecipes();
         renderLedger();
         renderProfile();
         switchTab(state.activeTab || 'pre-arrival');
